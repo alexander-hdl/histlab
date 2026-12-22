@@ -1,0 +1,242 @@
+[
+ {
+  "year": -3000,
+  "file": "-3000.json",
+  "count": 25
+ },
+ {
+  "year": -2000,
+  "file": "-2000.json",
+  "count": 45
+ },
+ {
+  "year": -1500,
+  "file": "-1500.json",
+  "count": 69
+ },
+ {
+  "year": -1000,
+  "file": "-1000.json",
+  "count": 70
+ },
+ {
+  "year": -700,
+  "file": "-700.json",
+  "count": 80
+ },
+ {
+  "year": -500,
+  "file": "-500.json",
+  "count": 77
+ },
+ {
+  "year": -400,
+  "file": "-400.json",
+  "count": 79
+ },
+ {
+  "year": -323,
+  "file": "-323.json",
+  "count": 73
+ },
+ {
+  "year": -300,
+  "file": "-300.json",
+  "count": 80
+ },
+ {
+  "year": -200,
+  "file": "-200.json",
+  "count": 86
+ },
+ {
+  "year": -100,
+  "file": "-100.json",
+  "count": 85
+ },
+ {
+  "year": -1,
+  "file": "-1.json",
+  "count": 80
+ },
+ {
+  "year": 100,
+  "file": "100.json",
+  "count": 85
+ },
+ {
+  "year": 200,
+  "file": "200.json",
+  "count": 69
+ },
+ {
+  "year": 300,
+  "file": "300.json",
+  "count": 71
+ },
+ {
+  "year": 400,
+  "file": "400.json",
+  "count": 79
+ },
+ {
+  "year": 500,
+  "file": "500.json",
+  "count": 88
+ },
+ {
+  "year": 600,
+  "file": "600.json",
+  "count": 87
+ },
+ {
+  "year": 700,
+  "file": "700.json",
+  "count": 130
+ },
+ {
+  "year": 800,
+  "file": "800.json",
+  "count": 121
+ },
+ {
+  "year": 900,
+  "file": "900.json",
+  "count": 136
+ },
+ {
+  "year": 1000,
+  "file": "1000.json",
+  "count": 132
+ },
+ {
+  "year": 1100,
+  "file": "1100.json",
+  "count": 147
+ },
+ {
+  "year": 1200,
+  "file": "1200.json",
+  "count": 134
+ },
+ {
+  "year": 1279,
+  "file": "1279.json",
+  "count": 116
+ },
+ {
+  "year": 1300,
+  "file": "1300.json",
+  "count": 115
+ },
+ {
+  "year": 1400,
+  "file": "1400.json",
+  "count": 122
+ },
+ {
+  "year": 1492,
+  "file": "1492.json",
+  "count": 1298
+ },
+ {
+  "year": 1500,
+  "file": "1500.json",
+  "count": 142
+ },
+ {
+  "year": 1530,
+  "file": "1530.json",
+  "count": 277
+ },
+ {
+  "year": 1600,
+  "file": "1600.json",
+  "count": 656
+ },
+ {
+  "year": 1650,
+  "file": "1650.json",
+  "count": 593
+ },
+ {
+  "year": 1700,
+  "file": "1700.json",
+  "count": 588
+ },
+ {
+  "year": 1715,
+  "file": "1715.json",
+  "count": 602
+ },
+ {
+  "year": 1783,
+  "file": "1783.json",
+  "count": 558
+ },
+ {
+  "year": 1800,
+  "file": "1800.json",
+  "count": 553
+ },
+ {
+  "year": 1815,
+  "file": "1815.json",
+  "count": 323
+ },
+ {
+  "year": 1878,
+  "file": "1878.json",
+  "count": 175
+ },
+ {
+  "year": 1880,
+  "file": "1880.json",
+  "count": 172
+ },
+ {
+  "year": 1900,
+  "file": "1900.json",
+  "count": 190
+ },
+ {
+  "year": 1914,
+  "file": "1914.json",
+  "count": 143
+ },
+ {
+  "year": 1920,
+  "file": "1920.json",
+  "count": 166
+ },
+ {
+  "year": 1930,
+  "file": "1930.json",
+  "count": 170
+ },
+ {
+  "year": 1938,
+  "file": "1938.json",
+  "count": 173
+ },
+ {
+  "year": 1945,
+  "file": "1945.json",
+  "count": 184
+ },
+ {
+  "year": 1960,
+  "file": "1960.json",
+  "count": 160
+ },
+ {
+  "year": 1994,
+  "file": "1994.json",
+  "count": 193
+ },
+ {
+  "year": 2000,
+  "file": "2000.json",
+  "count": 194
+ }
+]

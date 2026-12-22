@@ -1,0 +1,748 @@
+{
+ "Abbasid Caliphate": [
+  "caliphate"
+ ],
+ "Aboriginal tribes": [
+  "aboriginal"
+ ],
+ "Abyssinia": [
+  "ethiopia"
+ ],
+ "Achaemenid Empire": [
+  "achaemenids"
+ ],
+ "Afghanistan": [
+  "afghanistan"
+ ],
+ "Algeria": [
+  "algeria"
+ ],
+ "Algeria (FR)": [
+  "algeria"
+ ],
+ "Algeria (France)": [
+  "algeria"
+ ],
+ "Anasazi": [
+  "pueblo"
+ ],
+ "Annam": [
+  "vietnam"
+ ],
+ "Argentina": [
+  "argentina"
+ ],
+ "Assyria": [
+  "assyria"
+ ],
+ "Australia": [
+  "australia"
+ ],
+ "Australian aboriginal hunter-gatherers": [
+  "aboriginal"
+ ],
+ "Austria": [
+  "habsburg"
+ ],
+ "Austria Hungary": [
+  "habsburg"
+ ],
+ "Austrian Empire": [
+  "habsburg"
+ ],
+ "Austro-Hungarian Empire": [
+  "habsburg"
+ ],
+ "Axum": [
+  "axum"
+ ],
+ "Ayutthaya": [
+  "ayutthaya"
+ ],
+ "Aztec Empire": [
+  "aztec"
+ ],
+ "Babylonia": [
+  "babylonia"
+ ],
+ "Belgian Congo": [
+  "congo-belgian"
+ ],
+ "Benin": [
+  "benin"
+ ],
+ "Brazil": [
+  "brazil"
+ ],
+ "British American colonies": [
+  "usa"
+ ],
+ "British East India Company": [
+  "british-india"
+ ],
+ "British Raj": [
+  "british-india"
+ ],
+ "Burma": [
+  "burma"
+ ],
+ "Byzantine Empire": [
+  "byzantium"
+ ],
+ "Canada": [
+  "canada"
+ ],
+ "Cape Colony": [
+  "south-africa"
+ ],
+ "Carolingian Empire": [
+  "franks"
+ ],
+ "Carthage": [
+  "carthage"
+ ],
+ "Carthaginian Empire": [
+  "carthage"
+ ],
+ "Castile": [
+  "spain"
+ ],
+ "Castille": [
+  "spain"
+ ],
+ "Chagatai Khanate": [
+  "mongol"
+ ],
+ "Chavin": [
+  "chavin"
+ ],
+ "Chile": [
+  "chile"
+ ],
+ "Chimú": [
+  "chimor"
+ ],
+ "Chimú Empire": [
+  "chimor"
+ ],
+ "China": [
+  "china-modern"
+ ],
+ "Chinese Warlords": [
+  "china-modern"
+ ],
+ "Chinese warlords": [
+  "china-modern"
+ ],
+ "Chola": [
+  "chola"
+ ],
+ "Chola Empire": [
+  "chola"
+ ],
+ "Cholas": [
+  "chola"
+ ],
+ "Colombia": [
+  "colombia"
+ ],
+ "Congo": [
+  "kongo"
+ ],
+ "Danes": [
+  "vikings"
+ ],
+ "Dutch East Indies": [
+  "indonesia"
+ ],
+ "Dutch Republic": [
+  "netherlands"
+ ],
+ "East Germany": [
+  "germany"
+ ],
+ "Eastern Roman Empire": [
+  "byzantium"
+ ],
+ "Egypt": [
+  "egypt",
+  "egypt-modern"
+ ],
+ "Elam": [
+  "elam"
+ ],
+ "Empire of Ghana": [
+  "ghana"
+ ],
+ "Empire of Japan": [
+  "japan-empire"
+ ],
+ "England": [
+  "england-britain"
+ ],
+ "England and Ireland": [
+  "england-britain"
+ ],
+ "Ethiopia": [
+  "ethiopia"
+ ],
+ "France": [
+  "france",
+  "france-modern"
+ ],
+ "Frankish Kingdom": [
+  "franks"
+ ],
+ "Franks": [
+  "franks"
+ ],
+ "French Indo-China": [
+  "french-indochina"
+ ],
+ "French Indochina": [
+  "french-indochina"
+ ],
+ "French West Africa": [
+  "french-west-africa"
+ ],
+ "Fulani Empire": [
+  "sokoto"
+ ],
+ "Funan": [
+  "funan"
+ ],
+ "German Empire": [
+  "germany"
+ ],
+ "Germany": [
+  "germany"
+ ],
+ "Germany (France)": [
+  "germany"
+ ],
+ "Germany (Soviet)": [
+  "germany"
+ ],
+ "Germany (UK)": [
+  "germany"
+ ],
+ "Germany (USA)": [
+  "germany"
+ ],
+ "Ghana": [
+  "ghana"
+ ],
+ "Grand Duchy of Moscow": [
+  "muscovy"
+ ],
+ "Great Khanate": [
+  "mongol"
+ ],
+ "Great Zimbabwe": [
+  "zimbabwe"
+ ],
+ "Greek city-states": [
+  "greek-poleis"
+ ],
+ "Greek colonies": [
+  "greek-poleis"
+ ],
+ "Gupta Empire": [
+  "gupta"
+ ],
+ "Han": [
+  "han"
+ ],
+ "Han Empire": [
+  "han"
+ ],
+ "Hittites": [
+  "hittites"
+ ],
+ "Holy Roman Empire": [
+  "hre"
+ ],
+ "Huari Empire": [
+  "wari"
+ ],
+ "Ilkhanate": [
+  "mongol"
+ ],
+ "Imperial Japan": [
+  "japan-empire"
+ ],
+ "Imperial Japan (Fujiwara)": [
+  "heian"
+ ],
+ "Inca Empire": [
+  "inca"
+ ],
+ "India": [
+  "india"
+ ],
+ "Indonesia": [
+  "indonesia"
+ ],
+ "Indus valley civilization": [
+  "indus"
+ ],
+ "Iran": [
+  "iran"
+ ],
+ "Iroquois": [
+  "iroquois"
+ ],
+ "Italy": [
+  "italy"
+ ],
+ "Japan": [
+  "heian",
+  "tokugawa",
+  "japan-empire",
+  "japan-postwar"
+ ],
+ "Japan (USA)": [
+  "japan-postwar"
+ ],
+ "Khanate of the Golden Horde": [
+  "mongol"
+ ],
+ "Khmer Empire": [
+  "khmer"
+ ],
+ "Kievan Rus": [
+  "kievan-rus"
+ ],
+ "Kingdom of Brazil": [
+  "brazil"
+ ],
+ "Kingdom of France": [
+  "france"
+ ],
+ "Kingdom of Hawaii": [
+  "hawaii"
+ ],
+ "Kingdom of Italy": [
+  "italy"
+ ],
+ "Kingdom of Norway": [
+  "vikings"
+ ],
+ "Koguryo": [
+  "korea3"
+ ],
+ "Korea": [
+  "joseon",
+  "korea-divided"
+ ],
+ "Korea, Democratic People's Republic of": [
+  "korea-divided"
+ ],
+ "Korea, Republic of": [
+  "korea-divided"
+ ],
+ "Kush": [
+  "kush"
+ ],
+ "Kushan Empire": [
+  "kushan"
+ ],
+ "Kushan Principalities": [
+  "kushan"
+ ],
+ "Kushites": [
+  "kush"
+ ],
+ "Kyivan Rus": [
+  "kievan-rus"
+ ],
+ "Kō Hawaiʻi Paeʻāina (Hawaiian Kingdom)": [
+  "hawaii"
+ ],
+ "Mali": [
+  "mali"
+ ],
+ "Manchu Empire": [
+  "qing"
+ ],
+ "Maori": [
+  "maori"
+ ],
+ "Maoris": [
+  "maori"
+ ],
+ "Mauryan Empire": [
+  "maurya"
+ ],
+ "Maya Yucateco": [
+  "maya"
+ ],
+ "Maya chiefdoms and states": [
+  "maya"
+ ],
+ "Maya city-states": [
+  "maya"
+ ],
+ "Maya states": [
+  "maya"
+ ],
+ "Meroe": [
+  "kush"
+ ],
+ "Mexico": [
+  "mexico"
+ ],
+ "Mexihcah (Triple Alliance)": [
+  "aztec"
+ ],
+ "Ming Chinese Empire": [
+  "ming"
+ ],
+ "Ming Empire": [
+  "ming"
+ ],
+ "Minoan": [
+  "minoan"
+ ],
+ "Moche": [
+  "moche"
+ ],
+ "Mongol Empire": [
+  "mongol"
+ ],
+ "Mongolia": [
+  "mongolia"
+ ],
+ "Morocco": [
+  "morocco"
+ ],
+ "Morocco (France)": [
+  "morocco"
+ ],
+ "Mughal Empire": [
+  "mughal"
+ ],
+ "Māori": [
+  "maori"
+ ],
+ "Netherlands": [
+  "netherlands"
+ ],
+ "Netherlands Indies": [
+  "indonesia"
+ ],
+ "New France": [
+  "new-france"
+ ],
+ "New South Wales": [
+  "australia"
+ ],
+ "New South Wales (UK)": [
+  "australia"
+ ],
+ "New Zealand": [
+  "new-zealand"
+ ],
+ "Nigeria": [
+  "nigeria"
+ ],
+ "Northern Territory (UK)": [
+  "australia"
+ ],
+ "Northmen": [
+  "vikings"
+ ],
+ "Olmec": [
+  "olmec"
+ ],
+ "Other Rus Principalities": [
+  "kievan-rus"
+ ],
+ "Ottoman Empire": [
+  "ottomans"
+ ],
+ "Ottoman Sultanate": [
+  "ottomans"
+ ],
+ "Paekche": [
+  "korea3"
+ ],
+ "Pakistan": [
+  "pakistan"
+ ],
+ "Parthia": [
+  "parthia"
+ ],
+ "Parthian Empire": [
+  "parthia"
+ ],
+ "Persia": [
+  "sasanids",
+  "safavids",
+  "iran"
+ ],
+ "Peru": [
+  "peru"
+ ],
+ "Poland": [
+  "poland"
+ ],
+ "Poland-Lithuania": [
+  "polish-lithuanian"
+ ],
+ "Polish–Lithuanian Commonwealth": [
+  "polish-lithuanian"
+ ],
+ "Portugal": [
+  "portugal"
+ ],
+ "Portuguese Brazil": [
+  "brazil"
+ ],
+ "Principality of Galicia-Volhynia": [
+  "kievan-rus"
+ ],
+ "Principality of Kyiv": [
+  "kievan-rus"
+ ],
+ "Principality of Novgorod": [
+  "kievan-rus"
+ ],
+ "Principality of Vladimir-Suzdal": [
+  "kievan-rus"
+ ],
+ "Proto-Scythian culture": [
+  "saka"
+ ],
+ "Prussia": [
+  "prussia"
+ ],
+ "Qing Empire": [
+  "qing"
+ ],
+ "Quazaq Khanate": [
+  "kazakh-khanate"
+ ],
+ "Queensland (UK)": [
+  "australia"
+ ],
+ "Rattanakosin Kingdom": [
+  "siam-thailand"
+ ],
+ "Republic of Turkey": [
+  "turkey"
+ ],
+ "Roman Empire": [
+  "roman-empire"
+ ],
+ "Roman Republic": [
+  "roman-republic"
+ ],
+ "Rome": [
+  "roman-republic"
+ ],
+ "Rome (Constantinus)": [
+  "roman-empire"
+ ],
+ "Rome (Diocletianus)": [
+  "roman-empire"
+ ],
+ "Rome (Galerius)": [
+  "roman-empire"
+ ],
+ "Rome (Maximian)": [
+  "roman-empire"
+ ],
+ "Russian Empire": [
+  "russian-empire"
+ ],
+ "Saces": [
+  "saka"
+ ],
+ "Safavid Empire": [
+  "safavids"
+ ],
+ "Saka Kingdom": [
+  "saka"
+ ],
+ "Sasanian Empire": [
+  "sasanids"
+ ],
+ "Sasanian dependencies": [
+  "sasanids"
+ ],
+ "Saudi Arabia": [
+  "saudi"
+ ],
+ "Scythians": [
+  "saka"
+ ],
+ "Seleucid Kingdom": [
+  "seleucids"
+ ],
+ "Seljuk Caliphate": [
+  "seljuks"
+ ],
+ "Seljuk Empire": [
+  "seljuks"
+ ],
+ "Siam": [
+  "siam-thailand"
+ ],
+ "Silla": [
+  "korea3"
+ ],
+ "Sokoto Caliphate": [
+  "sokoto"
+ ],
+ "Song Empire": [
+  "song"
+ ],
+ "Songhai": [
+  "songhai"
+ ],
+ "South Africa": [
+  "south-africa"
+ ],
+ "South Australia (UK)": [
+  "australia"
+ ],
+ "Spain": [
+  "spain"
+ ],
+ "Srivijaya Empire": [
+  "srivijaya"
+ ],
+ "Sultanate of Delhi": [
+  "delhi"
+ ],
+ "Sweden": [
+  "sweden"
+ ],
+ "Sweden–Norway": [
+  "sweden"
+ ],
+ "Tang Empire": [
+  "tang"
+ ],
+ "Teotihuacan": [
+  "teotihuacan"
+ ],
+ "Thailand": [
+  "siam-thailand"
+ ],
+ "Tiahuanaco Empire": [
+  "tiwanaku"
+ ],
+ "Tibetan Empire": [
+  "tibet"
+ ],
+ "Timurid Emirates": [
+  "timurids"
+ ],
+ "Timurid Empire": [
+  "timurids"
+ ],
+ "Tokugawa shogunate": [
+  "tokugawa"
+ ],
+ "Toltec Empire": [
+  "toltec"
+ ],
+ "Tsardom of Muscovy": [
+  "muscovy"
+ ],
+ "Tufan Empire": [
+  "tibet"
+ ],
+ "Turkey": [
+  "turkey"
+ ],
+ "Tuʻi Tonga Empire": [
+  "tuitonga"
+ ],
+ "USSR": [
+  "ussr"
+ ],
+ "Umayyad Caliphate": [
+  "caliphate"
+ ],
+ "Union of South Africa": [
+  "south-africa"
+ ],
+ "United Kingdom": [
+  "england-britain"
+ ],
+ "United Kingdom of Great Britain and Ireland": [
+  "england-britain"
+ ],
+ "United Provinces of the Río de la Plata": [
+  "argentina"
+ ],
+ "United States": [
+  "usa"
+ ],
+ "United States of America": [
+  "usa"
+ ],
+ "Ur": [
+  "sumer"
+ ],
+ "Vedic Aryans": [
+  "vedic"
+ ],
+ "Viceroyalty of Brazil": [
+  "brazil"
+ ],
+ "Viceroyalty of New Spain": [
+  "newspain"
+ ],
+ "Viceroyalty of Peru": [
+  "viceperu"
+ ],
+ "Victoria (UK)": [
+  "australia"
+ ],
+ "Vietnam": [
+  "vietnam"
+ ],
+ "Virginia": [
+  "usa"
+ ],
+ "West Germany": [
+  "germany"
+ ],
+ "Western Australia (UK)": [
+  "australia"
+ ],
+ "Western Roman Empire": [
+  "roman-empire"
+ ],
+ "White Russia": [
+  "ussr"
+ ],
+ "Xiongnu": [
+  "xiongnu"
+ ],
+ "Zaire": [
+  "congo-belgian"
+ ],
+ "Zaire (Belgium)": [
+  "congo-belgian"
+ ],
+ "Zhoa": [
+  "zhou"
+ ],
+ "Zhou states": [
+  "zhou"
+ ],
+ "Zulu": [
+  "zulu"
+ ],
+ "Zululand": [
+  "zulu"
+ ],
+ "Đại Việt": [
+  "vietnam"
+ ]
+}

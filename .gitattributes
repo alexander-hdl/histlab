@@ -1,0 +1,3 @@
+# одинаковые переводы строк на любой машине; пакетным файлам Windows нужен CRLF
+* text=auto eol=lf
+*.bat text eol=crlf

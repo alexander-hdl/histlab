@@ -1,0 +1,58 @@
+{
+  "id": "real",
+  "title": "Реальная история",
+  "description": "Базовый пакет: события и державы мира с 3000 г. до н.э. по 2000 г. н.э.",
+  "timeline": {
+    "min": -3100,
+    "max": 2000,
+    "start": 1200,
+    "stops": [[-3100, 0], [-1000, 0.13], [0, 0.29], [1000, 0.47], [1500, 0.64], [1800, 0.81], [2000, 1]]
+  },
+  "regions": [
+    { "id": "europe",   "title": "Европа",                                "short": "Европа",      "color": "#2f6db0", "view": [-12, 34, 60, 70] },
+    { "id": "neareast", "title": "Ближний Восток и Центральная Азия",     "short": "Бл. Восток",  "color": "#c98a1b", "view": [25, 12, 80, 48] },
+    { "id": "africa",   "title": "Африка",                                "short": "Африка",      "color": "#b5482f", "view": [-20, -36, 52, 36] },
+    { "id": "southasia","title": "Южная и Юго-Восточная Азия",            "short": "Южная Азия",  "color": "#7d55b8", "view": [62, -11, 128, 36] },
+    { "id": "eastasia", "title": "Восточная Азия",                        "short": "Вост. Азия",  "color": "#c2407c", "view": [75, 18, 148, 54] },
+    { "id": "namerica", "title": "Северная и Центральная Америка",        "short": "Сев. Америка","color": "#1f8f84", "view": [-130, 7, -58, 60] },
+    { "id": "samerica", "title": "Южная Америка",                         "short": "Юж. Америка", "color": "#5a9a2f", "view": [-84, -56, -33, 13] },
+    { "id": "oceania",  "title": "Австралия и Океания",                   "short": "Океания",     "color": "#2aa3c9", "view": [110, -49, 188, 2] }
+  ],
+  "categories": [
+    { "id": "politics",    "title": "Государство и политика", "glyph": "♜", "color": "#3f5fa8" },
+    { "id": "war",         "title": "Войны и завоевания",     "glyph": "⚔", "color": "#b23a2e" },
+    { "id": "culture",     "title": "Культура и искусство",   "glyph": "✎", "color": "#a8559c" },
+    { "id": "science",     "title": "Наука и технологии",     "glyph": "⚙", "color": "#1f8f84" },
+    { "id": "religion",    "title": "Религия и философия",    "glyph": "☼", "color": "#c98a1b" },
+    { "id": "economy",     "title": "Экономика и торговля",   "glyph": "⚖", "color": "#5a9a2f" },
+    { "id": "exploration", "title": "Открытия и миграции",    "glyph": "⛵", "color": "#2aa3c9" },
+    { "id": "disaster",    "title": "Катастрофы и эпидемии",  "glyph": "☄", "color": "#6b6258" }
+  ],
+  "eras": [
+    { "from": -3100, "to": -1200, "title": "Ранние цивилизации" },
+    { "from": -1200, "to": -500,  "title": "Железный век" },
+    { "from": -500,  "to": 500,   "title": "Классическая древность" },
+    { "from": 500,   "to": 1000,  "title": "Раннее средневековье" },
+    { "from": 1000,  "to": 1450,  "title": "Высокое и позднее средневековье" },
+    { "from": 1450,  "to": 1789,  "title": "Раннее Новое время" },
+    { "from": 1789,  "to": 1914,  "title": "Долгий XIX век" },
+    { "from": 1914,  "to": 2000,  "title": "Новейшее время" }
+  ],
+  "borders": {
+    "index": "borders/index.json",
+    "match": "borders/match.json",
+    "names": "borders/names.ru.json",
+    "credit": "historical-basemaps (GPL-3.0)"
+  },
+  "files": {
+    "events": [
+      "events/europe.json", "events/neareast.json", "events/africa.json", "events/southasia.json",
+      "events/eastasia.json", "events/namerica.json", "events/samerica.json", "events/oceania.json"
+    ],
+    "polities": [
+      "polities/europe.json", "polities/neareast.json", "polities/africa.json", "polities/southasia.json",
+      "polities/eastasia.json", "polities/namerica.json", "polities/samerica.json", "polities/oceania.json",
+      "polities/modern.json"
+    ]
+  }
+}

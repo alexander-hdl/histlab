@@ -1,0 +1,4 @@
+# служебные файлы Python и личные настройки Claude Code
+__pycache__/
+*.pyc
+.claude/settings.local.json

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Историческая лаборатория</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Историческая лаборатория</div>
+      <div class="branchbar">
+        <label class="field-inline">Линия истории
+          <select id="branch-select"></select>
+        </label>
+        <div class="seg" id="view-mode" hidden role="group" aria-label="Что показывать">
+          <button data-mode="real" title="Как было на самом деле">Реальность</button>
+          <button data-mode="alt" title="Мир выбранной ветки">Ветка</button>
+          <button data-mode="diff" title="Ветка поверх реальности: видно отменённое, изменённое и новое">Различия</button>
+        </div>
+        <button id="btn-new-branch" class="btn">+ Развилка</button>
+        <button id="btn-branches" class="btn">Ветки…</button>
+        <button id="btn-ai" class="btn btn-accent" hidden>ИИ-помощник</button>
+      </div>
+      <div class="spacer"></div>
+      <button id="btn-theme" class="btn btn-icon" title="Светлая / тёмная тема">◐</button>
+      <button id="btn-help" class="btn btn-icon" title="Как пользоваться">?</button>
+    </header>
+
+    <main>
+      <section class="mapwrap">
+        <div id="map"></div>
+        <div class="map-tools">
+          <div id="cat-chips" class="chips"></div>
+          <div class="map-tools-row">
+            <label class="field-inline">Показывать
+              <select id="sel-weight">
+                <option value="1">все события</option>
+                <option value="2">важные</option>
+                <option value="3">только вехи</option>
+              </select>
+            </label>
+            <label class="field-inline">Цвет
+              <select id="sel-color">
+                <option value="region">по региону</option>
+                <option value="cat">по теме</option>
+              </select>
+            </label>
+            <label class="field-inline">Державы
+              <select id="sel-areas">
+                <option value="borders">границы из атласа</option>
+                <option value="blobs">условные ареалы</option>
+                <option value="off">не показывать</option>
+              </select>
+            </label>
+            <label class="field-inline" title="Реки, озёра и города для ориентира. Города современные, с нынешними названиями.">Ориентиры
+              <select id="sel-geo">
+                <option value="all">реки и города</option>
+                <option value="water">только реки</option>
+                <option value="off">нет</option>
+              </select>
+            </label>
+            <button id="btn-world" class="btn btn-small" title="Показать весь мир">Весь мир</button>
+          </div>
+        </div>
+        <div id="map-credit" class="map-credit"></div>
+        <div id="map-hint" class="map-hint" hidden></div>
+        <div id="tooltip" class="tooltip" hidden></div>
+      </section>
+      <aside id="panel" class="panel"></aside>
+    </main>
+
+    <footer class="timebar">
+      <div class="controls">
+        <div class="stepper">
+          <button class="btn btn-small" data-step="-100" title="На век назад">−100</button>
+          <button class="btn btn-small" data-step="-10">−10</button>
+          <button class="btn btn-small" data-step="-1">−1</button>
+          <button id="btn-play" class="btn btn-play" title="Пуск / пауза (пробел)">▶</button>
+          <button class="btn btn-small" data-step="1">+1</button>
+          <button class="btn btn-small" data-step="10">+10</button>
+          <button class="btn btn-small" data-step="100" title="На век вперёд">+100</button>
+        </div>
+        <label class="field-inline">Год
+          <input id="inp-year" type="number" step="1" title="Отрицательное число — до н.э.">
+        </label>
+        <label class="field-inline">Окно
+          <select id="sel-window"></select>
+        </label>
+        <label class="field-inline">Скорость
+          <select id="sel-speed"></select>
+        </label>
+        <div class="spacer"></div>
+        <div id="status" class="status"></div>
+      </div>
+      <div id="timeline"></div>
+    </footer>
+  </div>
+
+  <dialog id="dlg"></dialog>
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script type="module" src="engine/app.js"></script>
+</body>
+</html>

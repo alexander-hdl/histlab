@@ -1,0 +1,374 @@
+// Точка входа: связывает данные, состояние, карту, шкалу времени, панель и редактор.
+import { CONFIG } from './config.js';
+import { createStore } from './core/store.js';
+import { loadPack } from './core/data.js';
+import { makeScale, addYears } from './core/time.js';
+import { BranchStore, buildWorld, viewOf } from './core/branch.js';
+import { Borders } from './core/borders.js';
+import { WorldMap } from './map/map.js';
+import { Timeline } from './timeline/timeline.js';
+import { Panel } from './ui/panel.js';
+import { Editor } from './ui/editor.js';
+import { AiAssistant } from './ui/ai.js';
+import { esc, htmlDialog } from './ui/dom.js';
+
+const $ = (sel) => document.querySelector(sel);
+
+// Крупный план из ссылки: f=p:<id державы> | f=a:<название области атласа> | f=s:<долгота>,<широта>,<радиус°>
+function parseFocus(v) {
+  if (!v) return null;
+  const kind = v[0];
+  const rest = v.slice(2);
+  if (kind === 'p' && rest) return { kind: 'polity', id: rest };
+  if (kind === 'a' && rest) return { kind: 'area', name: rest };
+  if (kind === 's') {
+    const [lon, lat, r] = rest.split(',').map(Number);
+    if ([lon, lat, r].every(Number.isFinite) && r > 0 && r <= 30) return { kind: 'spot', lon, lat, r };
+  }
+  return null;
+}
+
+async function main() {
+  const base = await loadPack(CONFIG.pack);
+  const { pack } = base;
+  const scale = makeScale(pack.timeline.stops);
+  const branches = new BranchStore();
+  await branches.loadBundled(CONFIG.branches);
+
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const hashYear = Number(hash.get('y'));
+  const store = createStore({
+    year: scale.clamp(hash.has('y') && Number.isFinite(hashYear) && hashYear !== 0 ? hashYear : pack.timeline.start),
+    window: CONFIG.defaultWindow,
+    speed: CONFIG.defaultSpeed,
+    playing: false,
+    regions: new Set(pack.regions.map((r) => r.id)),
+    cats: new Set(pack.categories.map((c) => c.id)),
+    minWeight: 1,
+    colorBy: 'region',
+    branchId: branches.get(hash.get('b')) ? hash.get('b') : null,
+    viewMode: ['real', 'alt', 'diff'].includes(hash.get('m')) ? hash.get('m') : 'alt',
+    selected: null,
+    tab: 'world',
+    areas: localStorage.getItem('histlab.areas') || 'borders', // borders | blobs | off
+    geo: localStorage.getItem('histlab.geo') || 'all', // ориентиры: all — реки и города | water — только реки | off
+    focus: parseFocus(hash.get('f')), // крупный план: {kind:'polity',id} | {kind:'area',name} | {kind:'spot',lon,lat,r}
+  });
+  const { state } = store;
+
+  let world;   // база + ветка, со статусами
+  let full;    // то же в выбранном режиме просмотра
+  let view;    // …и после фильтров
+  const byId = (list) => Object.fromEntries(list.map((x) => [x.id, x]));
+
+  const ctx = {
+    pack, scale, store, branches,
+    borders: null,
+    regionById: byId(pack.regions),
+    catById: byId(pack.categories),
+    branch: () => (state.branchId ? branches.get(state.branchId) : null),
+    world: () => world,
+    visible: () => view,
+    find: (id) => full.events.find((e) => e.id === id) || full.polities.find((p) => p.id === id) || null,
+    findReal: (id) => world.events.find((e) => e.id === id) || world.polities.find((p) => p.id === id) || null,
+    colorOf(item) {
+      const src = state.colorBy === 'cat' && item.cat ? ctx.catById[item.cat] : ctx.regionById[item.region];
+      return src ? src.color : '#777';
+    },
+    goto(year) {
+      let y = scale.clamp(year);
+      if (Math.round(y) === 0) y = y >= state.year ? 0.5 : -0.51;
+      store.set({ year: y });
+    },
+    lens: () => map.lens,
+    lensHas: (e) => map.lensHas(e),
+    // Крупный план страны, области атласа или окрестностей точки.
+    focus(f) {
+      store.set({ focus: f, selected: null, tab: 'world' });
+    },
+    select(id, opts = {}) {
+      const it = id && ctx.find(id);
+      // щелчок по державе где угодно открывает её крупный план
+      if (it && it._kind === 'polity') {
+        const y0 = Math.round(state.year);
+        if (opts.jump || y0 < it.start || y0 > it.end) ctx.goto(y0 < it.start ? it.start : y0 > it.end ? it.end : y0);
+        ctx.focus({ kind: 'polity', id: it.id });
+        return;
+      }
+      store.set({ selected: id || null });
+      if (!it) return;
+      const y = Math.round(state.year);
+      if (it._kind === 'event') {
+        const end = it.end ?? it.year;
+        if (opts.jump || y < it.year - state.window || y > end + state.window) ctx.goto(it.year);
+        map.reveal(it.lon, it.lat);
+      }
+    },
+    toggleRegion(id, additive) {
+      const all = pack.regions.map((r) => r.id);
+      let next;
+      if (additive) {
+        next = new Set(state.regions);
+        if (next.has(id)) next.delete(id); else next.add(id);
+      } else {
+        next = state.regions.size === 1 && state.regions.has(id) ? new Set(all) : new Set([id]);
+      }
+      store.set({ regions: next });
+    },
+    fitRegion(id) {
+      const r = ctx.regionById[id];
+      if (r && r.view) map.fitView(r.view);
+    },
+    tip(o) {
+      const el = $('#tooltip');
+      if (!o) { el.hidden = true; return; }
+      el.innerHTML = o.html;
+      el.hidden = false;
+      el.style.left = Math.max(8, Math.min(o.ev.clientX + 14, innerWidth - el.offsetWidth - 8)) + 'px';
+      el.style.top = Math.max(8, o.ev.clientY - el.offsetHeight - 12) + 'px';
+    },
+    act(name, id) {
+      const a = {
+        remove: () => editor.remove(id),
+        restore: () => editor.restore(id),
+        edit: () => editor.edit(id),
+        redraw: () => editor.redraw(id),
+        fork: () => editor.fork(id),
+        reveal: () => { const it = ctx.find(id); if (it) map.fitView([it.lon - 12, it.lat - 8, it.lon + 12, it.lat + 8]); },
+        unfocus: () => { store.set({ focus: null, selected: null }); map.reset(); },
+        refit: () => map.fitLens(),
+        'add-event': () => editor.event(null),
+        'add-polity': () => editor.polity(null),
+        'branch-meta': () => editor.branchMeta(),
+        'copy-branch': () => editor.copyBranch(),
+        export: () => editor.exportBranch(),
+        ai: () => ai.open(),
+      }[name];
+      if (a) a();
+    },
+  };
+
+  function rebuild() {
+    world = buildWorld(base, ctx.branch());
+    refilter();
+  }
+  function refilter() {
+    full = viewOf(world, ctx.branch() ? state.viewMode : 'real');
+    view = {
+      events: full.events.filter((e) => state.regions.has(e.region) && state.cats.has(e.cat) && e.weight >= state.minWeight),
+      polities: full.polities.filter((p) => state.regions.has(p.region)),
+    };
+  }
+  rebuild();
+
+  // исторические границы — необязательная часть пакета
+  if (pack.borders) {
+    const b = new Borders(CONFIG.pack.replace(/[^/]+$/, ''), pack.borders, () => invalidate('window'));
+    if (await b.init()) ctx.borders = b;
+  }
+
+  const map = new WorldMap($('#map'), ctx);
+  const timeline = new Timeline($('#timeline'), ctx);
+  const panel = new Panel($('#panel'), ctx);
+  const editor = new Editor(ctx, map);
+  const ai = new AiAssistant(ctx, editor);
+
+  // ——— перерисовка: все изменения состояния сводятся в один кадр ———
+  const dirty = new Set();
+  let raf = 0;
+  let shownYear = null;
+  function invalidate(what) {
+    dirty.add(what);
+    if (!raf) raf = requestAnimationFrame(flush);
+  }
+  function flush() {
+    raf = 0;
+    if (dirty.has('world')) rebuild();
+    else if (dirty.has('filter')) refilter();
+    const structural = dirty.has('world') || dirty.has('filter') || dirty.has('select');
+    const y = Math.round(state.year);
+    const redraw = structural || dirty.has('window') || y !== shownYear;
+    // карта первой: она определяет территорию крупного плана, от которой зависят шкала и панель
+    const lensBefore = map.lens ? map.lens.key : null;
+    if (redraw) map.render();
+    const lensChanged = (map.lens ? map.lens.key : null) !== lensBefore;
+    if (structural || lensChanged) timeline.renderStatic(); else timeline.renderCursor();
+    if (redraw) {
+      panel.render();
+      shownYear = y;
+    }
+    syncControls();
+    dirty.clear();
+  }
+  store.on(['branchId'], () => invalidate('world'));
+  store.on(['viewMode', 'regions', 'cats', 'minWeight', 'colorBy'], () => invalidate('filter'));
+  store.on(['selected', 'tab', 'focus'], () => invalidate('select'));
+  store.on(['window', 'areas', 'geo'], () => invalidate('window'));
+  store.on(['year', 'playing', 'speed'], () => invalidate('frame'));
+  branches.onChange(() => {
+    // открытую ветку удалили — здесь или в другой вкладке
+    if (state.branchId && !branches.get(state.branchId)) store.set({ branchId: null, selected: null, tab: 'world' });
+    fillBranches();
+    invalidate('world');
+  });
+
+  // ——— воспроизведение ———
+  let last = 0;
+  function tick(ts) {
+    if (!state.playing) return;
+    const dt = Math.min(0.1, (ts - last) / 1000);
+    last = ts;
+    const y = state.year + dt * state.speed;
+    if (y >= scale.max) { store.set({ year: scale.max, playing: false }); return; }
+    ctx.goto(y);
+    requestAnimationFrame(tick);
+  }
+  store.on(['playing'], () => {
+    if (state.playing) {
+      if (state.year >= scale.max) store.set({ year: scale.min });
+      last = performance.now();
+      requestAnimationFrame(tick);
+    }
+  });
+
+  // ——— элементы управления ———
+  const selBranch = $('#branch-select');
+  function fillBranches() {
+    selBranch.innerHTML = `<option value="">${esc(pack.title)}</option>`
+      + branches.all().map((b) => `<option value="${esc(b.id)}">⑂ ${esc(b.title)}${b._bundled ? ' (пример)' : ''}</option>`).join('');
+    selBranch.value = state.branchId || '';
+  }
+  fillBranches();
+  selBranch.onchange = () => store.set({
+    branchId: selBranch.value || null, viewMode: 'diff', selected: null, tab: selBranch.value ? 'changes' : 'world',
+  });
+  $('#view-mode').onclick = (e) => { if (e.target.dataset.mode) store.set({ viewMode: e.target.dataset.mode }); };
+  $('#btn-new-branch').onclick = () => editor.newBranch();
+  $('#btn-branches').onclick = () => editor.manage();
+  $('#btn-ai').onclick = () => ai.open();
+  $('#btn-world').onclick = () => map.reset();
+  $('#btn-help').onclick = help;
+
+  const chips = $('#cat-chips');
+  chips.innerHTML = pack.categories.map((c) => `<button class="chip" data-cat="${c.id}" style="--c:${c.color}" title="${esc(c.title)}"><span>${c.glyph}︎</span>${esc(c.title)}</button>`).join('');
+  chips.onclick = (e) => {
+    const b = e.target.closest('[data-cat]');
+    if (!b) return;
+    const id = b.dataset.cat;
+    const all = pack.categories.map((c) => c.id);
+    let next;
+    if (e.shiftKey || e.ctrlKey) {
+      next = new Set(state.cats);
+      if (next.has(id)) next.delete(id); else next.add(id);
+    } else {
+      next = state.cats.size === 1 && state.cats.has(id) ? new Set(all) : new Set([id]);
+    }
+    store.set({ cats: next });
+  };
+
+  const fill = (sel, list, fmt, cur) => {
+    sel.innerHTML = list.map((v) => `<option value="${v}"${v === cur ? ' selected' : ''}>${fmt(v)}</option>`).join('');
+  };
+  fill($('#sel-window'), CONFIG.windows, (v) => `±${v} лет`, state.window);
+  fill($('#sel-speed'), CONFIG.speeds, (v) => `${v} лет/с`, state.speed);
+  $('#sel-window').onchange = (e) => store.set({ window: Number(e.target.value) });
+  $('#sel-speed').onchange = (e) => store.set({ speed: Number(e.target.value) });
+  $('#sel-weight').onchange = (e) => store.set({ minWeight: Number(e.target.value) });
+  $('#sel-color').onchange = (e) => store.set({ colorBy: e.target.value });
+  const selAreas = $('#sel-areas');
+  if (!ctx.borders) {
+    selAreas.querySelector('[value=borders]').remove();
+    if (state.areas === 'borders') state.areas = 'blobs';
+  }
+  selAreas.value = state.areas;
+  selAreas.onchange = () => { localStorage.setItem('histlab.areas', selAreas.value); store.set({ areas: selAreas.value }); };
+  const selGeo = $('#sel-geo');
+  if (CONFIG.geo) {
+    selGeo.value = state.geo;
+    selGeo.onchange = () => { localStorage.setItem('histlab.geo', selGeo.value); store.set({ geo: selGeo.value }); };
+  } else {
+    selGeo.closest('label').hidden = true;
+  }
+  $('#btn-play').onclick = () => store.set({ playing: !state.playing });
+  const step = (d) => { store.set({ playing: false }); ctx.goto(addYears(state.year, d)); };
+  document.querySelector('.stepper').onclick = (e) => { if (e.target.dataset.step) step(Number(e.target.dataset.step)); };
+  const inpYear = $('#inp-year');
+  inpYear.min = scale.min;
+  inpYear.max = scale.max;
+  inpYear.onchange = () => { const v = Number(inpYear.value); if (Number.isFinite(v) && v !== 0) { store.set({ playing: false }); ctx.goto(v); } };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('input, textarea, select, dialog')) return;
+    if (e.key === 'Escape' && map.mode) { map.finish(null); return; }
+    if (e.key === ' ') { e.preventDefault(); store.set({ playing: !state.playing }); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      step((e.key === 'ArrowLeft' ? -1 : 1) * (e.ctrlKey ? 100 : e.shiftKey ? 10 : 1));
+    }
+    if (e.key === 'Escape') {
+      if (state.selected) store.set({ selected: null });
+      else if (state.focus) ctx.act('unfocus');
+    }
+  });
+
+  const theme = hash.get('theme') || localStorage.getItem('histlab.theme');
+  if (theme) document.documentElement.dataset.theme = theme;
+  $('#btn-theme').onclick = () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('histlab.theme', next);
+  };
+
+  let hashTimer = 0;
+  function syncControls() {
+    const br = ctx.branch();
+    $('#view-mode').hidden = !br;
+    $('#btn-ai').hidden = !br;
+    for (const b of $('#view-mode').children) b.classList.toggle('on', b.dataset.mode === state.viewMode);
+    if (selBranch.value !== (state.branchId || '')) selBranch.value = state.branchId || '';
+    for (const b of chips.children) b.classList.toggle('off', !state.cats.has(b.dataset.cat));
+    $('#btn-play').textContent = state.playing ? '❚❚' : '▶';
+    if (document.activeElement !== inpYear) inpYear.value = Math.round(state.year);
+    document.documentElement.style.setProperty('--branch', br ? br.color : 'transparent');
+    $('#status').textContent = `Событий: ${view.events.length} · держав и культур: ${view.polities.length}`
+      + (base.problems.length ? ` · проблемы в данных: ${base.problems.length}` : '')
+      + (branches.unsaved ? ' · ветки не сохраняются в браузере — сделайте «Экспорт»' : '');
+    $('#status').title = base.problems.join('\n');
+    clearTimeout(hashTimer);
+    hashTimer = setTimeout(() => {
+      const p = new URLSearchParams({ y: Math.round(state.year) });
+      if (state.branchId) { p.set('b', state.branchId); p.set('m', state.viewMode); }
+      if (state.selected) p.set('sel', state.selected);
+      const f = state.focus;
+      if (f) p.set('f', f.kind === 'polity' ? `p:${f.id}` : f.kind === 'area' ? `a:${f.name}` : `s:${f.lon},${f.lat},${f.r}`);
+      history.replaceState(null, '', '#' + p);
+    }, 400);
+  }
+
+  function help() {
+    htmlDialog(`<div class="form help"><h2>Как пользоваться</h2>
+      <p><b>Шкала времени.</b> Тяните бегунок или щёлкайте по шкале. У каждого региона своя дорожка: точки — события. Стрелки ← → двигают на год, с Shift — на десять, с Ctrl — на век. Пробел запускает ход времени.</p>
+      <p><b>Окно.</b> События показываются, если они попадают в окно вокруг выбранного года (по умолчанию ±25 лет); чем дальше от года, тем бледнее метка.</p>
+      <p><b>Карта.</b> Колесо мыши — масштаб, перетаскивание — сдвиг. Цветные области — державы и культуры этого года: щелчок по метке или области открывает описание. Переключатель «Державы» выбирает, чем закрашивать сушу: границами из исторического атласа (год действующего среза подписан в углу карты; серым показаны государства и народы, которых нет в базе) или условными ареалами. Реки, озёра и города нарисованы для ориентира и появляются по мере приближения; города — современные, с нынешними названиями (переключатель «Ориентиры»).</p>
+      <p><b>Крупный план.</b> Щелчок по стране приближает карту к ней и затеняет остальное; справа появляется «История этой земли» — все события внутри этих границ за все эпохи, а на карте бледными метками с годом показаны события других времён. Двойной щелчок по любой точке открывает крупный план её окрестностей. Выйти — кнопка «← Весь мир» или Esc.</p>
+      <p><b>Панель справа</b> показывает, что происходит в каждом регионе одновременно. В карточке события есть раздел «В это же время в других регионах».</p>
+      <p><b>Фильтры.</b> Щелчок по теме над картой или по названию региона на шкале оставляет только её; с Shift — добавляет или убирает.</p>
+      <p><b>Альтернативная история.</b> Нажмите «+ Развилка», задайте год и что пошло иначе. Дальше в карточках событий появятся кнопки «Отменить в ветке» и «Изменить в ветке», а на вкладке «Изменения ветки» — добавление своих событий и держав и ИИ-помощник. Режим «Различия» показывает ветку поверх реальности: отменённое — пунктиром, новое — ромбами.</p>
+      <div class="actions"><span class="spacer"></span><button class="btn btn-accent" data-a="ok">Понятно</button></div></div>`,
+    (d, close) => { d.onclick = (e) => { if (e.target.dataset.a) close(null); }; }, 'wide');
+  }
+
+  await map.loadLand(CONFIG.land);
+  if (CONFIG.geo) map.loadGeo(CONFIG.geo); // не ждём: ориентиры появятся, когда загрузятся
+  invalidate('world');
+  if (hash.get('sel')) ctx.select(hash.get('sel'));
+  if (hash.get('r')) ctx.fitRegion(hash.get('r')); // ссылка может сразу открыть регион
+  window.histlab = { ctx, map, timeline, store, editor, ai, flush }; // для отладки из консоли
+}
+
+main().catch((e) => {
+  console.error(e);
+  document.getElementById('panel').innerHTML = `<div class="p-body"><h2>Не удалось запустить</h2><p class="text">${esc(e.message)}</p>
+    <p class="text">Сайт нужно открывать через локальный сервер (start.bat), а не двойным щелчком по index.html.</p></div>`;
+});
