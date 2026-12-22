@@ -1,0 +1,306 @@
+[
+  {
+    "id": "rg-maurya-magadha",
+    "parent": "maurya",
+    "name": "Магадха",
+    "kind": "область",
+    "start": -321,
+    "end": -185,
+    "seeds": [
+      [
+        85,
+        25.3
+      ],
+      [
+        81,
+        26
+      ]
+    ],
+    "text": "Ядро империи со столицей Паталипутрой.",
+    "approx": true
+  },
+  {
+    "id": "rg-maurya-avanti",
+    "parent": "maurya",
+    "name": "Аванти",
+    "kind": "провинция",
+    "start": -321,
+    "end": -185,
+    "seeds": [
+      [
+        75.8,
+        23.3
+      ]
+    ],
+    "text": "Западная провинция с центром в Удджайне.",
+    "approx": true
+  },
+  {
+    "id": "rg-maurya-surashtra",
+    "parent": "maurya",
+    "name": "Саураштра",
+    "kind": "область",
+    "start": -321,
+    "end": -185,
+    "seeds": [
+      [
+        71.5,
+        22.3
+      ]
+    ],
+    "text": "Полуостров Катхиавар с морской торговлей.",
+    "approx": true
+  },
+  {
+    "id": "rg-maurya-uttarapatha",
+    "parent": "maurya",
+    "name": "Уттарапатха",
+    "kind": "провинция",
+    "start": -317,
+    "end": -185,
+    "seeds": [
+      [
+        73,
+        33
+      ],
+      [
+        75,
+        30
+      ]
+    ],
+    "text": "Северо-западная провинция с центром в Таксиле.",
+    "approx": true
+  },
+  {
+    "id": "rg-maurya-arachosia",
+    "parent": "maurya",
+    "name": "Арахосия и Паропамис",
+    "kind": "область",
+    "start": -303,
+    "end": -185,
+    "seeds": [
+      [
+        68,
+        33
+      ]
+    ],
+    "text": "Земли, уступленные Селевком Чандрагупте.",
+    "approx": true
+  },
+  {
+    "id": "rg-maurya-dakshina",
+    "parent": "maurya",
+    "name": "Дакшинапатха",
+    "kind": "провинция",
+    "start": -297,
+    "end": -185,
+    "seeds": [
+      [
+        77,
+        15.5
+      ],
+      [
+        76,
+        19
+      ]
+    ],
+    "text": "Южная провинция с центром в Суварнагири.",
+    "approx": true
+  },
+  {
+    "id": "rg-maurya-kalinga",
+    "parent": "maurya",
+    "name": "Калинга",
+    "kind": "провинция",
+    "start": -261,
+    "end": -185,
+    "seeds": [
+      [
+        85,
+        20.3
+      ],
+      [
+        83,
+        18.5
+      ]
+    ],
+    "text": "Покорена Ашокой в кровопролитной войне около 261 до н.э.",
+    "approx": true
+  },
+  {
+    "id": "rg-mughal-delhi",
+    "parent": "mughal",
+    "name": "Дели",
+    "kind": "суба",
+    "start": 1526,
+    "end": 1857,
+    "seeds": [
+      [
+        77.2,
+        28.8
+      ]
+    ],
+    "text": "Столичная область.",
+    "approx": true
+  },
+  {
+    "id": "rg-mughal-agra",
+    "parent": "mughal",
+    "name": "Агра",
+    "kind": "суба",
+    "start": 1526,
+    "end": 1784,
+    "seeds": [
+      [
+        78.2,
+        26.8
+      ]
+    ],
+    "text": "Вторая столичная область с Агрой и Фатехпур-Сикри.",
+    "approx": true
+  },
+  {
+    "id": "rg-mughal-lahore",
+    "parent": "mughal",
+    "name": "Лахор",
+    "kind": "суба",
+    "start": 1526,
+    "end": 1752,
+    "seeds": [
+      [
+        74,
+        31.8
+      ]
+    ],
+    "text": "Пенджаб.",
+    "approx": true
+  },
+  {
+    "id": "rg-mughal-kabul",
+    "parent": "mughal",
+    "name": "Кабул",
+    "kind": "суба",
+    "start": 1526,
+    "end": 1738,
+    "seeds": [
+      [
+        69,
+        34.3
+      ]
+    ],
+    "text": "Северо-западные ворота империи.",
+    "approx": true
+  },
+  {
+    "id": "rg-mughal-malwa",
+    "parent": "mughal",
+    "name": "Мальва",
+    "kind": "суба",
+    "start": 1562,
+    "end": 1737,
+    "seeds": [
+      [
+        76.3,
+        23.2
+      ]
+    ],
+    "text": "Центральная Индия на пути в Декан.",
+    "approx": true
+  },
+  {
+    "id": "rg-mughal-gujarat",
+    "parent": "mughal",
+    "name": "Гуджарат",
+    "kind": "суба",
+    "start": 1573,
+    "end": 1753,
+    "seeds": [
+      [
+        72,
+        23
+      ]
+    ],
+    "text": "Богатые порты западного побережья.",
+    "approx": true
+  },
+  {
+    "id": "rg-mughal-bengal",
+    "parent": "mughal",
+    "name": "Бенгалия",
+    "kind": "суба",
+    "start": 1576,
+    "end": 1740,
+    "seeds": [
+      [
+        89,
+        24
+      ],
+      [
+        85.5,
+        21
+      ]
+    ],
+    "text": "Самая доходная провинция, позднее под самостоятельными навабами.",
+    "approx": true
+  },
+  {
+    "id": "rg-mughal-awadh",
+    "parent": "mughal",
+    "name": "Авадх и Аллахабад",
+    "kind": "суба",
+    "start": 1526,
+    "end": 1739,
+    "seeds": [
+      [
+        82,
+        26
+      ]
+    ],
+    "text": "Среднее течение Ганга.",
+    "approx": true
+  },
+  {
+    "id": "rg-mughal-deccan",
+    "parent": "mughal",
+    "name": "Декан",
+    "kind": "суба",
+    "start": 1600,
+    "end": 1724,
+    "seeds": [
+      [
+        76,
+        19.5
+      ],
+      [
+        78,
+        15
+      ]
+    ],
+    "stages": [
+      {
+        "from": 1600,
+        "seeds": [
+          [
+            75.5,
+            20
+          ]
+        ]
+      },
+      {
+        "from": 1687,
+        "seeds": [
+          [
+            76,
+            19.5
+          ],
+          [
+            78,
+            15
+          ]
+        ]
+      }
+    ],
+    "text": "Южные провинции, расширенные Аурангзебом.",
+    "approx": true
+  }
+]

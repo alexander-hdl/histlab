@@ -247,7 +247,10 @@
   "lat": 40.5,
   "region": "neareast",
   "cat": "economy",
-  "weight": 3
+  "weight": 3,
+  "sources": [
+   "https://www.metmuseum.org/essays/trade-between-the-romans-and-the-empires-of-asia"
+  ]
  },
  {
   "id": "ne-0070-jerusalem",
@@ -438,6 +441,18 @@
   "region": "neareast",
   "cat": "war",
   "weight": 3
+ },
+ {
+  "id": "ne-1187-hattin",
+  "title": "Битва при Хаттине",
+  "year": 1187,
+  "lon": 35.44,
+  "lat": 32.8,
+  "region": "neareast",
+  "cat": "war",
+  "weight": 2,
+  "place": "Рога Хаттина близ Тивериады, Галилея",
+  "text": "Армия королевства уничтожена; в октябре 1187 г. Саладин взял Иерусалим."
  },
  {
   "id": "ne-1258-baghdad",

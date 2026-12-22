@@ -4344,7 +4344,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "sources": ["https://www.thecanadianencyclopedia.ca/en/article/confederation"]
  },
  {
   "id": "new-france",
@@ -5074,7 +5075,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "sources": ["https://origins.osu.edu/read/war-pacific-and-fate-south-america"]
  },
  {
   "id": "chile",

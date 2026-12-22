@@ -1,0 +1,438 @@
+[
+  {
+    "id": "rg-aboriginal-arnhem",
+    "parent": "aboriginal",
+    "name": "Арнемленд",
+    "kind": "культурная область",
+    "start": -3000,
+    "end": 1788,
+    "seeds": [
+      [
+        134,
+        -13.5
+      ]
+    ],
+    "text": "Тропический север с богатейшей наскальной живописью.",
+    "approx": true
+  },
+  {
+    "id": "rg-aboriginal-kimberley",
+    "parent": "aboriginal",
+    "name": "Кимберли",
+    "kind": "культурная область",
+    "start": -3000,
+    "end": 1788,
+    "seeds": [
+      [
+        126,
+        -16.5
+      ]
+    ],
+    "text": "Северо-запад с образами ванджина.",
+    "approx": true
+  },
+  {
+    "id": "rg-aboriginal-pilbara",
+    "parent": "aboriginal",
+    "name": "Пилбара и запад",
+    "kind": "культурная область",
+    "start": -3000,
+    "end": 1788,
+    "seeds": [
+      [
+        118,
+        -23
+      ]
+    ],
+    "text": "Сухой запад с тысячами петроглифов.",
+    "approx": true
+  },
+  {
+    "id": "rg-aboriginal-desert",
+    "parent": "aboriginal",
+    "name": "Западная пустыня",
+    "kind": "культурная область",
+    "start": -3000,
+    "end": 1788,
+    "seeds": [
+      [
+        125,
+        -25
+      ],
+      [
+        133,
+        -23.5
+      ]
+    ],
+    "text": "Обширные пустыни с подвижными группами, связанными сетью родства и обряда.",
+    "approx": true
+  },
+  {
+    "id": "rg-aboriginal-southwest",
+    "parent": "aboriginal",
+    "name": "Юго-Запад (нунгар)",
+    "kind": "культурная область",
+    "start": -3000,
+    "end": 1788,
+    "seeds": [
+      [
+        117.3,
+        -32.5
+      ]
+    ],
+    "text": "Земли народа нунгар.",
+    "approx": true
+  },
+  {
+    "id": "rg-aboriginal-eyre",
+    "parent": "aboriginal",
+    "name": "Бассейн озера Эйр",
+    "kind": "культурная область",
+    "start": -3000,
+    "end": 1788,
+    "seeds": [
+      [
+        138.5,
+        -28
+      ]
+    ],
+    "text": "Засушливый центр с дальними путями обмена.",
+    "approx": true
+  },
+  {
+    "id": "rg-aboriginal-murray",
+    "parent": "aboriginal",
+    "name": "Муррей и Дарлинг",
+    "kind": "культурная область",
+    "start": -3000,
+    "end": 1788,
+    "seeds": [
+      [
+        144,
+        -35
+      ]
+    ],
+    "text": "Речная страна с плотным населением и рыболовными ловушками.",
+    "approx": true
+  },
+  {
+    "id": "rg-aboriginal-east",
+    "parent": "aboriginal",
+    "name": "Восточное побережье",
+    "kind": "культурная область",
+    "start": -3000,
+    "end": 1788,
+    "seeds": [
+      [
+        151,
+        -30
+      ],
+      [
+        149,
+        -35.5
+      ]
+    ],
+    "text": "Влажные побережья и Большой Водораздельный хребет.",
+    "approx": true
+  },
+  {
+    "id": "rg-aboriginal-queensland",
+    "parent": "aboriginal",
+    "name": "Кейп-Йорк и Квинсленд",
+    "kind": "культурная область",
+    "start": -3000,
+    "end": 1788,
+    "seeds": [
+      [
+        143,
+        -15
+      ],
+      [
+        145,
+        -20
+      ]
+    ],
+    "text": "Северо-восток, связанный обменом с островами Торресова пролива.",
+    "approx": true
+  },
+  {
+    "id": "rg-maori-northland",
+    "parent": "maori",
+    "name": "Те-Таи-Токерау",
+    "kind": "область",
+    "start": 1350,
+    "end": 1840,
+    "seeds": [
+      [
+        174,
+        -35.6
+      ]
+    ],
+    "text": "Северная оконечность, земли нгапухи и соседей.",
+    "approx": true
+  },
+  {
+    "id": "rg-maori-tainui",
+    "parent": "maori",
+    "name": "Таинуи (Уаикато)",
+    "kind": "область",
+    "start": 1350,
+    "end": 1840,
+    "seeds": [
+      [
+        175.2,
+        -37.8
+      ]
+    ],
+    "text": "Земли потомков экипажа каноэ «Таинуи».",
+    "approx": true
+  },
+  {
+    "id": "rg-maori-arawa",
+    "parent": "maori",
+    "name": "Те-Арава и Матаатуа",
+    "kind": "область",
+    "start": 1350,
+    "end": 1840,
+    "seeds": [
+      [
+        176.5,
+        -38.3
+      ]
+    ],
+    "text": "Залив Пленти и вулканическое плато.",
+    "approx": true
+  },
+  {
+    "id": "rg-maori-tairawhiti",
+    "parent": "maori",
+    "name": "Те-Таи-Равити",
+    "kind": "область",
+    "start": 1350,
+    "end": 1840,
+    "seeds": [
+      [
+        177.8,
+        -38.4
+      ],
+      [
+        176.6,
+        -39.8
+      ]
+    ],
+    "text": "Восточное побережье Северного острова.",
+    "approx": true
+  },
+  {
+    "id": "rg-maori-taranaki",
+    "parent": "maori",
+    "name": "Таранаки",
+    "kind": "область",
+    "start": 1350,
+    "end": 1840,
+    "seeds": [
+      [
+        174.3,
+        -39.3
+      ]
+    ],
+    "text": "Земли вокруг горы Таранаки.",
+    "approx": true
+  },
+  {
+    "id": "rg-maori-south-north",
+    "parent": "maori",
+    "name": "Те-Уполу-о-те-Ика",
+    "kind": "область",
+    "start": 1350,
+    "end": 1840,
+    "seeds": [
+      [
+        175.5,
+        -40.7
+      ]
+    ],
+    "text": "Южная оконечность Северного острова.",
+    "approx": true
+  },
+  {
+    "id": "rg-maori-waipounamu",
+    "parent": "maori",
+    "name": "Те-Ваипоунаму",
+    "kind": "область",
+    "start": 1350,
+    "end": 1840,
+    "seeds": [
+      [
+        171.2,
+        -43.5
+      ],
+      [
+        169,
+        -45.3
+      ]
+    ],
+    "text": "Южный остров, источник нефрита; позднее главным народом здесь стали нгаи-таху.",
+    "approx": true
+  },
+  {
+    "id": "rg-hawaii-hawaii",
+    "parent": "hawaii",
+    "name": "Гавайи",
+    "kind": "остров",
+    "start": 1795,
+    "end": 1893,
+    "seeds": [
+      [
+        204.5,
+        19.6
+      ]
+    ],
+    "text": "Самый большой остров, родина Камеамеа I."
+  },
+  {
+    "id": "rg-hawaii-maui",
+    "parent": "hawaii",
+    "name": "Мауи",
+    "kind": "остров",
+    "start": 1795,
+    "end": 1893,
+    "seeds": [
+      [
+        203.6,
+        20.8
+      ],
+      [
+        203,
+        21.1
+      ]
+    ],
+    "text": "Мауи с Молокаи и Ланаи."
+  },
+  {
+    "id": "rg-hawaii-oahu",
+    "parent": "hawaii",
+    "name": "Оаху",
+    "kind": "остров",
+    "start": 1795,
+    "end": 1893,
+    "seeds": [
+      [
+        202,
+        21.45
+      ]
+    ],
+    "text": "Остров с Гонолулу, завоёванный в 1795 году."
+  },
+  {
+    "id": "rg-hawaii-kauai",
+    "parent": "hawaii",
+    "name": "Кауаи",
+    "kind": "остров",
+    "start": 1810,
+    "end": 1893,
+    "seeds": [
+      [
+        200.5,
+        22.05
+      ]
+    ],
+    "text": "Вошёл в королевство по соглашению 1810 года."
+  },
+  {
+    "id": "rg-tuitonga-tongatapu",
+    "parent": "tuitonga",
+    "name": "Тонгатапу",
+    "kind": "остров",
+    "start": 950,
+    "end": 1600,
+    "seeds": [
+      [
+        184.8,
+        -21.2
+      ]
+    ],
+    "text": "Главный остров с резиденцией туи-тонга.",
+    "approx": true
+  },
+  {
+    "id": "rg-tuitonga-haapai",
+    "parent": "tuitonga",
+    "name": "Хаапай",
+    "kind": "архипелаг",
+    "start": 950,
+    "end": 1600,
+    "seeds": [
+      [
+        185.6,
+        -19.9
+      ]
+    ],
+    "text": "Средняя группа островов Тонга.",
+    "approx": true
+  },
+  {
+    "id": "rg-tuitonga-vavau",
+    "parent": "tuitonga",
+    "name": "Вавау",
+    "kind": "архипелаг",
+    "start": 950,
+    "end": 1600,
+    "seeds": [
+      [
+        186,
+        -18.7
+      ]
+    ],
+    "text": "Северная группа островов Тонга.",
+    "approx": true
+  },
+  {
+    "id": "rg-tuitonga-samoa",
+    "parent": "tuitonga",
+    "name": "Самоа",
+    "kind": "архипелаг",
+    "start": 1200,
+    "end": 1250,
+    "seeds": [
+      [
+        188,
+        -14
+      ]
+    ],
+    "text": "Под тонганской властью, пока самоанцы не изгнали пришельцев.",
+    "approx": true
+  },
+  {
+    "id": "rg-tuitonga-lau",
+    "parent": "tuitonga",
+    "name": "Острова Лау",
+    "kind": "архипелаг",
+    "start": 1200,
+    "end": 1600,
+    "seeds": [
+      [
+        181.3,
+        -18
+      ]
+    ],
+    "text": "Восток Фиджи в тонганской сфере влияния.",
+    "approx": true
+  },
+  {
+    "id": "rg-tuitonga-uvea",
+    "parent": "tuitonga",
+    "name": "Увеа",
+    "kind": "остров",
+    "start": 1400,
+    "end": 1600,
+    "seeds": [
+      [
+        183.8,
+        -13.4
+      ]
+    ],
+    "text": "Остров Уоллис, покорённый выходцами с Тонга.",
+    "approx": true
+  }
+]

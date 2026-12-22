@@ -1,10 +1,13 @@
 // Карта мира: суша, ареалы держав, события. Ничего не знает о содержании — рисует то, что дали.
 import { d3, feature } from '../lib.js';
-import { dist, activeAt, shapeAt, nameAt } from '../core/data.js';
+import { dist, activeAt, shapeAt, nameAt, stageAt } from '../core/data.js';
 import { fmtSpan, fmtYear, fmtYearShort } from '../core/time.js';
 import { GeoLayer } from './geo.js';
+import { buildCells } from './regions.js';
 
 const MARK_R = { 1: 3.6, 2: 5.2, 3: 7 };
+// с какого масштаба виден исторический город: по рангу
+const PLACE_K = { 1: 1.8, 2: 3.2, 3: 5.5 };
 
 // Сглаживание грубого многоугольника (алгоритм Чайкина) и приведение к GeoJSON.
 function ringToGeo(poly) {
@@ -37,6 +40,7 @@ export class WorldMap {
     this.k = 1;
     this.t = d3.zoomIdentity;
     this.geoCache = new WeakMap();
+    this.areaCache = new WeakMap();
     this.mode = null; // null | {type:'point'|'poly', ...}
     // без анимаций: по системной настройке «уменьшить движение» или с параметром still=1 в ссылке
     this.still = matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.includes('still=1');
@@ -44,17 +48,30 @@ export class WorldMap {
     this.svg = d3.select(el).append('svg').attr('class', 'map-svg');
     const defs = this.svg.append('defs');
     defs.append('clipPath').attr('id', 'land-clip').append('use').attr('href', '#land-path');
+    // контур державы, разделённой на области, и ячейки выбранной области
+    this.pTerr = defs.append('clipPath').attr('id', 'terr-clip').append('path');
+    this.pCells = defs.append('clipPath').attr('id', 'cells-clip').append('path');
     this.root = this.svg.append('g');
     this.pSphere = this.root.append('path').attr('class', 'sphere');
     this.pGrat = this.root.append('path').attr('class', 'graticule');
     this.pLand = this.root.append('path').attr('class', 'land').attr('id', 'land-path');
     this.gHalo = this.root.append('g').attr('class', 'polity-halos');
     this.gPol = this.root.append('g').attr('class', 'polities').attr('clip-path', 'url(#land-clip)');
+    this.gRegions = this.root.append('g').attr('class', 'regions').attr('clip-path', 'url(#land-clip)')
+      .append('g').attr('clip-path', 'url(#terr-clip)');
+    this.gRegFill = this.gRegions.append('g');
+    this.gRegEdge = this.gRegions.append('g');
     this.gWater = this.root.append('g').attr('class', 'water');      // реки и озёра — поверх держав, под затенением
     this.pVeil = this.root.append('path').attr('class', 'veil');      // затенение всего, что вне крупного плана
+    // крупный план области: затенение остальной части державы
+    this.pVeilIn = this.root.append('g').attr('clip-path', 'url(#terr-clip)').append('path').attr('class', 'veil');
     this.pLens = this.root.append('path').attr('class', 'lens-edge'); // контур территории крупного плана
+    // контур области: рёбра ячеек внутри державы и контур державы внутри ячеек
+    this.pRegEdge = this.root.append('g').attr('clip-path', 'url(#terr-clip)').append('path').attr('class', 'lens-edge');
+    this.pRegRim = this.root.append('g').attr('clip-path', 'url(#cells-clip)').append('path').attr('class', 'lens-edge');
     this.gPolLabels = this.root.append('g').attr('class', 'polity-labels');
     this.gGeoMarks = this.root.append('g').attr('class', 'geo-marks'); // города и подписи рек
+    this.gPlaces = this.root.append('g').attr('class', 'places');     // исторические города
     this.gEvents = this.root.append('g').attr('class', 'events');
     this.gLabels = this.root.append('g').attr('class', 'event-labels');
     this.gDraw = this.root.append('g').attr('class', 'draw');
@@ -119,7 +136,9 @@ export class WorldMap {
     // сверху оставляем место под фильтры, чтобы они не закрывали сушу
     this.projection.fitExtent([[6, this.toolsHeight()], [w - 6, h - 6]], { type: 'Sphere' });
     this.geoCache = new WeakMap();
+    this.areaCache = new WeakMap();
     this.areaSig = null;
+    this.regionSig = null;
     if (this.lens) this.lens.stale = true; // контур линзы посчитан в старой проекции
     this.fitKey = null;
     this.sphereD = this.path({ type: 'Sphere' });
@@ -164,8 +183,10 @@ export class WorldMap {
       .filter((o) => o.xy && (!o.ghost || (L && o.inside)))
       .sort((a, b) => b.ghost - a.ghost || b.d - a.d || a.e.weight - b.e.weight);
     this.pVeil.attr('d', L ? `${this.sphereD} ${L.d}` : null);
-    this.pLens.attr('d', L ? L.d : null).classed('frozen', !!L && !L.live);
-    if (L && this.fitKey !== L.key) { this.fitKey = L.key; this.fitLens(); }
+    this.pLens.attr('d', L && L.kind !== 'region' ? L.d : null).classed('frozen', !!L && !L.live);
+    this.renderRegions(y);
+    // приближаем заново, только если сменилась сама территория, а не деление внутри неё
+    if (L && this.fitKey !== L.fit) { this.fitKey = L.fit; this.fitLens(); }
     if (!L) this.fitKey = null;
 
     const sel = state.selected;
@@ -197,6 +218,13 @@ export class WorldMap {
   }
 
   // Проекция области из среза границ (кэшируется, пока не изменится размер карты).
+  // Площадь области атласа на экране (кэшируется вместе с геометрией).
+  pieceArea(geo) {
+    let a = this.areaCache.get(geo);
+    if (a === undefined) { a = this.path.area(geo); this.areaCache.set(geo, a); }
+    return a;
+  }
+
   fgeom(f) {
     let g = this.geoCache.get(f);
     if (!g) {
@@ -261,6 +289,15 @@ export class WorldMap {
           if (!b || b.size < item.size) biggest.set(p.id, item);
         }
       });
+      // Культура, от которой в срезе атласа остались одни обрывки (атлас показывает отдельные народы),
+      // рисуется ещё и своим условным ареалом: иначе её крупный план и области рассыпаются.
+      const sum = new Map();
+      for (const it of areas) if (it.p && it.p.kind === 'culture') sum.set(it.p.id, (sum.get(it.p.id) || 0) + this.pieceArea(it.geo));
+      for (const [id, a] of sum) {
+        const g = this.geom(shapeAt(inView.get(id), y));
+        if (g.area === undefined) g.area = this.path.area(g.geo);
+        if (a < 0.35 * g.area) { covered.delete(id); biggest.delete(id); }
+      }
       for (const it of areas) it.label = !it.p || biggest.get(it.p.id) === it;
     }
     if (mode !== 'off') {
@@ -287,6 +324,7 @@ export class WorldMap {
 
     // события
     const L = this.lens;
+    const places = this.shownPlaces(); // исторические города этого года и масштаба
     const symbol = (o) => {
       const r = (MARK_R[o.e.weight] || 4) * (o.ghost ? 0.72 : 1);
       const type = o.e._status === 'added' ? d3.symbolDiamond : d3.symbolCircle;
@@ -310,6 +348,26 @@ export class WorldMap {
     ev.select('circle.ring').attr('r', (o) => (MARK_R[o.e.weight] || 4) + 4);
     ev.order();
 
+    // подписи областей — раньше подписей держав: в крупном плане они важнее
+    const regLabels = [];
+    for (const o of (L && this.cells ? this.cells : [])) {
+      const sx = this.t.applyX(o.xy[0]);
+      const sy = this.t.applyY(o.xy[1]);
+      const tw = o.name.length * 6.6 + 4;
+      if (sx < 0 || sy < 0 || sx > this.w || sy > this.h) continue;
+      // квадратики городов часто стоят у самой точки области — сдвигаем подпись выше или ниже
+      const clear = (b) => free(b) && !places.some((c) => c.sx + 4 > b[0] && c.sx - 4 < b[2] && c.sy + 4 > b[1] && c.sy - 4 < b[3]);
+      const dy = [0, -14, 14, -28, 28].find((d) => clear([sx - tw / 2, sy + d - 8, sx + tw / 2, sy + d + 8]));
+      if (dy === undefined) continue;
+      boxes.push([sx - tw / 2, sy + dy - 8, sx + tw / 2, sy + dy + 8]);
+      regLabels.push({ ...o, dy });
+    }
+    this.gPolLabels.selectAll('text.reg-label').data(regLabels, (o) => o.id).join('text')
+      .attr('class', (o) => `reg-label${L.region && L.region.id === o.id ? ' on' : ''}`)
+      .attr('transform', (o) => `translate(${o.xy[0]},${o.xy[1]}) scale(${1 / k})`)
+      .attr('y', (o) => o.dy + 4)
+      .text((o) => o.name);
+
     // подписи держав
     // сначала державы пакета, потом нейтральные области атласа; внутри — от крупных к мелким
     const polLabels = (this.areas || [])
@@ -324,7 +382,7 @@ export class WorldMap {
         boxes.push(box);
         return o;
       }).filter(Boolean);
-    this.gPolLabels.selectAll('text').data(polLabels, (o) => o.key).join('text')
+    this.gPolLabels.selectAll('text.pol-label').data(polLabels, (o) => o.key).join('text')
       .attr('class', (o) => `pol-label ${o.p ? `st-${o.p._status}` : 'neutral'}`)
       .attr('transform', (o) => `translate(${o.c[0]},${o.c[1]}) scale(${1 / k})`)
       .style('--c', (o) => o.color)
@@ -337,6 +395,7 @@ export class WorldMap {
       const sy = this.t.applyY(o.xy[1]);
       boxes.push([sx - r, sy - r, sx + r, sy + r]);
     }
+    for (const c of places) boxes.push([c.sx - 4, c.sy - 4, c.sx + 4, c.sy + 4]);
     // в крупном плане подписываем всё, что внутри территории (и события других эпох — с годом), а внешнее не подписываем
     const cand = this.evs.filter((o) => sel === o.e.id || (L ? o.inside : o.e.weight >= 2 || o.d <= win * 0.4 || k > 3))
       .sort((a, b) => (sel === b.e.id) - (sel === a.e.id) || a.ghost - b.ghost || a.long - b.long || b.e.weight - a.e.weight || a.d - b.d)
@@ -365,10 +424,160 @@ export class WorldMap {
       .style('opacity', (l) => (sel === l.o.e.id ? 1 : l.o.ghost ? 0.75 : l.o.long && l.o.d === 0 ? 0.65 : 1 - 0.6 * (l.o.d / win)))
       .text((l) => l.text);
 
+    this.renderPlaces(places, boxes, free);
+
     // ориентиры — в последнюю очередь, на оставшемся свободном месте
-    this.geo.render({ k, t: this.t, w: this.w, h: this.h, boxes, free, mode: state.geo, lens: !!L });
+    this.geo.render({ k, t: this.t, w: this.w, h: this.h, boxes, free, mode: state.geo, lens: !!L, skip: places.map((c) => [c.p.lon, c.p.lat]) });
 
     this.renderDraw();
+  }
+
+  // Города, которые надо показать: существуют в этом году, достаточно крупны для масштаба и попадают в окно.
+  shownPlaces() {
+    const { state } = this.ctx.store;
+    const y = Math.round(state.year);
+    const L = this.lens;
+    const out = [];
+    for (const p of this.ctx.places) {
+      if (!activeAt(p, y) || (p.region && !state.regions.has(p.region))) continue;
+      const inside = !L || this.lensHas(p);
+      if (!(L && inside) && this.k < (PLACE_K[p.rank] || PLACE_K[3]) / (L ? 1.5 : 1)) continue;
+      const xy = this.projection([p.lon, p.lat]);
+      if (!xy) continue;
+      const sx = this.t.applyX(xy[0]);
+      const sy = this.t.applyY(xy[1]);
+      if (sx < 4 || sy < 4 || sx > this.w - 4 || sy > this.h - 4) continue;
+      out.push({ p, xy, sx, sy, inside, name: nameAt(p, y) });
+    }
+    return out.sort((a, b) => b.inside - a.inside || (a.p.rank || 3) - (b.p.rank || 3));
+  }
+
+  // Квадратик виден всегда, подпись — если для неё нашлось место.
+  renderPlaces(list, boxes, free) {
+    const k = this.k;
+    const L = this.lens;
+    for (const c of list) {
+      const tw = c.name.length * 6 + 4;
+      const spots = [
+        { box: [c.sx + 6, c.sy - 7, c.sx + 6 + tw, c.sy + 7], x: 6, y: 4, anchor: 'start' },
+        { box: [c.sx - 6 - tw, c.sy - 7, c.sx - 6, c.sy + 7], x: -6, y: 4, anchor: 'end' },
+        { box: [c.sx - tw / 2, c.sy + 10, c.sx + tw / 2, c.sy + 24], x: 0, y: 21, anchor: 'middle' },
+        { box: [c.sx - tw / 2, c.sy - 24, c.sx + tw / 2, c.sy - 10], x: 0, y: -13, anchor: 'middle' },
+      ];
+      // город, открытый крупным планом, подписан всегда
+      c.label = spots.find((s) => free(s.box)) || (L && L.place && L.place.id === c.p.id ? spots[2] : null);
+      if (c.label) boxes.push(c.label.box);
+    }
+    const g = this.gPlaces.selectAll('g.place').data(list, (c) => c.p.id).join((enter) => {
+      const n = enter.append('g').attr('class', 'place');
+      n.append('rect').attr('class', 'hit').attr('x', -7).attr('y', -7).attr('width', 14).attr('height', 14);
+      n.append('rect').attr('class', 'mark').attr('x', -3).attr('y', -3).attr('width', 6).attr('height', 6);
+      n.append('text');
+      return n;
+    });
+    g.attr('class', (c) => `place r${c.p.rank || 3}${c.inside ? '' : ' out'}${L && L.place && L.place.id === c.p.id ? ' on' : ''}`)
+      .attr('transform', (c) => `translate(${c.xy[0]},${c.xy[1]}) scale(${1 / k})`)
+      .on('click', (ev, c) => {
+        if (this.mode) return;
+        ev.stopPropagation();
+        clearTimeout(this.clickTimer);
+        this.clickTimer = setTimeout(() => this.ctx.focus({ kind: 'place', id: c.p.id }), 230);
+      })
+      .on('mousemove', (ev, c) => this.tip(ev, `<b>${esc(c.name)}</b><br>${esc(c.p.open ? `с ${fmtYear(c.p.start, c.p.approx)}` : fmtSpan(c.p.start, c.p.end, c.p.approx))}`))
+      .on('mouseleave', () => this.tip(null));
+    g.select('text').text((c) => (c.label ? c.name : ''))
+      .attr('x', (c) => (c.label ? c.label.x : 0)).attr('y', (c) => (c.label ? c.label.y : 0))
+      .attr('text-anchor', (c) => (c.label ? c.label.anchor : 'start'));
+    g.order();
+  }
+
+  // ——— области державы ———
+
+  // Деление показывается в крупном плане державы или её области, если в этом году действуют хотя бы две области.
+  renderRegions(y) {
+    const L = this.lens;
+    const sel = L && L.kind === 'region' ? L.region.id : null;
+    const show = L && L.cellData;
+    const sig = show ? `${L.key}|${L.d}` : '';
+    if (sig === this.regionSig) return;
+    this.regionSig = sig;
+    const C = show ? L.cellData : null;
+    const list = !show || (sel === null && L.regions.length < 2) ? [] : L.regions.map((r) => ({
+      id: r.id, r, d: C.d.get(r.id), name: nameAt(r, y), xy: C.first.has(r.id) ? C.first.get(r.id).xy : null,
+    })).filter((o) => o.d && o.xy);
+    this.cells = list;
+    this.pTerr.attr('d', show ? L.terr : null);
+    this.pCells.attr('d', sel ? C.d.get(sel) : null);
+    this.gRegFill.selectAll('path').data(list, (o) => o.id).join('path')
+      .attr('class', (o) => `reg-cell${o.id === sel ? ' on' : ''}`)
+      .attr('d', (o) => o.d)
+      .on('click', (ev, o) => {
+        if (this.mode) return;
+        ev.stopPropagation();
+        clearTimeout(this.clickTimer);
+        this.clickTimer = setTimeout(() => this.ctx.focus({ kind: 'region', id: o.id }), 230);
+      })
+      .on('mousemove', (ev, o) => this.tip(ev, `<b>${esc(o.name)}</b><br>${esc(o.r.kind || '')}`))
+      .on('mouseleave', () => this.tip(null));
+    this.gRegEdge.selectAll('path').data(list.length ? [C.edges.map((e) => e.d).join('')] : []).join('path')
+      .attr('class', 'reg-edge').attr('d', (d) => d);
+    const [x0, y0, x1, y1] = sel ? C.frame : [];
+    this.pVeilIn.attr('d', sel ? `M${x0},${y0}H${x1}V${y1}H${x0}Z${C.d.get(sel)}` : null);
+    this.pRegEdge.attr('d', sel ? C.edges.filter((e) => e.a === sel || e.b === sel).map((e) => e.d).join('') || null : null);
+    this.pRegRim.attr('d', sel ? L.terr : null);
+  }
+
+  // Территория державы в году y: области атласа с карты, иначе — её условный ареал.
+  territory(polity, y) {
+    const items = this.areas.filter((o) => o.p && o.p.id === polity.id);
+    if (items.length) return { key: items.map((o) => o.key).join('+'), geos: items.map((o) => o.geo), d: items.map((o) => o.d).join(' ') };
+    const s = shapeAt(polity, y);
+    const g = this.geom(s);
+    return { key: `p:${polity.id}@${s.from}`, geos: [g.geo], d: g.d };
+  }
+
+  bounds(geos) {
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const g of geos) {
+      const b = this.path.bounds(g);
+      if (!Number.isFinite(b[0][0])) continue;
+      x0 = Math.min(x0, b[0][0]); y0 = Math.min(y0, b[0][1]);
+      x1 = Math.max(x1, b[1][0]); y1 = Math.max(y1, b[1][1]);
+    }
+    return Number.isFinite(x0) ? [[x0, y0], [x1, y1]] : null;
+  }
+
+  // Добавить к линзе деление на области; возвращает часть ключа, меняющуюся вместе с набором областей и этапами.
+  addCells(lens, y) {
+    const regions = this.ctx.regionsOf(lens.polity.id, y);
+    const b = this.bounds(lens.geos);
+    if (!b || regions.length < (lens.kind === 'region' ? 1 : 2)) return '';
+    lens.regions = regions;
+    lens.terr = lens.d;
+    lens.cellData = buildCells(regions, y, this.projection, b);
+    return regions.map((r) => `${r.id}@${stageAt(r, y).from}:${nameAt(r, y)}`).join(',');
+  }
+
+  // В чьей державе и области лежит точка в текущем году (для «хлебных крошек» города).
+  locate(lon, lat) {
+    const y = Math.round(this.ctx.store.state.year);
+    // берег в атласе грубый, и приморский город может оказаться «в море» — тогда ищем в четверти-половине градуса
+    const owned = (this.areas || []).filter((o) => o.p).sort((a, b) => a.size - b.size);
+    let hit = null;
+    for (const r of [0, 0.25, 0.5]) {
+      const near = r ? [[r, 0], [-r, 0], [0, r], [0, -r]] : [[0, 0]];
+      hit = owned.find((o) => near.some(([dx, dy]) => d3.geoContains(o.geo, [lon + dx, lat + dy])));
+      if (hit) break;
+    }
+    if (!hit) return {};
+    const regions = this.ctx.regionsOf(hit.p.id, y);
+    let region = null;
+    if (regions.length) {
+      const C = buildCells(regions, y, this.projection, this.bounds([hit.geo]));
+      const id = C.owner(this.projection([lon, lat]));
+      region = regions.find((r) => r.id === id) || null;
+    }
+    return { polity: hit.p, region };
   }
 
   tip(ev, html) {
@@ -378,21 +587,49 @@ export class WorldMap {
   // ——— крупный план ———
 
   // «Линза» — территория, на которую наведён крупный план: её контур, название и ключ.
-  // Источник — state.focus: держава пакета, область атласа или окрестности точки.
-  resolveLens(y) {
-    const f = this.ctx.store.state.focus;
+  // Источник — state.focus: держава пакета или её область, город, область атласа или окрестности точки.
+  resolveLens(y, f = this.ctx.store.state.focus) {
     const prev = this.lens;
     if (!f) { this.lens = null; return; }
-    const fkey = f.kind === 'polity' ? `p:${f.id}` : f.kind === 'area' ? `a:${f.name}` : `s:${f.lon},${f.lat},${f.r}`;
+    const fkey = f.kind === 'area' ? `a:${f.name}` : f.kind === 'spot' ? `s:${f.lon},${f.lat},${f.r}` : `${f.kind}:${f.id}`;
     let lens = null;
-    if (f.kind === 'spot') {
+    const region = f.kind === 'region' ? this.ctx.regions.find((r) => r.id === f.id) : null;
+    if (f.kind === 'region') {
+      const polity = region ? this.ctx.find(region.parent) : null;
+      if (polity && activeAt(polity, y) && activeAt(region, y)) {
+        const t = this.territory(polity, y);
+        lens = { geos: t.geos, d: t.d, kind: 'region', polity, region, name: nameAt(region, y), live: true, year: y };
+        const sig = this.addCells(lens, y);
+        if (sig) {
+          lens.fit = `${fkey}|${t.key}|${stageAt(region, y).from}`;
+          lens.key = `${fkey}|${t.key}#${sig}`;
+        } else lens = null;
+      }
+      if (!lens && region) {
+        // области (или самой державы) в этом году нет — возвращаемся к державе
+        const back = { kind: 'polity', id: region.parent };
+        queueMicrotask(() => this.ctx.store.set({ focus: back }));
+        this.resolveLens(y, back);
+        return;
+      }
+    } else if (f.kind === 'place') {
+      const p = this.ctx.places.find((x) => x.id === f.id);
+      if (p) {
+        const r = p.r || 1.2;
+        const geo = d3.geoCircle().center([p.lon, p.lat]).radius(r).precision(2)();
+        const live = activeAt(p, y);
+        const name = nameAt(p, y);
+        lens = { key: `${fkey}|${name}|${live}`, fit: fkey, geos: [geo], d: this.path(geo), name, kind: 'place', place: p, spot: { lon: p.lon, lat: p.lat, r }, live, year: y };
+      }
+    } else if (f.kind === 'spot') {
       const geo = d3.geoCircle().center([f.lon, f.lat]).radius(f.r).precision(2)();
-      lens = { key: fkey, geos: [geo], d: this.path(geo), name: 'Окрестности точки', kind: 'spot', spot: f, live: true, year: y };
+      lens = { key: fkey, fit: fkey, geos: [geo], d: this.path(geo), name: 'Окрестности точки', kind: 'spot', spot: f, live: true, year: y };
     } else {
       const items = this.areas.filter((o) => (f.kind === 'polity' ? o.p && o.p.id === f.id : !o.p && o.raw === f.name));
       const polity = f.kind === 'polity' ? this.ctx.find(f.id) : null;
       if (items.length) {
-        lens = { key: items.map((o) => o.key).join('+'), geos: items.map((o) => o.geo), d: items.map((o) => o.d).join(' '), name: items[0].name, note: items[0].p ? '' : items[0].note, kind: f.kind, polity, live: true, year: y };
+        const t = items.map((o) => o.key).join('+');
+        lens = { key: t, fit: t, geos: items.map((o) => o.geo), d: items.map((o) => o.d).join(' '), name: items[0].name, note: items[0].p ? '' : items[0].note, kind: f.kind, polity, live: true, year: y };
       } else if (f.kind === 'area' && !prev && this.ctx.borders && this.ctx.borders.pending(y)) {
         this.lens = null; // срез границ ещё грузится — подождём, не сбрасывая крупный план
         return;
@@ -400,16 +637,21 @@ export class WorldMap {
         lens = null; // державы в этой линии истории нет (например, отменена в ветке)
       } else if (prev && prev.fkey === fkey) {
         // в этом году её на карте нет — держим последние известные границы
-        lens = { ...prev, live: false, polity: polity || prev.polity, stale: false, d: prev.stale ? prev.geos.map((g) => this.path(g)).join(' ') : prev.d };
+        lens = { ...prev, key: prev.fit, cellData: null, regions: null, live: false, polity: polity || prev.polity, stale: false, d: prev.stale ? prev.geos.map((g) => this.path(g)).join(' ') : prev.d };
       } else if (polity) {
         const yy = Math.max(polity.start, Math.min(polity.end, y));
         const g = this.geom(shapeAt(polity, yy));
-        lens = { key: `p:${polity.id}@${yy}`, geos: [g.geo], d: g.d, name: nameAt(polity, yy), kind: 'polity', polity, live: activeAt(polity, y), year: yy };
+        lens = { key: `p:${polity.id}@${yy}`, fit: `p:${polity.id}@${yy}`, geos: [g.geo], d: g.d, name: nameAt(polity, yy), kind: 'polity', polity, live: activeAt(polity, y), year: yy };
       }
+    }
+    // деление державы на области
+    if (lens && lens.kind === 'polity' && lens.live && lens.polity) {
+      const sig = this.addCells(lens, y);
+      lens.key = sig ? `${lens.fit}#${sig}` : lens.fit;
     }
     if (lens) {
       lens.fkey = fkey;
-      lens.center = lens.kind === 'spot' ? [f.lon, f.lat] : d3.geoCentroid(lens.geos[0]);
+      lens.center = lens.spot ? [lens.spot.lon, lens.spot.lat] : lens.region ? stageAt(lens.region, y).seeds[0] : d3.geoCentroid(lens.geos[0]);
       lens.has = prev && prev.key === lens.key ? prev.has : new Map();
     } else {
       queueMicrotask(() => this.ctx.store.set({ focus: null })); // показывать нечего — выходим из крупного плана
@@ -425,9 +667,11 @@ export class WorldMap {
     let v = L.has.get(key);
     if (v === undefined) {
       const pt = [e.lon, e.lat];
-      v = L.kind === 'spot'
+      v = L.spot
         ? d3.geoDistance(pt, [L.spot.lon, L.spot.lat]) <= (L.spot.r * Math.PI) / 180
         : L.geos.some((g) => d3.geoContains(g, pt));
+      // в крупном плане области — только то, что ближе к её точкам, чем к соседским
+      if (v && L.kind === 'region') v = L.cellData.owner(this.projection(pt)) === L.region.id;
       L.has.set(key, v);
     }
     return v;
@@ -437,18 +681,46 @@ export class WorldMap {
   fitLens() {
     const L = this.lens;
     if (!L) return;
-    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
-    for (const g of L.geos) {
-      const b = this.path.bounds(g);
-      if (!Number.isFinite(b[0][0])) continue;
-      x0 = Math.min(x0, b[0][0]); y0 = Math.min(y0, b[0][1]);
-      x1 = Math.max(x1, b[1][0]); y1 = Math.max(y1, b[1][1]);
+    let box = this.bounds(L.geos);
+    if (!box) return;
+    // держава с дальним куском на другом краю карты (Россия с Аляской за 180-м меридианом):
+    // приближаем к основной части, а не ко всей ширине мира
+    if (box[1][0] - box[0][0] > this.w * 0.6) box = this.mainBounds(L.geos) || box;
+    let [[x0, y0], [x1, y1]] = box;
+    // область — пересечение габаритов её ячеек и державы
+    const cell = L.kind === 'region' && L.cellData.box.get(L.region.id);
+    if (cell) {
+      x0 = Math.max(x0, cell[0][0]); y0 = Math.max(y0, cell[0][1]);
+      x1 = Math.min(x1, cell[1][0]); y1 = Math.min(y1, cell[1][1]);
     }
-    if (!Number.isFinite(x0)) return;
     const top = this.toolsHeight(); // сверху лежат фильтры
     const k = Math.max(1, Math.min(60, 0.8 / Math.max((x1 - x0) / this.w, (y1 - y0) / (this.h - top))));
     const t = d3.zoomIdentity.translate(this.w / 2, (this.h + top) / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
     this.go(t, 650);
+  }
+
+  // Габарит самой большой части территории и частей рядом с ней; далёкие куски не учитываются.
+  mainBounds(geos) {
+    const parts = [];
+    for (const g of geos) {
+      const polys = g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : [];
+      for (const c of polys) {
+        const poly = { type: 'Polygon', coordinates: c };
+        const b = this.path.bounds(poly);
+        if (Number.isFinite(b[0][0])) parts.push({ b, a: this.path.area(poly) });
+      }
+    }
+    if (parts.length < 2) return null;
+    parts.sort((p, q) => q.a - p.a);
+    const main = parts[0].b;
+    const mx = (main[0][0] + main[1][0]) / 2;
+    const out = [[...main[0]], [...main[1]]];
+    for (const { b } of parts.slice(1)) {
+      if (Math.abs((b[0][0] + b[1][0]) / 2 - mx) > this.w * 0.3) continue;
+      out[0][0] = Math.min(out[0][0], b[0][0]); out[0][1] = Math.min(out[0][1], b[0][1]);
+      out[1][0] = Math.max(out[1][0], b[1][0]); out[1][1] = Math.max(out[1][1], b[1][1]);
+    }
+    return out;
   }
 
   // ——— навигация ———

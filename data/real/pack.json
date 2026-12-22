@@ -38,6 +38,7 @@
     { "from": 1789,  "to": 1914,  "title": "Долгий XIX век" },
     { "from": 1914,  "to": 2000,  "title": "Новейшее время" }
   ],
+  "battles": "battles/index.json",
   "borders": {
     "index": "borders/index.json",
     "match": "borders/match.json",
@@ -53,6 +54,8 @@
       "polities/europe.json", "polities/neareast.json", "polities/africa.json", "polities/southasia.json",
       "polities/eastasia.json", "polities/namerica.json", "polities/samerica.json", "polities/oceania.json",
       "polities/modern.json"
-    ]
+    ],
+    "places": ["places/europe.json", "places/neareast.json", "places/africa.json", "places/southasia.json", "places/eastasia.json", "places/namerica.json", "places/samerica.json", "places/oceania.json"],
+    "regions": ["regions/europe.json", "regions/neareast.json", "regions/africa.json", "regions/southasia.json", "regions/eastasia.json", "regions/namerica.json", "regions/samerica.json", "regions/oceania.json"]
   }
 }

@@ -79,7 +79,8 @@ export class GeoLayer {
 
   // mode: all — реки, озёра и города; water — без городов; off — ничего.
   // boxes/free — общий с картой учёт занятого места: ориентиры подписываются последними и никого не заслоняют.
-  render({ k, t, w, h, boxes, free, mode, lens }) {
+  // skip — координаты показанных исторических городов: современный город рядом с ними не повторяем.
+  render({ k, t, w, h, boxes, free, mode, lens, skip = [] }) {
     const on = this.ready && mode !== 'off';
     this.gWater.style('display', on ? null : 'none');
     if (!on) { this.gMarks.selectAll('*').remove(); return; }
@@ -105,6 +106,7 @@ export class GeoLayer {
         if (cities.length >= 45) break;
         const s = seen(o);
         if (!s) continue;
+        if (skip.some((ll) => d3.geoDistance(o.ll, ll) < (0.4 * Math.PI) / 180)) continue;
         const tw = o.n.length * 5.7 + 4;
         const dot = [s[0] - 3, s[1] - 3, s[0] + 3, s[1] + 3];
         if (!free(dot)) continue;

@@ -150,7 +150,11 @@
   "lat": 9.6,
   "region": "africa",
   "cat": "culture",
-  "weight": 1
+  "weight": 1,
+  "sources": [
+   "https://www.eurekalert.org/news-releases/922277",
+   "https://archaeology.org/issues/online/features/the-nok-of-nigeria/"
+  ]
  },
  {
   "id": "af-bc331-alexandria",
@@ -514,6 +518,18 @@
   "region": "africa",
   "cat": "economy",
   "weight": 1
+ },
+ {
+  "id": "af-1879-isandlwana",
+  "title": "Битва при Изандлване",
+  "year": 1879,
+  "lon": 30.65,
+  "lat": -28.36,
+  "region": "africa",
+  "cat": "war",
+  "weight": 2,
+  "place": "Изандлвана, Зулуленд",
+  "text": "Зулусы уничтожили лагерь: тяжелейшее поражение британской армии от африканского войска в XIX веке. В июле 1879 г. королевство всё же было разгромлено при Улунди."
  },
  {
   "id": "af-1885-congo-free-state",

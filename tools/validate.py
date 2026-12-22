@@ -1,10 +1,11 @@
 """Проверка данных исторической лаборатории.
 
     python tools/validate.py            — проверить весь пакет data/real и ветки
-    python tools/validate.py файл.json  — проверить отдельные файлы событий/держав
+    python tools/validate.py файл.json  — проверить отдельные файлы событий, держав, городов, областей
 """
 import json
 import pathlib
+import re
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -40,7 +41,20 @@ def check_year(where, y, name="year"):
     return True
 
 
+def check_sources(o, where):
+    if "sources" not in o:
+        return
+    src = o["sources"]
+    if not isinstance(src, list) or not src:
+        err(where, "sources должен быть непустым списком ссылок")
+        return
+    for u in src:
+        if not isinstance(u, str) or not re.fullmatch(r"https?://\S+", u):
+            err(where, f"sources: не похоже на ссылку: {u}")
+
+
 def check_event(e, where, partial=False):
+    check_sources(e, where)
     need = ["id", "year", "title", "text", "place", "lon", "lat", "region", "cat", "weight"]
     if not partial:
         for k in need:
@@ -65,7 +79,122 @@ def check_event(e, where, partial=False):
         warnings.append(f"{where}: длинный текст ({len(e['text'])})")
 
 
+def is_int(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def check_names(o, where):
+    names = o.get("names", [])
+    if not isinstance(names, list):
+        err(where, "names должен быть списком")
+        return
+    prev = None
+    for i, n in enumerate(names):
+        if not isinstance(n, dict) or not is_int(n.get("from")) or not isinstance(n.get("name"), str):
+            err(where, f"names[{i}]: нужны поля from (год) и name (строка)")
+            continue
+        if prev is not None and n["from"] <= prev:
+            err(where, "names должны идти по возрастанию from")
+        prev = n["from"]
+
+
+def check_gaps(o, where):
+    if "gaps" not in o:
+        return
+    gaps = o["gaps"]
+    if not isinstance(gaps, list) or not all(isinstance(g, list) and len(g) == 2 and all(map(is_int, g)) for g in gaps):
+        err(where, "gaps: нужен список пар [с, по] из целых лет")
+        return
+    start, end = o.get("start"), o.get("end", YMAX)
+    prev = None
+    for a, b in gaps:
+        if a == 0 or b == 0:
+            err(where, "gaps: нулевого года нет")
+        if b < a:
+            err(where, f"gaps: пара [{a}, {b}] задом наперёд")
+        if is_int(start) and is_int(end) and not (start < a and b < end):
+            err(where, f"gaps: [{a}, {b}] выходит за срок существования")
+        if prev is not None and a <= prev:
+            err(where, "gaps пересекаются или идут не по порядку")
+        prev = b
+
+
+def check_fields(o, where, need, strings):
+    for k in need:
+        if k not in o:
+            err(where, f"нет поля {k}")
+    for k in strings:
+        if k in o and (not isinstance(o[k], str) or not o[k].strip()):
+            err(where, f"{k} должен быть непустой строкой")
+    for k in ("start", "end"):
+        if k in o:
+            check_year(where, o[k], k)
+    if is_int(o.get("start")) and is_int(o.get("end")) and o["end"] < o["start"]:
+        err(where, "end раньше start")
+    check_names(o, where)
+    check_gaps(o, where)
+    check_sources(o, where)
+
+
+def check_place(p, where):
+    check_fields(p, where, ["id", "name", "lon", "lat", "region", "start", "rank", "text"], ["id", "name", "text"])
+    if not str(p.get("id", "")).startswith("pl-"):
+        err(where, "id города начинается с pl-")
+    if "lon" in p and "lat" in p:
+        check_point(where, p["lon"], p["lat"])
+    if "region" in p and p["region"] not in REGIONS:
+        err(where, f"неизвестный регион {p['region']}")
+    if "rank" in p and p["rank"] not in (1, 2, 3):
+        err(where, "rank должен быть 1, 2 или 3")
+    if "approx" in p and not isinstance(p["approx"], bool):
+        err(where, "approx должен быть true или false")
+
+
+def check_seeds(seeds, where):
+    if not isinstance(seeds, list) or not 1 <= len(seeds) <= 4:
+        err(where, "seeds: нужно от 1 до 4 точек")
+        return
+    for pt in seeds:
+        if not (isinstance(pt, list) and len(pt) == 2):
+            err(where, f"точка должна быть [lon, lat]: {pt}")
+        else:
+            check_point(where, pt[0], pt[1], lon_max=260)
+
+
+def check_region(r, where, polities, places):
+    check_fields(r, where, ["id", "parent", "name", "kind", "start", "end", "seeds", "text"], ["id", "parent", "name", "kind", "text"])
+    if not str(r.get("id", "")).startswith("rg-"):
+        err(where, "id области начинается с rg-")
+    parent = polities.get(r.get("parent"))
+    if parent is None:
+        if "parent" in r:
+            err(where, f"нет державы {r['parent']}")
+    elif all(is_int(x.get(k)) for x in (r, parent) for k in ("start", "end")):
+        if r["start"] < parent["start"] or r["end"] > parent["end"]:
+            err(where, f"годы {r['start']}..{r['end']} выходят за годы державы {parent['start']}..{parent['end']}")
+    if "seeds" in r:
+        check_seeds(r["seeds"], where)
+    stages = r.get("stages", [])
+    if not isinstance(stages, list):
+        err(where, "stages должен быть списком")
+        stages = []
+    prev = None
+    for i, s in enumerate(stages):
+        w = f"{where} stages[{i}]"
+        if not isinstance(s, dict) or not is_int(s.get("from")) or "seeds" not in s:
+            err(w, "нужны поля from (год) и seeds")
+            continue
+        if prev is not None and s["from"] <= prev:
+            err(w, "этапы должны идти по возрастанию from")
+        prev = s["from"]
+        check_seeds(s["seeds"], w)
+    if "capital" in r and r["capital"] not in places:
+        err(where, f"столицы {r['capital']} нет среди городов")
+
+
 def check_polity(p, where, partial=False):
+    check_sources(p, where)
+    check_gaps(p, where)
     if not partial:
         for k in ["id", "name", "kind", "region", "start", "end", "text", "shapes"]:
             if k not in p:
@@ -116,11 +245,30 @@ def load(path):
         return None
 
 
+def kind_of(o):
+    if "parent" in o or "seeds" in o:
+        return "regions"
+    if "shapes" in o or "kind" in o:
+        return "polities"
+    if "year" not in o and ("start" in o or "rank" in o):
+        return "places"
+    return "events"
+
+
 def is_polity(o):
     return "shapes" in o or "kind" in o
 
 
-def check_file(path, ids, stats):
+def records(kind):
+    out = {}
+    for rel in pack["files"].get(kind, []):
+        p = PACK / rel
+        if p.exists():
+            out.update({o.get("id"): o for o in load(p) or [] if isinstance(o, dict)})
+    return out
+
+
+def check_file(path, ids, stats, refs):
     data = load(path)
     if data is None:
         return
@@ -133,7 +281,15 @@ def check_file(path, ids, stats):
         if o.get("id") in ids:
             err(where, "повтор id")
         ids.add(o.get("id"))
-        if is_polity(o):
+        stats["sourced"] += "sources" in o
+        kind = kind_of(o)
+        if kind == "regions":
+            check_region(o, where, *refs)
+            stats["regions"] += 1
+        elif kind == "places":
+            check_place(o, where)
+            stats["places"] += 1
+        elif kind == "polities":
             check_polity(o, where)
             stats["polities"] += 1
         else:
@@ -143,17 +299,18 @@ def check_file(path, ids, stats):
 
 
 def main():
-    ids, stats = set(), {"events": 0, "polities": 0, "by_region": {}}
+    ids, stats = set(), {"events": 0, "polities": 0, "places": 0, "regions": 0, "sourced": 0, "by_region": {}}
+    refs = (records("polities"), records("places"))
     args = sys.argv[1:]
     if args:
         for a in args:
-            check_file(a, ids, stats)
+            check_file(a, ids, stats, refs)
     else:
-        for kind in ("events", "polities"):
-            for rel in pack["files"][kind]:
+        for kind in ("events", "polities", "places", "regions"):
+            for rel in pack["files"].get(kind, []):
                 p = PACK / rel
                 if p.exists():
-                    check_file(p, ids, stats)
+                    check_file(p, ids, stats, refs)
                 else:
                     warnings.append(f"нет файла {rel}")
         # ссылки между событиями
@@ -197,7 +354,8 @@ def main():
         print("предупреждение:", w)
     for e in errors:
         print("ОШИБКА:", e)
-    print(f"событий: {stats['events']}, держав: {stats['polities']}, по регионам: {stats['by_region']}")
+    print(f"событий: {stats['events']}, держав: {stats['polities']}, городов: {stats['places']}, областей: {stats['regions']}, по регионам: {stats['by_region']}")
+    print(f"записей с источниками: {stats['sourced']} из {stats['events'] + stats['polities'] + stats['places'] + stats['regions']}")
     print("ошибок:", len(errors), "предупреждений:", len(warnings))
     sys.exit(1 if errors else 0)
 

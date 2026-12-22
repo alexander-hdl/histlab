@@ -124,6 +124,18 @@
   "weight": 2
  },
  {
+  "id": "eu-bc480-salamis",
+  "title": "Саламинское сражение",
+  "year": -480,
+  "lon": 23.56,
+  "lat": 37.95,
+  "region": "europe",
+  "cat": "war",
+  "weight": 2,
+  "place": "пролив у острова Саламин, Аттика",
+  "text": "Победа греков: персидский флот разбит, Ксеркс вернулся в Азию, оставив в Греции сухопутное войско Мардония."
+ },
+ {
   "id": "eu-bc0447-parthenon",
   "year": -447,
   "end": -432,
@@ -163,6 +175,18 @@
   "region": "europe",
   "cat": "science",
   "weight": 1
+ },
+ {
+  "id": "eu-bc216-cannae",
+  "title": "Битва при Каннах",
+  "year": -216,
+  "lon": 16.13,
+  "lat": 41.3,
+  "region": "europe",
+  "cat": "war",
+  "weight": 2,
+  "place": "Канны, Апулия",
+  "text": "Римская армия окружена и почти полностью уничтожена; двойной охват при Каннах стал образцом военного искусства."
  },
  {
   "id": "eu-bc0058-gaul",
@@ -433,6 +457,18 @@
   "weight": 2
  },
  {
+  "id": "eu-1242-ice",
+  "title": "Ледовое побоище",
+  "year": 1242,
+  "lon": 27.7,
+  "lat": 58.25,
+  "region": "europe",
+  "cat": "war",
+  "weight": 2,
+  "place": "лёд Чудского озера, у «Вороньего камня»",
+  "text": "Победа Александра; в том же году Орден заключил мир и отказался от захваченных новгородских земель."
+ },
+ {
   "id": "eu-1308-comedy",
   "year": 1308,
   "end": 1320,
@@ -444,7 +480,10 @@
   "lat": 44.42,
   "region": "europe",
   "cat": "culture",
-  "weight": 1
+  "weight": 1,
+  "sources": [
+   "https://www.worldhistory.org/Dante_Alighieri/"
+  ]
  },
  {
   "id": "eu-1347-blackdeath",
@@ -557,6 +596,9 @@
   "weight": 2,
   "links": [
    "eu-1687-newton"
+  ],
+  "sources": [
+   "https://www.mhs.ox.ac.uk/exhibits/the-renaissance-in-astronomy/objects/15-copernicus-de-revolutionibus-orbium-coelestium-1543/"
   ]
  },
  {
@@ -610,6 +652,18 @@
   "region": "europe",
   "cat": "politics",
   "weight": 2
+ },
+ {
+  "id": "eu-1709-poltava",
+  "title": "Полтавская битва",
+  "year": 1709,
+  "lon": 34.55,
+  "lat": 49.63,
+  "region": "europe",
+  "cat": "war",
+  "weight": 2,
+  "place": "Полтава",
+  "text": "Шведская армия разгромлена, Карл XII бежал в османские владения. Победа переломила ход Северной войны в пользу России."
  },
  {
   "id": "eu-1751-encyclopedie",

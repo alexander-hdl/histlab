@@ -1,7 +1,7 @@
 // Точка входа: связывает данные, состояние, карту, шкалу времени, панель и редактор.
 import { CONFIG } from './config.js';
 import { createStore } from './core/store.js';
-import { loadPack } from './core/data.js';
+import { loadPack, activeAt } from './core/data.js';
 import { makeScale, addYears } from './core/time.js';
 import { BranchStore, buildWorld, viewOf } from './core/branch.js';
 import { Borders } from './core/borders.js';
@@ -10,17 +10,21 @@ import { Timeline } from './timeline/timeline.js';
 import { Panel } from './ui/panel.js';
 import { Editor } from './ui/editor.js';
 import { AiAssistant } from './ui/ai.js';
+import { BattleView } from './ui/battle.js';
 import { esc, htmlDialog } from './ui/dom.js';
 
 const $ = (sel) => document.querySelector(sel);
 
 // Крупный план из ссылки: f=p:<id державы> | f=a:<название области атласа> | f=s:<долгота>,<широта>,<радиус°>
+// | f=c:<id города> | f=g:<id области>
 function parseFocus(v) {
   if (!v) return null;
   const kind = v[0];
   const rest = v.slice(2);
   if (kind === 'p' && rest) return { kind: 'polity', id: rest };
   if (kind === 'a' && rest) return { kind: 'area', name: rest };
+  if (kind === 'c' && rest) return { kind: 'place', id: rest };
+  if (kind === 'g' && rest) return { kind: 'region', id: rest };
   if (kind === 's') {
     const [lon, lat, r] = rest.split(',').map(Number);
     if ([lon, lat, r].every(Number.isFinite) && r > 0 && r <= 30) return { kind: 'spot', lon, lat, r };
@@ -52,7 +56,7 @@ async function main() {
     tab: 'world',
     areas: localStorage.getItem('histlab.areas') || 'borders', // borders | blobs | off
     geo: localStorage.getItem('histlab.geo') || 'all', // ориентиры: all — реки и города | water — только реки | off
-    focus: parseFocus(hash.get('f')), // крупный план: {kind:'polity',id} | {kind:'area',name} | {kind:'spot',lon,lat,r}
+    focus: parseFocus(hash.get('f')), // крупный план: {kind:'polity',id} | {kind:'area',name} | {kind:'spot',lon,lat,r} | {kind:'place',id} | {kind:'region',id}
   });
   const { state } = store;
 
@@ -63,6 +67,14 @@ async function main() {
 
   const ctx = {
     pack, scale, store, branches,
+    // города и области ветками не меняются: всегда из реального пакета
+    places: base.places,
+    regions: base.regions,
+    battles: base.battles,
+    packBase: CONFIG.pack.replace(/[^/]+$/, ''),
+    battleFor: (eventId) => base.battles.find((b) => b.event === eventId) || null,
+    regionsOf: (polityId, y) => base.regions.filter((r) => r.parent === polityId && activeAt(r, y)),
+    locate: (lon, lat) => map.locate(lon, lat),
     borders: null,
     regionById: byId(pack.regions),
     catById: byId(pack.categories),
@@ -137,6 +149,10 @@ async function main() {
         reveal: () => { const it = ctx.find(id); if (it) map.fitView([it.lon - 12, it.lat - 8, it.lon + 12, it.lat + 8]); },
         unfocus: () => { store.set({ focus: null, selected: null }); map.reset(); },
         refit: () => map.fitLens(),
+        'go-polity': () => ctx.focus({ kind: 'polity', id }),
+        'go-region': () => ctx.focus({ kind: 'region', id }),
+        'go-place': () => ctx.focus({ kind: 'place', id }),
+        battle: () => ctx.openBattle && ctx.openBattle(id),
         'add-event': () => editor.event(null),
         'add-polity': () => editor.polity(null),
         'branch-meta': () => editor.branchMeta(),
@@ -163,11 +179,16 @@ async function main() {
 
   // исторические границы — необязательная часть пакета
   if (pack.borders) {
-    const b = new Borders(CONFIG.pack.replace(/[^/]+$/, ''), pack.borders, () => invalidate('window'));
+    const b = new Borders(ctx.packBase, pack.borders, () => invalidate('window'));
     if (await b.init()) ctx.borders = b;
   }
 
   const map = new WorldMap($('#map'), ctx);
+  // ход сражений — отдельный экран поверх страницы
+  Object.defineProperty(ctx, 'land', { get: () => map.land });
+  const battleView = new BattleView(ctx);
+  ctx.openBattle = (id) => battleView.open(id);
+  battleView.onChange = () => syncControls();
   const timeline = new Timeline($('#timeline'), ctx);
   const panel = new Panel($('#panel'), ctx);
   const editor = new Editor(ctx, map);
@@ -245,6 +266,8 @@ async function main() {
   $('#view-mode').onclick = (e) => { if (e.target.dataset.mode) store.set({ viewMode: e.target.dataset.mode }); };
   $('#btn-new-branch').onclick = () => editor.newBranch();
   $('#btn-branches').onclick = () => editor.manage();
+  $('#btn-battles').hidden = !ctx.battles.length;
+  $('#btn-battles').onclick = () => battleView.list();
   $('#btn-ai').onclick = () => ai.open();
   $('#btn-world').onclick = () => map.reset();
   $('#btn-help').onclick = help;
@@ -340,8 +363,10 @@ async function main() {
       const p = new URLSearchParams({ y: Math.round(state.year) });
       if (state.branchId) { p.set('b', state.branchId); p.set('m', state.viewMode); }
       if (state.selected) p.set('sel', state.selected);
+      if (battleView.current) p.set('bt', battleView.current);
       const f = state.focus;
-      if (f) p.set('f', f.kind === 'polity' ? `p:${f.id}` : f.kind === 'area' ? `a:${f.name}` : `s:${f.lon},${f.lat},${f.r}`);
+      if (f) p.set('f', f.kind === 'area' ? `a:${f.name}` : f.kind === 'spot' ? `s:${f.lon},${f.lat},${f.r}`
+        : `${{ polity: 'p', place: 'c', region: 'g' }[f.kind]}:${f.id}`);
       history.replaceState(null, '', '#' + p);
     }, 400);
   }
@@ -351,7 +376,8 @@ async function main() {
       <p><b>Шкала времени.</b> Тяните бегунок или щёлкайте по шкале. У каждого региона своя дорожка: точки — события. Стрелки ← → двигают на год, с Shift — на десять, с Ctrl — на век. Пробел запускает ход времени.</p>
       <p><b>Окно.</b> События показываются, если они попадают в окно вокруг выбранного года (по умолчанию ±25 лет); чем дальше от года, тем бледнее метка.</p>
       <p><b>Карта.</b> Колесо мыши — масштаб, перетаскивание — сдвиг. Цветные области — державы и культуры этого года: щелчок по метке или области открывает описание. Переключатель «Державы» выбирает, чем закрашивать сушу: границами из исторического атласа (год действующего среза подписан в углу карты; серым показаны государства и народы, которых нет в базе) или условными ареалами. Реки, озёра и города нарисованы для ориентира и появляются по мере приближения; города — современные, с нынешними названиями (переключатель «Ориентиры»).</p>
-      <p><b>Крупный план.</b> Щелчок по стране приближает карту к ней и затеняет остальное; справа появляется «История этой земли» — все события внутри этих границ за все эпохи, а на карте бледными метками с годом показаны события других времён. Двойной щелчок по любой точке открывает крупный план её окрестностей. Выйти — кнопка «← Весь мир» или Esc.</p>
+      <p><b>Крупный план.</b> Щелчок по стране приближает карту к ней и затеняет остальное; справа появляется «История этой земли» — все события внутри этих границ за все эпохи, а на карте бледными метками с годом показаны события других времён. Двойной щелчок по любой точке открывает крупный план её окрестностей. В крупном плане державы щелчок по области приближает её; квадратики — исторические города, щелчок по ним открывает крупный план города. Выйти — кнопка «← Весь мир» или Esc.</p>
+      <p><b>Сражения.</b> Кнопка «Сражения» вверху открывает список схем: ход боя по фазам, с отрядами и стрелками манёвров. Та же схема открывается кнопкой «Ход сражения» в карточке события и из раздела «Сражения здесь» в крупном плане. Стрелки ← → листают фазы, пробел запускает показ, Esc закрывает. Схемы условные.</p>
       <p><b>Панель справа</b> показывает, что происходит в каждом регионе одновременно. В карточке события есть раздел «В это же время в других регионах».</p>
       <p><b>Фильтры.</b> Щелчок по теме над картой или по названию региона на шкале оставляет только её; с Shift — добавляет или убирает.</p>
       <p><b>Альтернативная история.</b> Нажмите «+ Развилка», задайте год и что пошло иначе. Дальше в карточках событий появятся кнопки «Отменить в ветке» и «Изменить в ветке», а на вкладке «Изменения ветки» — добавление своих событий и держав и ИИ-помощник. Режим «Различия» показывает ветку поверх реальности: отменённое — пунктиром, новое — ромбами.</p>
@@ -363,8 +389,9 @@ async function main() {
   if (CONFIG.geo) map.loadGeo(CONFIG.geo); // не ждём: ориентиры появятся, когда загрузятся
   invalidate('world');
   if (hash.get('sel')) ctx.select(hash.get('sel'));
+  if (hash.get('bt')) battleView.open(hash.get('bt')); // ссылка может сразу открыть схему сражения
   if (hash.get('r')) ctx.fitRegion(hash.get('r')); // ссылка может сразу открыть регион
-  window.histlab = { ctx, map, timeline, store, editor, ai, flush }; // для отладки из консоли
+  window.histlab = { ctx, map, timeline, store, editor, ai, battleView, flush }; // для отладки из консоли
 }
 
 main().catch((e) => {

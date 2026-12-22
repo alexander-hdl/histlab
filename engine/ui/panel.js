@@ -1,6 +1,7 @@
 // Боковая панель: «мир в выбранном году» по регионам, карточка события или державы, изменения ветки.
 import { dist, activeAt, nameAt } from '../core/data.js';
-import { fmtYear, fmtSpan, fmtCentury } from '../core/time.js';
+import { fmtYear, fmtSpan, fmtCentury, addYears } from '../core/time.js';
+import { isUrl } from '../core/clean.js';
 import { esc } from './dom.js';
 import { d3 } from '../lib.js';
 
@@ -113,12 +114,21 @@ export class Panel {
       + (item._status === 'changed' ? `<button class="btn btn-small" data-act="restore" data-id="${id}">Как в реальности</button>` : '');
   }
 
+  // Источники реальной записи. У изменённой в ветке они относятся к исходному тексту и показываются вместе с ним.
+  sources(item) {
+    if (item._status === 'added' && !item.sources) return '';
+    const urls = (item.sources || []).filter(isUrl);
+    if (!urls.length) return '<p class="sources">Источник не указан: запись с источниками не сверялась.</p>';
+    const links = urls.map((u) => `<a href="${esc(u)}" title="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>`);
+    return `<p class="sources">${urls.length > 1 ? 'Источники' : 'Источник'}: ${links.join(', ')}</p>`;
+  }
+
   orig(item) {
     if (item._status !== 'changed' || !item._orig) return '';
     const o = item._orig;
     const when = item._kind === 'polity' ? fmtSpan(o.start, o.end) : fmtSpan(o.year, o.end, o.approx);
     return `<details class="orig"><summary>Как было на самом деле</summary>
-      <p><b>${esc(o.title || o.name)}</b> · ${esc(when)}</p><p>${esc(o.text)}</p></details>`;
+      <p><b>${esc(o.title || o.name)}</b> · ${esc(when)}</p><p>${esc(o.text)}</p>${this.sources(o)}</details>`;
   }
 
   back() {
@@ -133,6 +143,7 @@ export class Panel {
     const cat = this.ctx.catById[e.cat];
     const reg = this.ctx.regionById[e.region];
     const view = this.ctx.visible();
+    const battle = this.ctx.battleFor(e.id);
     const links = (e.links || []).map((id) => this.ctx.find(id)).filter(Boolean);
     const win = state.window;
     const mid = e.year;
@@ -145,8 +156,9 @@ export class Panel {
       <div class="when">${esc(fmtSpan(e.year, e.end, e.approx))} · ${esc(e.place || '')}</div>
       ${this.badge(e)}
       <p class="text">${esc(e.text)}</p>
-      ${this.orig(e)}
+      ${e._status === 'changed' ? this.orig(e) : this.sources(e)}
       <div class="row-actions">
+        ${battle ? `<button class="btn btn-small btn-accent" data-act="battle" data-id="${esc(battle.id)}">Ход сражения</button>` : ''}
         <button class="btn btn-small" data-jump="${esc(e.year)}">К этой дате</button>
         <button class="btn btn-small" data-act="reveal" data-id="${esc(e.id)}">На карте</button>
         ${this.branchActions(e)}
@@ -157,14 +169,87 @@ export class Panel {
     </div>`;
   }
 
-  // Крупный план: держава пакета, область исторического атласа или окрестности точки.
+  // «Весь мир › держава › область › город»: каждая часть — переход на свой уровень.
+  crumbs(L) {
+    const y = Math.round(this.ctx.store.state.year);
+    let { polity, region, place } = L;
+    if (place) ({ polity, region } = this.ctx.locate(place.lon, place.lat));
+    const link = (act, id, name) => `<button class="crumb" data-act="${act}" data-id="${esc(id)}">${esc(name)}</button>`;
+    const parts = [link('unfocus', '', 'Весь мир')];
+    if (polity) parts.push(link('go-polity', polity.id, nameAt(polity, y)));
+    if (region) parts.push(link('go-region', region.id, nameAt(region, y)));
+    if (place) parts.push(link('go-place', place.id, L.name));
+    return `<nav class="crumbs">${parts.join('<span>›</span>')}</nav>`;
+  }
+
+  // «966–2000 гг. · перерыв: 1796–1917 гг.»
+  span(item) {
+    const gaps = (item.gaps || []).map((g) => fmtSpan(g[0], g[1]));
+    return fmtSpan(item.start, item.end, item.approx) + (gaps.length ? ` · ${gaps.length > 1 ? 'перерывы' : 'перерыв'}: ${gaps.join(', ')}` : '');
+  }
+
+  // Годы жизни города: основание, гибель и возрождения.
+  life(p) {
+    const parts = [`основан: ${fmtYear(p.start, p.approx)}`];
+    for (const [a, b] of p.gaps || []) parts.push(`разрушен: ${fmtYear(addYears(a, -1))}`, `основан заново: ${fmtYear(addYears(b, 1))}`);
+    if (!p.open) parts.push(`прекратил существование: ${fmtYear(p.end, p.approx)}`);
+    return parts.join(' — ');
+  }
+
+  // Прежние и будущие названия города; щелчок переносит в те годы.
+  nameList(p, y) {
+    if (!p.names || !p.names.length) return '';
+    const list = p.names.slice();
+    if (list[0].from > p.start) list.unshift({ from: p.start, name: p.name });
+    const rows = list.map((n, i) => {
+      const from = Math.max(n.from, p.start);
+      const to = i + 1 < list.length ? addYears(list[i + 1].from, -1) : p.open ? null : p.end;
+      const now = y >= from && (to === null || y <= to);
+      const when = to === null ? `с ${fmtYear(from)}` : fmtSpan(from, to);
+      return `<li class="${now ? 'on' : ''}" data-jump="${esc(from)}"><b>${esc(n.name)}</b> <span>${esc(when)}</span></li>`;
+    });
+    return `<h4>Названия</h4><ul class="names">${rows.join('')}</ul>`;
+  }
+
+  placeChips(y) {
+    const list = this.ctx.places.filter((c) => activeAt(c, y) && this.ctx.lensHas(c))
+      .sort((a, b) => (a.rank || 3) - (b.rank || 3) || nameAt(a, y).localeCompare(nameAt(b, y), 'ru'));
+    return list.length ? `<h4>Города</h4><div class="pols">${list.map((c) => `<button class="chip-pol chip-city" data-act="go-place" data-id="${esc(c.id)}">${esc(nameAt(c, y))}</button>`).join('')}</div>` : '';
+  }
+
+  // Действующие области державы; если в этом году деления нет — подсказка, когда оно известно.
+  regionChips(p, y) {
+    const now = this.ctx.regionsOf(p.id, y);
+    if (now.length) {
+      return `<h4>Области</h4><div class="pols">${now.map((r) => `<button class="chip-pol" data-act="go-region" data-id="${esc(r.id)}">${esc(nameAt(r, y))}</button>`).join('')}</div>`;
+    }
+    const all = this.ctx.regions.filter((r) => r.parent === p.id);
+    if (!all.length) return '';
+    const from = Math.min(...all.map((r) => r.start));
+    const to = Math.max(...all.map((r) => r.end));
+    // переходим к ближайшему году, когда держава разделена
+    const near = all.map((r) => Math.max(r.start, Math.min(r.end, y))).filter((v) => activeAt(p, v) && this.ctx.regionsOf(p.id, v).length);
+    const go = (near.length ? near : all.map((r) => r.start)).sort((a, b) => Math.abs(a - y) - Math.abs(b - y))[0];
+    return `<h4>Области</h4><p class="empty">Деление известно для ${esc(fmtSpan(from, to))} <button class="btn btn-small" data-jump="${esc(go)}">Перейти</button></p>`;
+  }
+
+  battles() {
+    const list = this.ctx.battles.filter((b) => this.ctx.lensHas({ id: b.id, lon: b.lon, lat: b.lat })).sort((a, b) => a.year - b.year);
+    return list.length ? `<h4>Сражения здесь</h4><ul class="battles">${list.map((b) => `<li><button data-act="battle" data-id="${esc(b.id)}"><span class="yr">${esc(fmtYear(b.year).replace(' г.', ''))}</span><span>⚔︎ ${esc(b.title)}</span></button></li>`).join('')}</ul>` : '';
+  }
+
+  // Крупный план: держава пакета или её область, город, область исторического атласа или окрестности точки.
   // Показывает, что происходит на этой территории сейчас, и всю её историю — события внутри этих границ за все эпохи.
   place(L) {
     const { state } = this.ctx.store;
     const y = Math.round(state.year);
     const win = state.window;
     const p = L.polity;
-    const reg = p ? this.ctx.regionById[p.region] : null;
+    const area = L.kind === 'region' ? L.region : null;
+    const city = L.kind === 'place' ? L.place : null;
+    const own = p && !area; // крупный план самой державы
+    const src = p || city;
+    const reg = src ? this.ctx.regionById[src.region] : null;
     const inside = this.ctx.visible().events.filter((e) => this.ctx.lensHas(e)).sort((a, b) => a.year - b.year);
     const now = inside.filter((e) => dist(e, y) <= win);
     const jump = (html) => html.replace('data-sel=', 'data-go="1" data-sel=');
@@ -177,10 +262,26 @@ export class Panel {
       kind = 'Окрестности точки';
       title = `${Math.abs(s.lat).toFixed(1)}° ${s.lat >= 0 ? 'с. ш.' : 'ю. ш.'}, ${Math.abs(s.lon).toFixed(1)}° ${s.lon >= 0 ? 'в. д.' : 'з. д.'}`;
       when = `в радиусе примерно ${Math.round((s.r * 111) / 10) * 10} км`;
+    } else if (area) {
+      kind = area.kind || 'Область';
+      title = nameAt(area, y);
+      when = this.span(area);
+    } else if (city) {
+      kind = 'Город';
+      when = this.life(city);
     } else if (p) {
       kind = p.kind === 'culture' ? 'Культура' : 'Государство';
       title = nameAt(p, y);
-      when = fmtSpan(p.start, p.end) + (p.names ? ' · ' + p.name : '');
+      when = this.span(p) + (p.names ? ' · ' + p.name : '');
+    }
+
+    let about = L.kind === 'area' ? '<p class="note">Описания этой области в базе нет: границы и название взяты из исторического атласа.</p>' : '';
+    const item = area || city || p;
+    if (item) about = `<p class="text">${esc(item.text)}</p>${own && p._status === 'changed' ? this.orig(p) : this.sources(item)}`;
+    let gone = '';
+    if (!L.live) {
+      gone = city ? `<p class="note">В ${esc(fmtYear(y))} этого города нет: ${y < city.start ? 'он ещё не основан' : y > city.end ? 'он уже не существует' : 'перерыв в его истории'}.</p>`
+        : `<p class="note">В ${esc(fmtYear(y))} её на карте нет — показана территория на ${esc(fmtYear(L.year).replace(/\.$/, ''))}.</p>`;
     }
 
     let nowHtml;
@@ -203,8 +304,8 @@ export class Panel {
         hist += `${cur ? '</ul>' : ''}<h5>${esc(era.title)}</h5><ul class="evlist">`;
         cur = era;
       }
-      const own = p && e.year >= p.start && e.year <= p.end;
-      hist += jump(this.row(e, y)).replace('class="ev-row', `class="ev-row${own ? ' own' : ''}`);
+      const mine = own && activeAt(p, e.year);
+      hist += jump(this.row(e, y)).replace('class="ev-row', `class="ev-row${mine ? ' own' : ''}`);
     }
     if (cur) hist += '</ul>';
 
@@ -223,23 +324,28 @@ export class Panel {
     }
 
     return `<div class="p-body card place" style="--c:${reg ? reg.color : 'var(--accent)'}">
-      <button class="back" data-act="unfocus">← Весь мир</button>
+      ${this.crumbs(L)}
       <div class="kicker">Крупный план · ${esc(kind)}${reg ? ` · ${esc(reg.title)}` : ''}</div>
       <h2>${esc(title)}</h2>
       ${when ? `<div class="when">${esc(when)}</div>` : ''}
-      ${p ? this.badge(p) : ''}
-      ${L.live ? '' : `<p class="note">В ${esc(fmtYear(y))} её на карте нет — показана территория на ${esc(fmtYear(L.year))}.</p>`}
-      ${p ? `<p class="text">${esc(p.text)}</p>${this.orig(p)}` : L.kind === 'area' ? '<p class="note">Описания этой области в базе нет: границы и название взяты из исторического атласа.</p>' : ''}
+      ${own ? this.badge(p) : ''}
+      ${gone}
+      ${about}
       <div class="row-actions">
-        ${p ? `<button class="btn btn-small" data-jump="${esc(p.start)}">К началу</button><button class="btn btn-small" data-jump="${esc(p.end)}">К концу</button>${this.branchActions(p)}` : ''}
+        ${item ? `<button class="btn btn-small" data-jump="${esc(item.start)}">К началу</button>${item.open ? '' : `<button class="btn btn-small" data-jump="${esc(item.end)}">К концу</button>`}` : ''}
+        ${own ? this.branchActions(p) : ''}
         <button class="btn btn-small" data-act="refit">Показать целиком</button>
       </div>
+      ${city ? this.nameList(city, y) : ''}
+      ${own ? this.regionChips(p, y) : ''}
+      ${city ? '' : this.placeChips(y)}
+      ${this.battles()}
       <h4>Здесь сейчас <small>±${win} лет</small></h4>
       ${nowHtml}
       <h4>История этой земли <small>${inside.length ? `событий: ${inside.length}` : ''}</small></h4>
       ${hist || '<p class="empty">В базе нет событий внутри этих границ.</p>'}
       ${near}
-      ${p && hist ? '<p class="more">Жирной чертой слева отмечены события времён самой державы; остальное происходило на этой земле до или после неё.</p>' : ''}
+      ${own && hist ? '<p class="more">Жирной чертой слева отмечены события времён самой державы; остальное происходило на этой земле до или после неё.</p>' : ''}
     </div>`;
   }
 

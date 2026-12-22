@@ -1,0 +1,139 @@
+/* Экран хода сражения. Цвета — из переменных app.css; --sc — цвет стороны. */
+.bt-root {
+  position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; outline: none;
+  --bt-hill: #9a7440; --bt-forest: #6f8f4e; --bt-marsh: #5c8580; --bt-mix: #000 0%;
+}
+:root[data-theme="dark"] .bt-root { --bt-hill: #b8935c; --bt-forest: #6e8c52; --bt-marsh: #6b9a94; --bt-mix: #fff 22%; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bt-root { --bt-hill: #b8935c; --bt-forest: #6e8c52; --bt-marsh: #6b9a94; --bt-mix: #fff 22%; }
+}
+.bt-root [hidden] { display: none; }
+.bt-root h2, .bt-root h3, .bt-root p, .bt-root ul, .bt-root ol { margin: 0; padding: 0; }
+.bt-root ul, .bt-root ol { list-style: none; }
+
+.bt-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 9px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.bt-titles { flex: 1 1 260px; min-width: 0; }
+.bt-title { font-family: var(--serif); font-size: 21px; line-height: 1.2; }
+.bt-sub { color: var(--muted); font-size: 13px; }
+.bt-head-btns { display: flex; gap: 8px; }
+
+.bt-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr); }
+.bt-stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.bt-canvas { flex: 1; min-height: 0; position: relative; margin: 10px 10px 0; }
+.bt-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bt-controls { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px 10px; }
+.bt-root .bt-play { width: 46px; }
+.bt-root .bt-play.bt-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.bt-dots { display: flex; gap: 6px; margin: 0 6px; }
+.bt-dot { width: 13px; height: 13px; padding: 0; border-radius: 50%; border: 1.5px solid var(--muted); background: transparent; cursor: pointer; }
+.bt-dot.bt-cur { background: var(--accent); border-color: var(--accent); }
+.bt-count { color: var(--muted); font-size: 12.5px; min-width: 80px; }
+
+.bt-side { overflow-y: auto; background: var(--panel); border-left: 1px solid var(--line); padding: 12px 14px 20px; }
+.bt-side h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 3px; }
+.bt-sides li { display: flex; gap: 9px; margin-bottom: 8px; }
+.bt-sides li div { display: flex; flex-direction: column; line-height: 1.35; }
+.bt-swatch { flex: none; width: 20px; height: 13px; margin-top: 3px; border-radius: 2px; background: color-mix(in srgb, var(--sc), var(--bt-mix)); }
+.bt-muted { color: var(--muted); font-size: 12.5px; }
+.bt-phases { border-top: 1px solid var(--line); margin-top: 4px; }
+.bt-phases li { border-bottom: 1px solid var(--line-soft); }
+.bt-phase { display: flex; gap: 9px; width: 100%; text-align: left; background: none; border: 0; padding: 7px 4px; cursor: pointer; color: inherit; font: inherit; }
+.bt-phase:hover { background: var(--lane-b); }
+.bt-num { flex: none; width: 21px; height: 21px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; }
+.bt-phase-main { display: flex; flex-direction: column; line-height: 1.3; }
+.bt-phase-main small { color: var(--muted); font-size: 11.5px; }
+.bt-root .bt-phase-text { display: none; padding: 0 4px 9px 34px; font-family: var(--serif); font-size: 14.5px; line-height: 1.45; }
+.bt-phases li.bt-cur { background: var(--raised); }
+.bt-phases li.bt-cur .bt-num { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.bt-root .bt-phases li.bt-cur .bt-phase-text { display: block; }
+.bt-result p { line-height: 1.45; }
+.bt-root .bt-note { margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+.bt-root .bt-warn { margin-top: 8px; padding: 6px 9px; border: 1px dashed var(--muted); border-radius: 6px; font-size: 12.5px; }
+.bt-root .bt-legend ul { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; }
+.bt-legend li { display: flex; align-items: center; gap: 7px; font-size: 12.5px; }
+.bt-legend svg { flex: none; }
+.bt-lg-box { fill: var(--muted); }
+.bt-lg-glyph { --bt-on: var(--panel); }
+
+/* список сражений */
+.bt-list { display: none; flex: 1; overflow-y: auto; padding: 14px 16px 30px; }
+.bt-is-list .bt-list { display: block; }
+.bt-is-list .bt-body { display: none; }
+.bt-list ul { max-width: 860px; margin: 0 auto; }
+.bt-list li { margin-bottom: 7px; }
+.bt-item { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit;
+  background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--sc); border-radius: 7px; padding: 9px 13px; }
+.bt-item:hover { border-color: var(--muted); border-left-color: var(--sc); background: var(--raised); }
+.bt-year { flex: none; width: 106px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bt-item-main { flex: 1 1 240px; display: flex; flex-direction: column; }
+.bt-item-main b { font-family: var(--serif); font-size: 16.5px; }
+.bt-item-main small, .bt-item-sides { color: var(--muted); font-size: 12.5px; }
+.bt-empty, .bt-error { text-align: center; color: var(--muted); }
+.bt-root .bt-error { color: var(--accent); margin-bottom: 12px; }
+
+/* поле и рельеф */
+.bt-ground { fill: var(--land); }
+.bt-frame { fill: none; stroke: var(--coast); stroke-width: 1; }
+.bt-coast { fill: var(--land); fill-rule: evenodd; stroke: var(--coast); stroke-width: 1; }
+.bt-t-water { fill: var(--ocean); }
+.bt-shore { stroke: var(--river); stroke-width: 1.5; }
+.bt-t-forest { fill: var(--bt-forest); fill-opacity: .22; }
+.bt-t-tree { fill: var(--bt-forest); fill-opacity: .55; }
+.bt-t-marsh { fill: var(--bt-marsh); fill-opacity: .12; }
+.bt-t-reed { fill: none; stroke: var(--bt-marsh); stroke-width: 1.2; }
+.bt-t-hill { fill: var(--bt-hill); fill-opacity: .13; stroke: var(--bt-hill); stroke-opacity: .5; stroke-width: 1; }
+.bt-t-river { fill: none; stroke: var(--river); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.bt-t-road { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 8 4; }
+.bt-t-wall { fill: none; stroke: var(--ink); stroke-opacity: .75; stroke-width: 3.5; stroke-linejoin: round; }
+.bt-t-merlon { fill: none; stroke: var(--ink); stroke-opacity: .75; stroke-width: 4; stroke-dasharray: 4 6; }
+.bt-t-town { fill: var(--muted); stroke: var(--ink); stroke-width: 1; }
+.bt-t-camp { fill: var(--sc, var(--muted)); fill-opacity: .14; stroke: color-mix(in srgb, var(--sc, var(--muted)), var(--bt-mix)); stroke-width: 2; stroke-dasharray: 5 3; }
+.bt-t-tent { fill: none; stroke: color-mix(in srgb, var(--sc, var(--muted)), var(--bt-mix)); stroke-width: 1.6; }
+.bt-t-bridge { fill: none; stroke: var(--ink); stroke-width: 2; }
+
+.bt-plate { fill: var(--panel); fill-opacity: .85; }
+.bt-scale path { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.bt-scale text, .bt-north text { fill: var(--ink); font-size: 12px; text-anchor: middle; }
+.bt-north path { fill: var(--ink); }
+
+/* подписи */
+.bt-lt, .bt-lu { text-anchor: middle; font-size: 12px; paint-order: stroke; stroke: var(--land); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.bt-lt { font-style: italic; fill: var(--muted); }
+.bt-lt-river, .bt-lt-water { fill: color-mix(in srgb, var(--river), var(--ink) 45%); }
+.bt-lu { font-weight: 600; fill: var(--ink); }
+.bt-tip-box { fill: var(--raised); stroke: var(--line); pointer-events: none; }
+.bt-tip { fill: var(--ink); font-size: 12.5px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+
+/* отряды */
+.bt-unit { cursor: default; --bt-on: #fff; }
+.bt-unit.bt-light { --bt-on: #17130f; }
+.bt-box { fill: color-mix(in srgb, var(--sc), var(--bt-mix)); stroke: var(--raised); stroke-width: 1; }
+:root[data-theme="dark"] .bt-box { stroke: var(--ink); stroke-width: .8; }
+.bt-front { stroke: color-mix(in srgb, var(--sc), var(--bt-mix)); stroke-width: 2.5; fill: none; }
+.bt-g { fill: none; stroke: var(--bt-on, #fff); stroke-width: 1.6; }
+.bt-gf { fill: var(--bt-on, #fff); stroke: none; }
+.bt-outmark { display: none; }
+.bt-out .bt-turn { opacity: .35; }
+.bt-out .bt-outmark { display: inline; }
+.bt-cross { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.bt-cross-under { fill: none; stroke: var(--paper); stroke-width: 5.5; stroke-linecap: round; }
+
+/* стрелки и схватки */
+.bt-move { pointer-events: none; animation: bt-fade .5s ease-out; }
+.bt-arrow { fill: none; stroke: color-mix(in srgb, var(--sc, var(--muted)), var(--bt-mix)); stroke-linejoin: round; }
+.bt-a-attack { stroke-width: 6; opacity: .9; }
+.bt-a-move { stroke-width: 2; }
+.bt-a-retreat { stroke-width: 3; stroke-dasharray: 9 6; }
+.bt-a-rout { stroke-width: 4.5; stroke-dasharray: .1 8; stroke-linecap: round; }
+.bt-head-a { fill: color-mix(in srgb, var(--sc, var(--muted)), var(--bt-mix)); }
+.bt-lg-line.bt-a-attack { stroke-width: 5; }
+.bt-clash { fill: #f2b51d; stroke: #7a1d0c; stroke-width: 1.3; stroke-linejoin: round; pointer-events: none; }
+@keyframes bt-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bt-move { animation: none; } }
+
+@media (max-width: 899px) {
+  .bt-body { display: block; overflow-y: auto; }
+  .bt-stage { height: min(68vh, 96vw); min-height: 320px; }
+  .bt-side { overflow: visible; border-left: 0; border-top: 1px solid var(--line); }
+}

@@ -1,0 +1,520 @@
+[
+  {
+    "id": "rg-ach-persis",
+    "parent": "achaemenids",
+    "name": "Персида",
+    "kind": "сатрапия",
+    "start": -550,
+    "end": -330,
+    "seeds": [
+      [
+        52.5,
+        29.8
+      ],
+      [
+        57.5,
+        29
+      ]
+    ],
+    "text": "Родина персов с Пасаргадами и Персеполем; освобождалась от обычной дани.",
+    "approx": true
+  },
+  {
+    "id": "rg-ach-media",
+    "parent": "achaemenids",
+    "name": "Мидия",
+    "kind": "сатрапия",
+    "start": -550,
+    "end": -330,
+    "seeds": [
+      [
+        48.5,
+        35
+      ]
+    ],
+    "text": "Бывшее ядро Мидийского царства со столицей в Экбатане.",
+    "approx": true
+  },
+  {
+    "id": "rg-ach-parthia",
+    "parent": "achaemenids",
+    "name": "Парфия и Гиркания",
+    "kind": "сатрапия",
+    "start": -550,
+    "end": -330,
+    "seeds": [
+      [
+        56,
+        36.5
+      ]
+    ],
+    "text": "Северо-восток Ирана на пути в Среднюю Азию.",
+    "approx": true
+  },
+  {
+    "id": "rg-ach-lydia",
+    "parent": "achaemenids",
+    "name": "Лидия",
+    "kind": "сатрапия",
+    "start": -546,
+    "end": -330,
+    "seeds": [
+      [
+        28.3,
+        38.5
+      ],
+      [
+        31,
+        39
+      ]
+    ],
+    "text": "Западная Малая Азия с центром в Сардах.",
+    "approx": true
+  },
+  {
+    "id": "rg-ach-cappadocia",
+    "parent": "achaemenids",
+    "name": "Каппадокия",
+    "kind": "сатрапия",
+    "start": -546,
+    "end": -330,
+    "seeds": [
+      [
+        35,
+        38.8
+      ]
+    ],
+    "text": "Внутренняя Малая Азия.",
+    "approx": true
+  },
+  {
+    "id": "rg-ach-armenia",
+    "parent": "achaemenids",
+    "name": "Армения",
+    "kind": "сатрапия",
+    "start": -550,
+    "end": -330,
+    "seeds": [
+      [
+        43.3,
+        39.3
+      ]
+    ],
+    "text": "Армянское нагорье, поставлявшее царю коней.",
+    "approx": true
+  },
+  {
+    "id": "rg-ach-babylonia",
+    "parent": "achaemenids",
+    "name": "Вавилония",
+    "kind": "сатрапия",
+    "start": -539,
+    "end": -330,
+    "seeds": [
+      [
+        44.4,
+        32.5
+      ]
+    ],
+    "text": "Самая богатая область Месопотамии, присоединена Киром в 539 до н.э."
+  },
+  {
+    "id": "rg-ach-abarnahara",
+    "parent": "achaemenids",
+    "name": "Заречье",
+    "kind": "сатрапия",
+    "start": -539,
+    "end": -330,
+    "seeds": [
+      [
+        37,
+        34.5
+      ],
+      [
+        35.8,
+        31.5
+      ]
+    ],
+    "text": "Сирия, Финикия и Палестина — земли «за рекой» Евфратом.",
+    "approx": true
+  },
+  {
+    "id": "rg-ach-bactria",
+    "parent": "achaemenids",
+    "name": "Бактрия и Арахосия",
+    "kind": "сатрапия",
+    "start": -530,
+    "end": -330,
+    "seeds": [
+      [
+        66.5,
+        36.5
+      ],
+      [
+        65.5,
+        32
+      ]
+    ],
+    "text": "Восточные сатрапии державы, объединённые здесь в одну область.",
+    "approx": true
+  },
+  {
+    "id": "rg-caliphate-hijaz",
+    "parent": "caliphate",
+    "name": "Хиджаз",
+    "kind": "провинция",
+    "start": 632,
+    "end": 900,
+    "seeds": [
+      [
+        39.8,
+        23
+      ]
+    ],
+    "text": "Колыбель ислама с Меккой и Мединой.",
+    "approx": true
+  },
+  {
+    "id": "rg-caliphate-yemen",
+    "parent": "caliphate",
+    "name": "Йемен",
+    "kind": "провинция",
+    "start": 632,
+    "end": 897,
+    "seeds": [
+      [
+        45,
+        15.5
+      ],
+      [
+        52,
+        17.5
+      ]
+    ],
+    "text": "Юг Аравии.",
+    "approx": true
+  },
+  {
+    "id": "rg-caliphate-iraq",
+    "parent": "caliphate",
+    "name": "Ирак",
+    "kind": "провинция",
+    "start": 637,
+    "end": 1258,
+    "seeds": [
+      [
+        44.3,
+        32.8
+      ]
+    ],
+    "text": "Главная область Аббасидов, где стоял Багдад.",
+    "approx": true
+  },
+  {
+    "id": "rg-caliphate-sham",
+    "parent": "caliphate",
+    "name": "Шам",
+    "kind": "провинция",
+    "start": 636,
+    "end": 945,
+    "seeds": [
+      [
+        37,
+        34.3
+      ]
+    ],
+    "text": "Сирия и Палестина — опора Омейядов.",
+    "approx": true
+  },
+  {
+    "id": "rg-caliphate-egypt",
+    "parent": "caliphate",
+    "name": "Миср",
+    "kind": "провинция",
+    "start": 642,
+    "end": 935,
+    "gaps": [
+      [
+        868,
+        904
+      ]
+    ],
+    "seeds": [
+      [
+        30.8,
+        28.5
+      ]
+    ],
+    "text": "Египет; с 868 по 905 год им правили Тулуниды.",
+    "approx": true
+  },
+  {
+    "id": "rg-caliphate-persia",
+    "parent": "caliphate",
+    "name": "Фарс и Джибаль",
+    "kind": "провинция",
+    "start": 644,
+    "end": 935,
+    "seeds": [
+      [
+        51,
+        32.5
+      ]
+    ],
+    "text": "Западный и южный Иран.",
+    "approx": true
+  },
+  {
+    "id": "rg-caliphate-khorasan",
+    "parent": "caliphate",
+    "name": "Хорасан",
+    "kind": "провинция",
+    "start": 651,
+    "end": 900,
+    "seeds": [
+      [
+        60,
+        36
+      ],
+      [
+        66,
+        39
+      ]
+    ],
+    "text": "Восток халифата с Мервом, откуда началось движение Аббасидов.",
+    "approx": true
+  },
+  {
+    "id": "rg-caliphate-ifriqiya",
+    "parent": "caliphate",
+    "name": "Ифрикия",
+    "kind": "провинция",
+    "start": 670,
+    "end": 800,
+    "seeds": [
+      [
+        10,
+        34
+      ],
+      [
+        3,
+        35
+      ]
+    ],
+    "text": "Северная Африка; с 800 года отошла к Аглабидам.",
+    "approx": true
+  },
+  {
+    "id": "rg-caliphate-andalus",
+    "parent": "caliphate",
+    "name": "Аль-Андалус",
+    "kind": "провинция",
+    "start": 711,
+    "end": 756,
+    "seeds": [
+      [
+        -4,
+        38.5
+      ]
+    ],
+    "text": "Пиренейские земли до создания независимого эмирата в 756 году."
+  },
+  {
+    "id": "rg-ottomans-anatolia",
+    "parent": "ottomans",
+    "name": "Анадолу",
+    "kind": "эялет",
+    "start": 1299,
+    "end": 1922,
+    "seeds": [
+      [
+        30,
+        39.3
+      ],
+      [
+        34,
+        38.8
+      ]
+    ],
+    "text": "Малая Азия — ядро османов.",
+    "approx": true
+  },
+  {
+    "id": "rg-ottomans-rumelia",
+    "parent": "ottomans",
+    "name": "Румелия",
+    "kind": "эялет",
+    "start": 1362,
+    "end": 1922,
+    "seeds": [
+      [
+        24,
+        42
+      ],
+      [
+        21,
+        40.5
+      ]
+    ],
+    "stages": [
+      {
+        "from": 1913,
+        "seeds": [
+          [
+            27,
+            41.4
+          ]
+        ]
+      }
+    ],
+    "text": "Балканские владения; к 1913 году от них осталась Восточная Фракия.",
+    "approx": true
+  },
+  {
+    "id": "rg-ottomans-erzurum",
+    "parent": "ottomans",
+    "name": "Восточная Анатолия",
+    "kind": "эялет",
+    "start": 1515,
+    "end": 1922,
+    "seeds": [
+      [
+        41,
+        39.5
+      ]
+    ],
+    "text": "Пограничные земли на стыке с Ираном и Кавказом.",
+    "approx": true
+  },
+  {
+    "id": "rg-ottomans-sham",
+    "parent": "ottomans",
+    "name": "Сирия",
+    "kind": "эялет",
+    "start": 1516,
+    "end": 1918,
+    "seeds": [
+      [
+        37,
+        34.3
+      ]
+    ],
+    "text": "Дамаск, Алеппо и Палестина."
+  },
+  {
+    "id": "rg-ottomans-egypt",
+    "parent": "ottomans",
+    "name": "Египет",
+    "kind": "эялет",
+    "start": 1517,
+    "end": 1805,
+    "seeds": [
+      [
+        30.8,
+        28
+      ]
+    ],
+    "text": "Самая доходная провинция; с 1805 года фактически самостоятельна."
+  },
+  {
+    "id": "rg-ottomans-hijaz",
+    "parent": "ottomans",
+    "name": "Хиджаз и Йемен",
+    "kind": "владение",
+    "start": 1517,
+    "end": 1916,
+    "seeds": [
+      [
+        39.8,
+        22.5
+      ],
+      [
+        44.5,
+        15.5
+      ]
+    ],
+    "text": "Священные города и южная Аравия; Йемен надолго уходил из-под власти султана.",
+    "approx": true
+  },
+  {
+    "id": "rg-ottomans-iraq",
+    "parent": "ottomans",
+    "name": "Ирак",
+    "kind": "эялет",
+    "start": 1534,
+    "end": 1917,
+    "gaps": [
+      [
+        1624,
+        1637
+      ]
+    ],
+    "seeds": [
+      [
+        44.3,
+        32.8
+      ]
+    ],
+    "text": "Багдад и Басра; в 1623–1638 годах Багдад держали персы.",
+    "approx": true
+  },
+  {
+    "id": "rg-ottomans-hungary",
+    "parent": "ottomans",
+    "name": "Венгрия",
+    "kind": "эялет",
+    "start": 1541,
+    "end": 1686,
+    "seeds": [
+      [
+        19.2,
+        46.8
+      ]
+    ],
+    "text": "Будинский эялет на крайнем северо-западе."
+  },
+  {
+    "id": "rg-ottomans-maghreb",
+    "parent": "ottomans",
+    "name": "Магриб",
+    "kind": "эялет",
+    "start": 1519,
+    "end": 1911,
+    "seeds": [
+      [
+        3,
+        36
+      ],
+      [
+        14,
+        32.8
+      ]
+    ],
+    "stages": [
+      {
+        "from": 1830,
+        "seeds": [
+          [
+            10,
+            35
+          ],
+          [
+            14,
+            32.8
+          ]
+        ]
+      },
+      {
+        "from": 1881,
+        "seeds": [
+          [
+            14,
+            32.8
+          ]
+        ]
+      }
+    ],
+    "text": "Алжир, Тунис и Триполи; после 1830 года остались лишь восточные земли.",
+    "approx": true
+  }
+]

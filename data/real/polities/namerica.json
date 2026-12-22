@@ -631,7 +631,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "sources": ["https://en.wikipedia.org/wiki/New_Spain"]
  },
  {
   "id": "usa",
@@ -977,7 +978,8 @@
     "from": 1776,
     "name": "США"
    }
-  ]
+  ],
+  "sources": ["https://www.archives.gov/historical-docs/louisiana-purchase-treaty", "https://history.state.gov/milestones/1801-1829/florida"]
  },
  {
   "id": "mexico",
@@ -1110,6 +1112,7 @@
      ]
     ]
    }
-  ]
+  ],
+  "sources": ["https://history.state.gov/milestones/1830-1860/gadsden-purchase"]
  }
 ]

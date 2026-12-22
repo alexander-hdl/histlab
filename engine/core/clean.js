@@ -6,6 +6,9 @@ const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const list = (v) => (Array.isArray(v) ? v : []);
 
+// Ссылка, которую можно безопасно показать на странице: только обычный веб-адрес.
+export const isUrl = (v) => typeof v === 'string' && /^https?:\/\/[^\s]+$/i.test(v);
+
 // Каждое правило возвращает проверенное значение или undefined, если оно не годится.
 const text = (v) => (typeof v === 'string' ? v : undefined);
 const year = (v) => (isNum(v) ? Math.round(v) || 1 : undefined);
@@ -30,6 +33,12 @@ function names(v) {
   return out.length ? out : undefined;
 }
 
+// Перерывы в существовании: пары [с, по].
+function gaps(v) {
+  const out = list(v).filter((g) => Array.isArray(g) && isNum(g[0]) && isNum(g[1]) && g[0] <= g[1]).map((g) => [g[0], g[1]]);
+  return out.length ? out : undefined;
+}
+
 const RULES = {
   id: text, title: text, name: text, text, place: text, region: text, cat: text, why: text,
   year, end: year, start: year,
@@ -37,7 +46,8 @@ const RULES = {
   weight: oneOf(1, 2, 3), kind: oneOf('state', 'culture'),
   approx: (v) => (typeof v === 'boolean' ? v : undefined),
   links: (v) => list(v).filter((x) => typeof x === 'string'),
-  shapes, names,
+  sources: (v) => list(v).filter(isUrl),
+  shapes, names, gaps,
 };
 
 // Оставить в записи только известные поля с допустимыми значениями.

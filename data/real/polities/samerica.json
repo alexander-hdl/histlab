@@ -178,7 +178,8 @@
           ]
         ]
       }
-    ]
+    ],
+    "sources": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10664893"]
   },
   {
     "id": "wari",
