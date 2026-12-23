@@ -277,6 +277,8 @@ async function main() {
     syncControls();
     dirty.clear();
   }
+  // то же и для карты: отложенные подписи и подробности контуров — сразу
+  const flushAll = () => { flush(); map.flush(); };
   store.on(['branchId'], () => invalidate('world'));
   store.on(['viewMode', 'regions', 'cats', 'minWeight', 'colorBy'], () => invalidate('filter'));
   store.on(['selected', 'tab', 'focus'], () => invalidate('select'));
@@ -435,6 +437,7 @@ async function main() {
       if (f) p.set('f', f.kind === 'area' ? `a:${f.name}` : f.kind === 'spot' ? `s:${f.lon},${f.lat},${f.r}`
         : `${{ polity: 'p', place: 'c', region: 'g' }[f.kind]}:${f.id}`);
       for (const [k, v] of Object.entries(lessonView.hashParams())) p.set(k, v);
+      if (map.perf) p.set('perf', 1); // счётчик переживает обновление страницы
       history.replaceState(null, '', '#' + p);
     }, 400);
   }
@@ -463,7 +466,7 @@ async function main() {
   if (hash.get('bt')) battleView.open(hash.get('bt')); // ссылка может сразу открыть схему сражения
   if (hash.get('r')) ctx.fitRegion(hash.get('r')); // ссылка может сразу открыть регион
   if (hash.get('l')) lessonView.start(hash.get('l'), { step: Number(hash.get('ls')) }); // ссылка на урок
-  window.histlab = { ctx, map, timeline, store, editor, ai, battleView, table, search, lessons, lessonView, lessonEditor, flush }; // для отладки из консоли
+  window.histlab = { ctx, map, timeline, store, editor, ai, battleView, table, search, lessons, lessonView, lessonEditor, flush: flushAll }; // для отладки из консоли
 }
 
 main().catch((e) => {

@@ -136,6 +136,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; min-height: 0
 .pol-label.neutral { font: 10.5px var(--sans); letter-spacing: .02em; fill: var(--muted); }
 .map-credit { position: absolute; left: 10px; bottom: 8px; font-size: 11.5px; color: var(--muted); background: color-mix(in srgb, var(--panel) 85%, transparent); padding: 1px 8px; border-radius: 6px; pointer-events: none; }
 .map-credit:empty { display: none; }
+.perf-badge { position: absolute; right: 10px; bottom: 8px; white-space: pre; font: 11.5px/1.45 ui-monospace, Consolas, monospace; color: var(--ink); background: color-mix(in srgb, var(--panel) 90%, transparent); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; pointer-events: none; }
 /* области державы: ячейки прозрачны и подсвечиваются при наведении */
 .reg-cell { fill: var(--ink); fill-opacity: 0; cursor: pointer; transition: fill-opacity .15s; }
 .reg-cell:hover { fill-opacity: .13; }

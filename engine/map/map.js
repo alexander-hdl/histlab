@@ -5,11 +5,16 @@ import { fmtSpan, fmtYear, fmtYearShort } from '../core/time.js';
 import { GeoLayer } from './geo.js';
 import { RouteLayer } from './routes.js';
 import { buildCells } from './regions.js';
+import { collect, pathData, LOW_K } from './detail.js';
+import { PerfBadge } from './perf.js';
 
 const MARK_R = { 1: 3.6, 2: 5.2, 3: 7 };
 // с какого масштаба виден исторический город: по рангу
 const PLACE_K = { 1: 1.8, 2: 3.2, 3: 5.5 };
 const STATUS = { added: 'добавлено в ветке', changed: 'изменено в ветке', removed: 'отменено в ветке' };
+// облегчённая береговая линия для общего вида (tools/build_lowres.py)
+const LAND_LOW = 'vendor/land-lowres.json';
+const SETTLE_MS = 120; // столько тишины после жеста — и ставим подробности
 
 // Сглаживание грубого многоугольника (алгоритм Чайкина) и приведение к GeoJSON.
 function ringToGeo(poly) {
@@ -88,13 +93,33 @@ export class WorldMap {
     this.path = d3.geoPath(this.projection);
     this.geo = new GeoLayer(this, this.gWater, this.gGeoMarks);
     this.routes = new RouteLayer(this, gRoutes, gRouteMarks);
-    this.zoom = d3.zoom().scaleExtent([1, 60]).on('zoom', (ev) => {
-      this.t = ev.transform;
-      this.k = ev.transform.k;
-      this.root.attr('transform', ev.transform);
-      this.renderOverlay();
-      if (ev.sourceEvent) this.onUserMove?.();
-    });
+    // Карта сдвигается сразу; подписи — не чаще раза в кадр; подробность контуров — после жеста.
+    this.drawn = null;   // какие контуры сейчас в DOM: { low, rect }
+    this.frameId = 0;
+    this.settleId = 0;
+    this.overlayDirty = false;
+    this.perf = location.hash.includes('perf=1') ? new PerfBadge(el, this.svg) : null;
+    this.zoom = d3.zoom().scaleExtent([1, 60])
+      .on('start', () => {
+        clearTimeout(this.settleId);
+        this.perf?.start();
+      })
+      .on('zoom', (ev) => {
+        this.t = ev.transform;
+        this.k = ev.transform.k;
+        this.root.attr('transform', ev.transform);
+        this.overlayDirty = true;
+        // без анимаций программный переход заканчивается сразу, как и раньше
+        if (this.still && !ev.sourceEvent) this.renderOverlay();
+        else if (!this.frameId) this.frameId = requestAnimationFrame(() => this.frame());
+        if (ev.sourceEvent) this.onUserMove?.();
+      })
+      .on('end', () => {
+        clearTimeout(this.settleId);
+        this.perf?.stop();
+        if (this.still) this.settle();
+        else this.settleId = setTimeout(() => this.settle(), SETTLE_MS);
+      });
     this.svg.call(this.zoom).on('dblclick.zoom', null);
     this.svg.on('click', (ev) => this.onClick(ev));
     // двойной щелчок — крупный план окрестностей точки; чем сильнее приближена карта, тем меньше радиус
@@ -128,6 +153,7 @@ export class WorldMap {
   }
 
   async loadLand(url) {
+    const low = fetch(LAND_LOW).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     try {
       const topo = await (await fetch(url)).json();
       this.land = feature(topo, topo.objects.land);
@@ -135,6 +161,7 @@ export class WorldMap {
       console.warn('Не удалось загрузить береговую линию', e);
       this.land = null;
     }
+    this.landLow = await low; // нет файла — на всех масштабах полный контур
     this.resize();
   }
 
@@ -162,10 +189,13 @@ export class WorldMap {
     this.sphereD = this.path({ type: 'Sphere' });
     this.pSphere.attr('d', this.sphereD);
     this.pGrat.attr('d', this.path(d3.geoGraticule().step([30, 30])()));
-    this.pLand.attr('d', this.land ? this.path(this.land) : null);
+    this.landParts = null;
+    this.landLowD = null;
+    this.drawn = null;
     this.geo.invalidate();
     this.routes.invalidate();
     this.zoom.extent([[0, 0], [w, h]]).translateExtent([[0, 0], [w, h]]);
+    this.detail();
     this.render();
     this.onResize?.();
   }
@@ -185,8 +215,64 @@ export class WorldMap {
     return this.ctx.colorOf(item);
   }
 
+  // ——— подробность контуров ———
+
+  // Экран в координатах карты; pad — запас в долях экрана.
+  viewRect(pad = 0) {
+    const { t, w, h } = this;
+    return [t.invertX(-w * pad), t.invertY(-h * pad), t.invertX(w * (1 + pad)), t.invertY(h * (1 + pad))];
+  }
+
+  // Поставить в DOM контуры, подходящие к масштабу и положению. Полные — с запасом в пол-экрана.
+  detail() {
+    if (!this.w) return;
+    const low = this.k < LOW_K;
+    this.drawn = { low, rect: low ? null : this.viewRect(0.5) };
+    this.drawLand();
+    this.geo.detail(this.drawn);
+  }
+
+  drawLand() {
+    const { low, rect } = this.drawn;
+    let d = null;
+    if (this.land && low && this.landLow) d = this.landLowD || (this.landLowD = this.path(this.landLow));
+    else if (this.land) d = pathData(this.landParts || (this.landParts = collect(this.projection, this.land)), rect, true);
+    if (this.pLand.attr('d') !== d) this.pLand.attr('d', d);
+  }
+
+  // Во время жеста контуры не трогаем, пока экран не вышел за то, что нарисовано.
+  frame() {
+    this.frameId = 0;
+    if (this.drawn?.rect) {
+      const v = this.viewRect();
+      const r = this.drawn.rect;
+      if (v[0] < r[0] || v[1] < r[1] || v[2] > r[2] || v[3] > r[3]) this.detail();
+    }
+    if (this.overlayDirty) this.renderOverlay();
+  }
+
+  // Жест закончился: подробности под новый вид и, если ещё не было, расстановка подписей.
+  settle() {
+    clearTimeout(this.settleId);
+    this.settleId = 0;
+    if (this.frameId) cancelAnimationFrame(this.frameId);
+    this.frameId = 0;
+    this.detail();
+    if (this.overlayDirty) this.renderOverlay();
+  }
+
+  // Немедленно привести карту в итоговое состояние (проверки, снимки).
+  flush() {
+    if (this.settleId || this.frameId || this.overlayDirty) this.settle();
+  }
+
   // Полная перерисовка: ареалы + всё, что зависит от масштаба.
   render() {
+    if (this.perf) this.perf.time('renderMs', () => this.draw());
+    else this.draw();
+  }
+
+  draw() {
     if (!this.w) return;
     const { state } = this.ctx.store;
     const y = Math.round(state.year);
@@ -335,6 +421,12 @@ export class WorldMap {
   // Маркеры и подписи: их размер на экране не должен зависеть от масштаба карты.
   renderOverlay() {
     if (!this.evs) return;
+    this.overlayDirty = false;
+    if (this.perf) this.perf.time('overlayMs', () => this.layoutOverlay());
+    else this.layoutOverlay();
+  }
+
+  layoutOverlay() {
     const { state } = this.ctx.store;
     const k = this.k;
     const sel = state.selected;
@@ -836,7 +928,10 @@ export class WorldMap {
     }
     this.svg.interrupt();
     if (animate) this.go(t, 700);
-    else this.svg.call(this.zoom.transform, t);
+    else {
+      this.svg.call(this.zoom.transform, t);
+      this.flush();
+    }
   }
 
   // Что сейчас видно: [запад, юг, восток, север], до десятых.

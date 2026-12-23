@@ -1,6 +1,7 @@
 // Ориентиры на карте: реки, озёра и современные города.
 // Необязательный слой базовой карты (как береговая линия): нет файлов — карта работает как раньше.
 import { d3 } from '../lib.js';
+import { collect, pathData, thin } from './detail.js';
 
 // Ярусы по рангу Natural Earth: чем мельче река или озеро, тем при большем приближении они появляются.
 const TIERS = [
@@ -22,11 +23,10 @@ export class GeoLayer {
     this.gMarks = gMarks;
     this.ready = false;
     this.ver = 0;
-    this.path = d3.geoPath(map.projection);
-    if (this.path.digits) this.path.digits(2);
+    this.lod = { low: true, rect: null };
     this.tiers = TIERS.map((t) => {
       const g = gWater.append('g').attr('class', 'tier').style('display', 'none');
-      return { ...t, g, pRiver: g.append('path').attr('class', 'river').style('stroke-width', t.w), pLake: g.append('path').attr('class', 'lake'), lines: [], polys: [], ver: -1 };
+      return { ...t, g, pRiver: g.append('path').attr('class', 'river').style('stroke-width', t.w), pLake: g.append('path').attr('class', 'lake'), lines: [], polys: [], ver: -1, parts: null, shown: false };
     });
     this.places = [];
     this.labels = [];
@@ -73,8 +73,34 @@ export class GeoLayer {
   project(t) {
     if (t.ver === this.ver) return;
     t.ver = this.ver;
-    t.pRiver.attr('d', t.lines.length ? this.path({ type: 'MultiLineString', coordinates: t.lines }) : null);
-    t.pLake.attr('d', t.polys.length ? this.path({ type: 'MultiPolygon', coordinates: t.polys }) : null);
+    const proj = this.map.projection;
+    t.parts = {
+      river: collect(proj, { type: 'MultiLineString', coordinates: t.lines }),
+      lake: collect(proj, { type: 'MultiPolygon', coordinates: t.polys }),
+    };
+    t.low = null; // облегчённые линии — по первой надобности
+    this.draw(t);
+  }
+
+  // Сменилась подробность или показанная часть карты.
+  detail(lod) {
+    this.lod = lod;
+    for (const t of this.tiers) this.draw(t);
+  }
+
+  // Контуры яруса в DOM: у скрытого — никаких, на общем виде — облегчённые, вблизи — только рядом с экраном.
+  draw(t) {
+    if (!t.parts) return;
+    let { river, lake } = t.parts;
+    const { low, rect } = this.lod;
+    if (low && t.shown) {
+      t.low ||= { river: thin(river, 0.3), lake: thin(lake, 0.3) };
+      ({ river, lake } = t.low);
+    }
+    for (const [p, parts] of [[t.pRiver, river], [t.pLake, lake]]) {
+      const d = t.shown ? pathData(parts, rect) : null;
+      if (p.attr('d') !== d) p.attr('d', d);
+    }
   }
 
   // mode: all — реки, озёра и города; water — без городов; off — ничего.
@@ -88,6 +114,7 @@ export class GeoLayer {
     for (const tier of this.tiers) {
       const show = kk >= tier.k;
       if (show) this.project(tier);
+      if (show !== tier.shown) { tier.shown = show; this.draw(tier); }
       tier.g.style('display', show ? null : 'none');
     }
     this.gWater.classed('far', k < 1.6);
