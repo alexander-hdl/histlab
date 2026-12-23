@@ -9,7 +9,11 @@
     "end": -1800,
     "rank": 1,
     "text": "Один из древнейших городов Америки с платформенными пирамидами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Caral",
+      "https://en.wikipedia.org/wiki/Caral–Supe_civilization"
+    ]
   },
   {
     "id": "pl-chavin",
@@ -21,7 +25,11 @@
     "end": -200,
     "rank": 2,
     "text": "Храмовый центр Анд, влияние которого распространилось по всему Перу.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chavín_de_Huántar",
+      "https://ru.wikipedia.org/wiki/Чавин-де-Уантар"
+    ]
   },
   {
     "id": "pl-pukara",
@@ -33,7 +41,11 @@
     "end": 400,
     "rank": 3,
     "text": "Ранний городской центр у озера Титикака.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pukara,_Puno",
+      "https://en.wikipedia.org/wiki/Pukara_culture"
+    ]
   },
   {
     "id": "pl-cahuachi",
@@ -45,7 +57,10 @@
     "end": 500,
     "rank": 3,
     "text": "Церемониальный центр культуры наска.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cahuachi"
+    ]
   },
   {
     "id": "pl-moche",
@@ -57,7 +72,10 @@
     "end": 800,
     "rank": 3,
     "text": "Столица культуры моче с пирамидами Солнца и Луны из сырцового кирпича.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Huacas_del_Sol_y_de_la_Luna"
+    ]
   },
   {
     "id": "pl-tiwanaku",
@@ -69,7 +87,10 @@
     "end": 1000,
     "rank": 2,
     "text": "Город у озера Титикака, центр обширной андской державы.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tiwanaku"
+    ]
   },
   {
     "id": "pl-wari",
@@ -81,7 +102,10 @@
     "end": 1000,
     "rank": 2,
     "text": "Столица державы Уари, предшественницы инков.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Huari_(archaeological_site)"
+    ]
   },
   {
     "id": "pl-ciudadperdida",
@@ -93,7 +117,10 @@
     "end": 1600,
     "rank": 3,
     "text": "Террасный город культуры тайрона в горах Колумбии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ciudad_Perdida"
+    ]
   },
   {
     "id": "pl-chanchan",
@@ -101,11 +128,15 @@
     "lon": -79.07,
     "lat": -8.11,
     "region": "samerica",
-    "start": 900,
+    "start": 850,
     "end": 1535,
     "rank": 1,
     "text": "Глинобитная столица царства Чиму, крупнейший город доиспанских Анд.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Чан-Чан",
+      "https://en.wikipedia.org/wiki/Chan_Chan"
+    ]
   },
   {
     "id": "pl-cusco",
@@ -116,7 +147,11 @@
     "start": 1100,
     "rank": 1,
     "text": "Столица инкской державы Тауантинсуйу.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cusco",
+      "https://ru.wikipedia.org/wiki/Куско"
+    ]
   },
   {
     "id": "pl-machupicchu",
@@ -128,7 +163,11 @@
     "end": 1572,
     "rank": 3,
     "text": "Горная резиденция инки Пачакутека.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Мачу-Пикчу",
+      "https://en.wikipedia.org/wiki/Machu_Picchu"
+    ]
   },
   {
     "id": "pl-cajamarca",
@@ -136,10 +175,13 @@
     "lon": -78.51,
     "lat": -7.16,
     "region": "samerica",
-    "start": 1450,
+    "start": 1320,
     "rank": 3,
     "text": "Инкский город, где в 1532 году был пленён Атауальпа.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cajamarca"
+    ]
   },
   {
     "id": "pl-quito",
@@ -150,7 +192,10 @@
     "start": 1480,
     "rank": 3,
     "text": "Северный центр инков, заново основанный испанцами в 1534 году.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Quito"
+    ]
   },
   {
     "id": "pl-lima",
@@ -160,7 +205,10 @@
     "region": "samerica",
     "start": 1535,
     "rank": 2,
-    "text": "Столица вице-королевства Перу."
+    "text": "Столица вице-королевства Перу.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lima"
+    ]
   },
   {
     "id": "pl-buenosaires",
@@ -176,7 +224,10 @@
       ]
     ],
     "rank": 2,
-    "text": "Порт на Ла-Плате; первое поселение было оставлено, город основали заново в 1580 году."
+    "text": "Порт на Ла-Плате; первое поселение было оставлено, город основали заново в 1580 году.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Buenos_Aires"
+    ]
   },
   {
     "id": "pl-bogota",
@@ -196,7 +247,10 @@
     "region": "samerica",
     "start": 1538,
     "rank": 2,
-    "text": "Столица Новой Гранады и Колумбии."
+    "text": "Столица Новой Гранады и Колумбии.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bogotá"
+    ]
   },
   {
     "id": "pl-santiago",
@@ -206,7 +260,10 @@
     "region": "samerica",
     "start": 1541,
     "rank": 3,
-    "text": "Столица Чили, основанная Педро де Вальдивией."
+    "text": "Столица Чили, основанная Педро де Вальдивией.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Santiago"
+    ]
   },
   {
     "id": "pl-potosi",
@@ -216,7 +273,10 @@
     "region": "samerica",
     "start": 1545,
     "rank": 2,
-    "text": "Город у серебряной горы, один из крупнейших в мире около 1600 года."
+    "text": "Город у серебряной горы, один из крупнейших в мире около 1600 года.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Potosí"
+    ]
   },
   {
     "id": "pl-salvador",
@@ -226,7 +286,10 @@
     "region": "samerica",
     "start": 1549,
     "rank": 3,
-    "text": "Первая столица Бразилии."
+    "text": "Первая столица Бразилии.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Salvador,_Bahia"
+    ]
   },
   {
     "id": "pl-saopaulo",
@@ -236,7 +299,10 @@
     "region": "samerica",
     "start": 1554,
     "rank": 3,
-    "text": "Миссия иезуитов, ставшая крупнейшим городом Бразилии."
+    "text": "Миссия иезуитов, ставшая крупнейшим городом Бразилии.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/São_Paulo"
+    ]
   },
   {
     "id": "pl-rio",
@@ -246,7 +312,10 @@
     "region": "samerica",
     "start": 1565,
     "rank": 2,
-    "text": "Столица Бразилии с 1763 по 1960 год."
+    "text": "Столица Бразилии с 1763 по 1960 год.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rio_de_Janeiro"
+    ]
   },
   {
     "id": "pl-ouropreto",
@@ -267,7 +336,10 @@
     "start": 1698,
     "rank": 3,
     "text": "Центр бразильской золотой лихорадки.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ouro_Preto"
+    ]
   },
   {
     "id": "pl-angostura",
@@ -287,7 +359,10 @@
     "region": "samerica",
     "start": 1764,
     "rank": 3,
-    "text": "Здесь в 1819 году заседал конгресс, провозгласивший Великую Колумбию."
+    "text": "Здесь в 1819 году заседал конгресс, провозгласивший Великую Колумбию.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ciudad_Bolívar"
+    ]
   },
   {
     "id": "pl-manaus",
@@ -308,7 +383,10 @@
     "start": 1669,
     "rank": 3,
     "text": "Форт на Амазонке, разбогатевший на каучуке.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Manaus"
+    ]
   },
   {
     "id": "pl-brasilia",
@@ -318,6 +396,9 @@
     "region": "samerica",
     "start": 1960,
     "rank": 3,
-    "text": "Построенная по единому плану новая столица Бразилии."
+    "text": "Построенная по единому плану новая столица Бразилии.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Brasília"
+    ]
   }
 ]

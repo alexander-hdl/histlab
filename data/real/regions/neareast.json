@@ -17,7 +17,11 @@
       ]
     ],
     "text": "Родина персов с Пасаргадами и Персеполем; освобождалась от обычной дани.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://www.livius.org/articles/person/darius-the-great/sources/the-satrapies-herodotus/",
+      "https://en.wikipedia.org/wiki/Persis"
+    ]
   },
   {
     "id": "rg-ach-media",
@@ -33,7 +37,10 @@
       ]
     ],
     "text": "Бывшее ядро Мидийского царства со столицей в Экбатане.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cyrus_the_Great"
+    ]
   },
   {
     "id": "rg-ach-parthia",
@@ -49,7 +56,10 @@
       ]
     ],
     "text": "Северо-восток Ирана на пути в Среднюю Азию.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Parthia"
+    ]
   },
   {
     "id": "rg-ach-lydia",
@@ -69,7 +79,10 @@
       ]
     ],
     "text": "Западная Малая Азия с центром в Сардах.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cyrus_the_Great"
+    ]
   },
   {
     "id": "rg-ach-cappadocia",
@@ -85,7 +98,10 @@
       ]
     ],
     "text": "Внутренняя Малая Азия.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cappadocia"
+    ]
   },
   {
     "id": "rg-ach-armenia",
@@ -101,7 +117,10 @@
       ]
     ],
     "text": "Армянское нагорье, поставлявшее царю коней.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://livius.org/articles/place/armenia"
+    ]
   },
   {
     "id": "rg-ach-babylonia",
@@ -116,7 +135,10 @@
         32.5
       ]
     ],
-    "text": "Самая богатая область Месопотамии, присоединена Киром в 539 до н.э."
+    "text": "Самая богатая область Месопотамии, присоединена Киром в 539 до н.э.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cyrus_the_Great"
+    ]
   },
   {
     "id": "rg-ach-abarnahara",
@@ -136,7 +158,10 @@
       ]
     ],
     "text": "Сирия, Финикия и Палестина — земли «за рекой» Евфратом.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Eber-Nari"
+    ]
   },
   {
     "id": "rg-ach-bactria",
@@ -156,7 +181,10 @@
       ]
     ],
     "text": "Восточные сатрапии державы, объединённые здесь в одну область.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cyrus_the_Great"
+    ]
   },
   {
     "id": "rg-caliphate-hijaz",
@@ -164,7 +192,7 @@
     "name": "Хиджаз",
     "kind": "провинция",
     "start": 632,
-    "end": 900,
+    "end": 967,
     "seeds": [
       [
         39.8,
@@ -172,7 +200,11 @@
       ]
     ],
     "text": "Колыбель ислама с Меккой и Мединой.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hejaz",
+      "https://en.wikipedia.org/wiki/Sharifate_of_Mecca"
+    ]
   },
   {
     "id": "rg-caliphate-yemen",
@@ -192,7 +224,10 @@
       ]
     ],
     "text": "Юг Аравии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/History_of_Yemen"
+    ]
   },
   {
     "id": "rg-caliphate-iraq",
@@ -208,7 +243,11 @@
       ]
     ],
     "text": "Главная область Аббасидов, где стоял Багдад.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Muslim_conquest_of_Persia",
+      "https://en.wikipedia.org/wiki/Siege_of_Baghdad_(1258)"
+    ]
   },
   {
     "id": "rg-caliphate-sham",
@@ -217,14 +256,24 @@
     "kind": "провинция",
     "start": 636,
     "end": 945,
+    "gaps": [
+      [
+        878,
+        904
+      ]
+    ],
     "seeds": [
       [
         37,
         34.3
       ]
     ],
-    "text": "Сирия и Палестина — опора Омейядов.",
-    "approx": true
+    "text": "Сирия и Палестина — опора Омейядов; с 878 по 905 год ими правили египетские Тулуниды.",
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Muslim_conquest_of_the_Levant",
+      "https://en.wikipedia.org/wiki/Bilad_al-Sham"
+    ]
   },
   {
     "id": "rg-caliphate-egypt",
@@ -246,7 +295,11 @@
       ]
     ],
     "text": "Египет; с 868 по 905 год им правили Тулуниды.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Muslim_conquest_of_Egypt",
+      "https://en.wikipedia.org/wiki/Egypt_in_the_Middle_Ages"
+    ]
   },
   {
     "id": "rg-caliphate-persia",
@@ -262,7 +315,11 @@
       ]
     ],
     "text": "Западный и южный Иран.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Buyid_dynasty",
+      "https://en.wikipedia.org/wiki/Muslim_conquest_of_Persia"
+    ]
   },
   {
     "id": "rg-caliphate-khorasan",
@@ -282,7 +339,11 @@
       ]
     ],
     "text": "Восток халифата с Мервом, откуда началось движение Аббасидов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Greater_Khorasan",
+      "https://en.wikipedia.org/wiki/Samanid_Empire"
+    ]
   },
   {
     "id": "rg-caliphate-ifriqiya",
@@ -302,7 +363,11 @@
       ]
     ],
     "text": "Северная Африка; с 800 года отошла к Аглабидам.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ifriqiya",
+      "https://en.wikipedia.org/wiki/Aghlabids"
+    ]
   },
   {
     "id": "rg-caliphate-andalus",
@@ -317,7 +382,10 @@
         38.5
       ]
     ],
-    "text": "Пиренейские земли до создания независимого эмирата в 756 году."
+    "text": "Пиренейские земли до создания независимого эмирата в 756 году.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Al-Andalus"
+    ]
   },
   {
     "id": "rg-ottomans-anatolia",
@@ -337,7 +405,10 @@
       ]
     ],
     "text": "Малая Азия — ядро османов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Anatolia_Eyalet"
+    ]
   },
   {
     "id": "rg-ottomans-rumelia",
@@ -368,7 +439,10 @@
       }
     ],
     "text": "Балканские владения; к 1913 году от них осталась Восточная Фракия.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rumelia_Eyalet"
+    ]
   },
   {
     "id": "rg-ottomans-erzurum",
@@ -384,7 +458,11 @@
       ]
     ],
     "text": "Пограничные земли на стыке с Ираном и Кавказом.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Battle_of_Chaldiran",
+      "https://en.wikipedia.org/wiki/Erzurum_eyalet"
+    ]
   },
   {
     "id": "rg-ottomans-sham",
@@ -399,7 +477,10 @@
         34.3
       ]
     ],
-    "text": "Дамаск, Алеппо и Палестина."
+    "text": "Дамаск, Алеппо и Палестина.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ottoman_Syria"
+    ]
   },
   {
     "id": "rg-ottomans-egypt",
@@ -414,7 +495,10 @@
         28
       ]
     ],
-    "text": "Самая доходная провинция; с 1805 года фактически самостоятельна."
+    "text": "Самая доходная провинция; с 1805 года фактически самостоятельна.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Egypt_Eyalet"
+    ]
   },
   {
     "id": "rg-ottomans-hijaz",
@@ -434,7 +518,11 @@
       ]
     ],
     "text": "Священные города и южная Аравия; Йемен надолго уходил из-под власти султана.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hejaz_vilayet",
+      "https://en.wikipedia.org/wiki/Ottoman_Yemen"
+    ]
   },
   {
     "id": "rg-ottomans-iraq",
@@ -456,7 +544,10 @@
       ]
     ],
     "text": "Багдад и Басра; в 1623–1638 годах Багдад держали персы.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ottoman_Iraq"
+    ]
   },
   {
     "id": "rg-ottomans-hungary",
@@ -464,14 +555,19 @@
     "name": "Венгрия",
     "kind": "эялет",
     "start": 1541,
-    "end": 1686,
+    "end": 1699,
     "seeds": [
       [
         19.2,
         46.8
       ]
     ],
-    "text": "Будинский эялет на крайнем северо-западе."
+    "text": "Будинский эялет на крайнем северо-западе; Буда потеряна в 1686 году, остальная Венгрия (кроме Баната) — в 1699-м.",
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Budin_Eyalet",
+      "https://en.wikipedia.org/wiki/Treaty_of_Karlowitz"
+    ]
   },
   {
     "id": "rg-ottomans-maghreb",
@@ -515,6 +611,947 @@
       }
     ],
     "text": "Алжир, Тунис и Триполи; после 1830 года остались лишь восточные земли.",
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ottoman_Algeria",
+      "https://en.wikipedia.org/wiki/Ottoman_Tripolitania"
+    ]
+  },
+  {
+    "id": "rg-assyria-core",
+    "parent": "assyria",
+    "name": "Коренная Ассирия",
+    "kind": "область",
+    "start": -911,
+    "end": -609,
+    "seeds": [
+      [
+        43.3,
+        35.5
+      ],
+      [
+        43.1,
+        36.4
+      ]
+    ],
+    "text": "Треугольник Ашшур — Ниневия — Арбела, сердце державы."
+  },
+  {
+    "id": "rg-assyria-jazira",
+    "parent": "assyria",
+    "name": "Харран и долина Хабура",
+    "kind": "провинции",
+    "start": -894,
+    "end": -609,
+    "seeds": [
+      [
+        40.7,
+        36.6
+      ],
+      [
+        39.0,
+        36.9
+      ]
+    ],
+    "text": "Степи Верхней Месопотамии, возвращённые под власть Ашшура и превращённые в провинции.",
+    "approx": true
+  },
+  {
+    "id": "rg-assyria-syria",
+    "parent": "assyria",
+    "name": "Сирия",
+    "kind": "провинции",
+    "start": -738,
+    "end": -612,
+    "seeds": [
+      [
+        37.1,
+        36.2
+      ],
+      [
+        36.7,
+        34.5
+      ]
+    ],
+    "text": "Бывшие арамейские царства с выходом к Средиземному морю.",
+    "approx": true
+  },
+  {
+    "id": "rg-assyria-samerina",
+    "parent": "assyria",
+    "name": "Самария и Палестина",
+    "kind": "провинции",
+    "start": -720,
+    "end": -630,
+    "seeds": [
+      [
+        35.3,
+        32.3
+      ],
+      [
+        35.0,
+        31.6
+      ]
+    ],
+    "text": "Провинции на месте Израильского царства и зависимые государства у границ Египта.",
+    "approx": true
+  },
+  {
+    "id": "rg-assyria-que",
+    "parent": "assyria",
+    "name": "Куэ (Киликия)",
+    "kind": "провинция",
+    "start": -710,
+    "end": -630,
+    "seeds": [
+      [
+        35.5,
+        37.1
+      ]
+    ],
+    "text": "Выход к металлам Тавра и анатолийским дорогам.",
+    "approx": true
+  },
+  {
+    "id": "rg-assyria-babylonia",
+    "parent": "assyria",
+    "name": "Вавилония",
+    "kind": "царство",
+    "start": -729,
+    "end": -626,
+    "seeds": [
+      [
+        44.4,
+        32.5
+      ],
+      [
+        46.0,
+        31.2
+      ]
+    ],
+    "text": "Особое царство под ассирийской властью, постоянный очаг восстаний."
+  },
+  {
+    "id": "rg-assyria-zagros",
+    "parent": "assyria",
+    "name": "Загросские провинции",
+    "kind": "провинции",
+    "start": -744,
+    "end": -620,
+    "seeds": [
+      [
+        46.5,
+        35.2
+      ],
+      [
+        48.0,
+        34.5
+      ]
+    ],
+    "text": "Горные округа на западе Мидии, источник коней.",
+    "approx": true
+  },
+  {
+    "id": "rg-seleucids-syria",
+    "parent": "seleucids",
+    "name": "Сирия",
+    "kind": "сатрапии",
+    "start": -301,
+    "end": -63,
+    "seeds": [
+      [
+        36.3,
+        36.0
+      ],
+      [
+        36.6,
+        34.8
+      ]
+    ],
+    "text": "Селевкида с Антиохией — западное сердце царства.",
+    "approx": true
+  },
+  {
+    "id": "rg-seleucids-coele",
+    "parent": "seleucids",
+    "name": "Келесирия и Палестина",
+    "kind": "сатрапия",
+    "start": -198,
+    "end": -112,
+    "seeds": [
+      [
+        35.8,
+        33.3
+      ],
+      [
+        35.2,
+        31.8
+      ]
+    ],
+    "text": "Отвоёвана у Птолемеев; здесь вспыхнуло восстание Маккавеев.",
+    "approx": true
+  },
+  {
+    "id": "rg-seleucids-babylonia",
+    "parent": "seleucids",
+    "name": "Вавилония и Месопотамия",
+    "kind": "сатрапии",
+    "start": -312,
+    "end": -141,
+    "seeds": [
+      [
+        44.5,
+        32.8
+      ],
+      [
+        41.5,
+        36.0
+      ]
+    ],
+    "text": "Отсюда Селевк начал строить державу; здесь стояла Селевкия на Тигре.",
+    "approx": true
+  },
+  {
+    "id": "rg-seleucids-media",
+    "parent": "seleucids",
+    "name": "Мидия",
+    "kind": "сатрапия",
+    "start": -311,
+    "end": -148,
+    "seeds": [
+      [
+        48.5,
+        34.8
+      ],
+      [
+        51.0,
+        35.3
+      ]
+    ],
+    "text": "Ключ к дорогам на восток с Экбатанами.",
+    "approx": true
+  },
+  {
+    "id": "rg-seleucids-persis",
+    "parent": "seleucids",
+    "name": "Сузиана и Персида",
+    "kind": "сатрапии",
+    "start": -311,
+    "end": -150,
+    "seeds": [
+      [
+        48.5,
+        32.0
+      ],
+      [
+        52.8,
+        29.8
+      ]
+    ],
+    "text": "Юго-запад Ирана, где местные правители рано стремились к самостоятельности.",
+    "approx": true
+  },
+  {
+    "id": "rg-seleucids-parthia",
+    "parent": "seleucids",
+    "name": "Парфия и Гиркания",
+    "kind": "сатрапия",
+    "start": -305,
+    "end": -247,
+    "seeds": [
+      [
+        57.5,
+        37.0
+      ],
+      [
+        61.5,
+        34.5
+      ]
+    ],
+    "text": "Северо-восточный край, отпавший при сатрапе Андрагоре и захваченный парнами.",
+    "approx": true
+  },
+  {
+    "id": "rg-seleucids-bactria",
+    "parent": "seleucids",
+    "name": "Бактрия и Согдиана",
+    "kind": "сатрапии",
+    "start": -305,
+    "end": -250,
+    "seeds": [
+      [
+        66.9,
+        36.8
+      ],
+      [
+        67.0,
+        39.6
+      ]
+    ],
+    "text": "Богатые восточные земли, ставшие Греко-Бактрийским царством.",
+    "approx": true
+  },
+  {
+    "id": "rg-seleucids-asia",
+    "parent": "seleucids",
+    "name": "Малая Азия",
+    "kind": "сатрапии",
+    "start": -281,
+    "end": -190,
+    "seeds": [
+      [
+        28.3,
+        38.5
+      ],
+      [
+        32.0,
+        38.5
+      ]
+    ],
+    "text": "Лидия и Фригия с Сардами; утрачены после поражения при Магнесии.",
+    "approx": true
+  },
+  {
+    "id": "rg-parthia-parthyene",
+    "parent": "parthia",
+    "name": "Парфиена и Гиркания",
+    "kind": "сатрапии",
+    "start": -247,
+    "end": 224,
+    "seeds": [
+      [
+        58.0,
+        37.8
+      ],
+      [
+        54.8,
+        36.8
+      ]
+    ],
+    "text": "Колыбель Аршакидов с Нисой."
+  },
+  {
+    "id": "rg-parthia-media",
+    "parent": "parthia",
+    "name": "Мидия",
+    "kind": "сатрапия",
+    "start": -148,
+    "end": 224,
+    "seeds": [
+      [
+        48.5,
+        34.8
+      ],
+      [
+        51.3,
+        35.4
+      ]
+    ],
+    "text": "Важнейшая область Ирана с Экбатанами и Рагами.",
+    "approx": true
+  },
+  {
+    "id": "rg-parthia-mesopotamia",
+    "parent": "parthia",
+    "name": "Месопотамия и Вавилония",
+    "kind": "сатрапии",
+    "start": -141,
+    "end": 224,
+    "seeds": [
+      [
+        44.6,
+        33.1
+      ],
+      [
+        43.0,
+        35.5
+      ]
+    ],
+    "text": "Самые доходные земли с зимней столицей Ктесифоном.",
+    "approx": true
+  },
+  {
+    "id": "rg-parthia-elymais",
+    "parent": "parthia",
+    "name": "Элимаида и Харакена",
+    "kind": "царства",
+    "start": -138,
+    "end": 224,
+    "seeds": [
+      [
+        49.0,
+        31.7
+      ],
+      [
+        47.7,
+        30.6
+      ]
+    ],
+    "text": "Полусамостоятельные царства у Персидского залива.",
+    "approx": true
+  },
+  {
+    "id": "rg-parthia-persis",
+    "parent": "parthia",
+    "name": "Персида",
+    "kind": "царство",
+    "start": -138,
+    "end": 224,
+    "seeds": [
+      [
+        52.8,
+        29.8
+      ]
+    ],
+    "text": "Местные цари Персиды; отсюда вышли Сасаниды.",
+    "approx": true
+  },
+  {
+    "id": "rg-parthia-margiana",
+    "parent": "parthia",
+    "name": "Маргиана и Ария",
+    "kind": "сатрапии",
+    "start": -120,
+    "end": 224,
+    "seeds": [
+      [
+        62.0,
+        37.5
+      ],
+      [
+        62.2,
+        34.4
+      ]
+    ],
+    "text": "Восточные оазисы с Мервом и Гератом.",
+    "approx": true
+  },
+  {
+    "id": "rg-parthia-sakastan",
+    "parent": "parthia",
+    "name": "Сакастан",
+    "kind": "царство",
+    "start": -115,
+    "end": 224,
+    "seeds": [
+      [
+        61.5,
+        30.8
+      ]
+    ],
+    "text": "Сеистан, заселённый саками; удел дома Суренов.",
+    "approx": true
+  },
+  {
+    "id": "rg-sasanids-asorestan",
+    "parent": "sasanids",
+    "name": "Асористан",
+    "kind": "провинция",
+    "start": 226,
+    "end": 637,
+    "seeds": [
+      [
+        44.5,
+        33.1
+      ],
+      [
+        43.5,
+        35.5
+      ]
+    ],
+    "text": "Месопотамия со столицей Ктесифоном, главная житница и казна."
+  },
+  {
+    "id": "rg-sasanids-pars",
+    "parent": "sasanids",
+    "name": "Парс",
+    "kind": "провинция",
+    "start": 224,
+    "end": 650,
+    "seeds": [
+      [
+        52.7,
+        29.6
+      ],
+      [
+        57.0,
+        29.5
+      ]
+    ],
+    "text": "Родина династии и оплот зороастрийского жречества; здесь показана вместе с Керманом.",
+    "approx": true
+  },
+  {
+    "id": "rg-sasanids-khuzistan",
+    "parent": "sasanids",
+    "name": "Хузистан",
+    "kind": "провинция",
+    "start": 224,
+    "end": 642,
+    "seeds": [
+      [
+        48.7,
+        31.7
+      ]
+    ],
+    "text": "Юго-западная равнина с Гундешапуром и ткацкими городами."
+  },
+  {
+    "id": "rg-sasanids-media",
+    "parent": "sasanids",
+    "name": "Мидия (Джибал)",
+    "kind": "провинция",
+    "start": 224,
+    "end": 642,
+    "seeds": [
+      [
+        48.5,
+        34.6
+      ],
+      [
+        51.4,
+        35.5
+      ]
+    ],
+    "text": "Нагорье с дорогой из Месопотамии на восток.",
+    "approx": true
+  },
+  {
+    "id": "rg-sasanids-adurbadagan",
+    "parent": "sasanids",
+    "name": "Адурбадаган",
+    "kind": "провинция",
+    "start": 227,
+    "end": 643,
+    "seeds": [
+      [
+        47.0,
+        37.5
+      ]
+    ],
+    "text": "Атропатена с великим храмом огня Адур-Гушнасп."
+  },
+  {
+    "id": "rg-sasanids-armenia",
+    "parent": "sasanids",
+    "name": "Армения и Кавказ",
+    "kind": "марзпанство",
+    "start": 428,
+    "end": 645,
+    "seeds": [
+      [
+        44.5,
+        40.0
+      ],
+      [
+        47.5,
+        40.3
+      ]
+    ],
+    "text": "После упразднения армянского царства управлялась марзпанами; поле борьбы с Византией.",
+    "approx": true
+  },
+  {
+    "id": "rg-sasanids-khorasan",
+    "parent": "sasanids",
+    "name": "Хорасан",
+    "kind": "наместничество",
+    "start": 224,
+    "end": 651,
+    "seeds": [
+      [
+        59.0,
+        36.3
+      ],
+      [
+        62.2,
+        37.4
+      ],
+      [
+        66.0,
+        36.6
+      ]
+    ],
+    "text": "Северо-восточный рубеж против кочевников с Мервом.",
+    "approx": true
+  },
+  {
+    "id": "rg-sasanids-sakastan",
+    "parent": "sasanids",
+    "name": "Сакастан",
+    "kind": "провинция",
+    "start": 224,
+    "end": 651,
+    "seeds": [
+      [
+        61.5,
+        30.8
+      ]
+    ],
+    "text": "Юго-восточная окраина, которой нередко правили царевичи.",
+    "approx": true
+  },
+  {
+    "id": "rg-safavids-azerbaijan",
+    "parent": "safavids",
+    "name": "Азербайджан",
+    "kind": "провинция",
+    "start": 1501,
+    "end": 1736,
+    "seeds": [
+      [
+        46.3,
+        38.1
+      ]
+    ],
+    "text": "Колыбель династии с Тебризом и Ардебилем; в 1585–1603 годах Тебриз был у османов.",
+    "gaps": [
+      [
+        1586,
+        1602
+      ]
+    ],
+    "approx": true
+  },
+  {
+    "id": "rg-safavids-shirvan",
+    "parent": "safavids",
+    "name": "Ширван и Закавказье",
+    "kind": "беглербегства",
+    "start": 1501,
+    "end": 1736,
+    "seeds": [
+      [
+        48.6,
+        40.6
+      ],
+      [
+        46.5,
+        40.4
+      ]
+    ],
+    "text": "Шёлковый край и граница с османами; не раз переходил из рук в руки.",
+    "gaps": [
+      [
+        1579,
+        1606
+      ],
+      [
+        1723,
+        1734
+      ]
+    ],
+    "approx": true
+  },
+  {
+    "id": "rg-safavids-iraq-ajam",
+    "parent": "safavids",
+    "name": "Персидский Ирак",
+    "kind": "область",
+    "start": 1503,
+    "end": 1736,
+    "seeds": [
+      [
+        51.7,
+        32.7
+      ],
+      [
+        50.5,
+        35.5
+      ]
+    ],
+    "text": "Центр страны с Казвином и Исфаханом, столицами шахов.",
+    "approx": true
+  },
+  {
+    "id": "rg-safavids-fars",
+    "parent": "safavids",
+    "name": "Фарс",
+    "kind": "провинция",
+    "start": 1503,
+    "end": 1736,
+    "seeds": [
+      [
+        52.5,
+        29.6
+      ],
+      [
+        52.0,
+        28.5
+      ]
+    ],
+    "text": "Юг с Ширазом и выходом к Персидскому заливу."
+  },
+  {
+    "id": "rg-safavids-kerman",
+    "parent": "safavids",
+    "name": "Керман",
+    "kind": "провинция",
+    "start": 1510,
+    "end": 1736,
+    "seeds": [
+      [
+        57.1,
+        30.3
+      ]
+    ],
+    "text": "Юго-восточная провинция, известная шерстью и коврами.",
+    "approx": true
+  },
+  {
+    "id": "rg-safavids-khorasan",
+    "parent": "safavids",
+    "name": "Хорасан",
+    "kind": "провинция",
+    "start": 1510,
+    "end": 1736,
+    "seeds": [
+      [
+        59.6,
+        36.3
+      ],
+      [
+        62.2,
+        34.4
+      ]
+    ],
+    "text": "Восточный рубеж против узбеков с Мешхедом и Гератом."
+  },
+  {
+    "id": "rg-safavids-iraq-arab",
+    "parent": "safavids",
+    "name": "Арабский Ирак",
+    "kind": "провинция",
+    "start": 1508,
+    "end": 1638,
+    "seeds": [
+      [
+        44.4,
+        33.3
+      ]
+    ],
+    "text": "Багдад и шиитские святыни; дважды терялся в войнах с османами.",
+    "gaps": [
+      [
+        1534,
+        1622
+      ]
+    ]
+  },
+  {
+    "id": "rg-safavids-kandahar",
+    "parent": "safavids",
+    "name": "Кандагар",
+    "kind": "провинция",
+    "start": 1558,
+    "end": 1709,
+    "seeds": [
+      [
+        65.0,
+        31.7
+      ]
+    ],
+    "text": "Крепость на дороге в Индию, предмет долгого спора с Великими Моголами.",
+    "gaps": [
+      [
+        1595,
+        1621
+      ],
+      [
+        1638,
+        1648
+      ]
+    ],
+    "approx": true
+  },
+  {
+    "id": "rg-timurids-maverannahr",
+    "parent": "timurids",
+    "name": "Мавераннахр",
+    "kind": "удел",
+    "start": 1370,
+    "end": 1500,
+    "seeds": [
+      [
+        66.9,
+        39.7
+      ],
+      [
+        68.5,
+        40.5
+      ]
+    ],
+    "text": "Ядро державы с Самаркандом."
+  },
+  {
+    "id": "rg-timurids-fergana",
+    "parent": "timurids",
+    "name": "Фергана",
+    "kind": "удел",
+    "start": 1370,
+    "end": 1500,
+    "seeds": [
+      [
+        71.8,
+        40.6
+      ]
+    ],
+    "text": "Восточный удел на границе с Моголистаном; отсюда вышел Бабур.",
+    "approx": true
+  },
+  {
+    "id": "rg-timurids-khorasan",
+    "parent": "timurids",
+    "name": "Хорасан",
+    "kind": "удел",
+    "start": 1381,
+    "end": 1507,
+    "seeds": [
+      [
+        62.2,
+        34.4
+      ],
+      [
+        59.5,
+        36.3
+      ]
+    ],
+    "text": "С Гератом, столицей Шахруха и Хусейна Байкары."
+  },
+  {
+    "id": "rg-timurids-kabul",
+    "parent": "timurids",
+    "name": "Балх и Кабулистан",
+    "kind": "удел",
+    "start": 1380,
+    "end": 1507,
+    "seeds": [
+      [
+        67.0,
+        36.6
+      ],
+      [
+        69.0,
+        34.5
+      ]
+    ],
+    "text": "Южные земли на пути в Индию.",
+    "approx": true
+  },
+  {
+    "id": "rg-timurids-fars",
+    "parent": "timurids",
+    "name": "Фарс",
+    "kind": "удел",
+    "start": 1393,
+    "end": 1452,
+    "seeds": [
+      [
+        52.5,
+        29.6
+      ],
+      [
+        56.5,
+        30.0
+      ]
+    ],
+    "text": "Юг Ирана с Ширазом, блестящим центром книжного искусства.",
+    "approx": true
+  },
+  {
+    "id": "rg-timurids-iraq-ajam",
+    "parent": "timurids",
+    "name": "Персидский Ирак",
+    "kind": "удел",
+    "start": 1387,
+    "end": 1452,
+    "seeds": [
+      [
+        51.0,
+        33.5
+      ]
+    ],
+    "text": "Центр Ирана с Исфаханом.",
+    "approx": true
+  },
+  {
+    "id": "rg-timurids-west",
+    "parent": "timurids",
+    "name": "Азербайджан и Арабский Ирак",
+    "kind": "удел",
+    "start": 1393,
+    "end": 1408,
+    "seeds": [
+      [
+        46.5,
+        38.0
+      ],
+      [
+        44.4,
+        33.5
+      ]
+    ],
+    "text": "Западный удел Миран-шаха и его сыновей, потерянный в борьбе с Кара-Коюнлу.",
+    "approx": true
+  },
+  {
+    "id": "rg-kazakh-khanate-senior",
+    "parent": "kazakh-khanate",
+    "name": "Старший жуз",
+    "kind": "жуз",
+    "start": 1600,
+    "end": 1847,
+    "seeds": [
+      [
+        76.0,
+        44.0
+      ],
+      [
+        70.0,
+        43.0
+      ]
+    ],
+    "text": "Объединение племён Семиречья и юга. Время складывания жузов точно не известно.",
+    "approx": true
+  },
+  {
+    "id": "rg-kazakh-khanate-middle",
+    "parent": "kazakh-khanate",
+    "name": "Средний жуз",
+    "kind": "жуз",
+    "start": 1600,
+    "end": 1847,
+    "seeds": [
+      [
+        68.0,
+        48.5
+      ],
+      [
+        75.0,
+        49.5
+      ]
+    ],
+    "text": "Племена центральных и северо-восточных степей. Время складывания жузов точно не известно.",
+    "approx": true
+  },
+  {
+    "id": "rg-kazakh-khanate-junior",
+    "parent": "kazakh-khanate",
+    "name": "Младший жуз",
+    "kind": "жуз",
+    "start": 1600,
+    "end": 1847,
+    "seeds": [
+      [
+        56.0,
+        48.5
+      ],
+      [
+        61.0,
+        47.0
+      ]
+    ],
+    "text": "Племена западных степей, первыми принявшие российское подданство в 1730-х годах. Время складывания жузов точно не известно.",
     "approx": true
   }
 ]

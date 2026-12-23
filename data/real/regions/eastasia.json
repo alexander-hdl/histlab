@@ -13,7 +13,10 @@
       ]
     ],
     "text": "Земли вокруг Чанъани и Лояна под прямым надзором двора.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sili_Province"
+    ]
   },
   {
     "id": "rg-han-north",
@@ -29,7 +32,10 @@
       ]
     ],
     "text": "Северная окраина Великой равнины, обращённая к степи.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Youzhou_(ancient_China)"
+    ]
   },
   {
     "id": "rg-han-east",
@@ -45,7 +51,10 @@
       ]
     ],
     "text": "Приморский восток с соляными промыслами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Qingzhou_(ancient_China)"
+    ]
   },
   {
     "id": "rg-han-yi",
@@ -65,7 +74,10 @@
       ]
     ],
     "text": "Сычуаньская котловина и юго-западные земли.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jingzhou_(ancient_China)"
+    ]
   },
   {
     "id": "rg-han-jing",
@@ -81,7 +93,10 @@
       ]
     ],
     "text": "Среднее течение Янцзы.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jingzhou_(ancient_China)"
+    ]
   },
   {
     "id": "rg-han-yang",
@@ -101,7 +116,10 @@
       ]
     ],
     "text": "Нижняя Янцзы и юго-восточное побережье.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Yangzhou_(ancient_China)"
+    ]
   },
   {
     "id": "rg-han-jiaozhi",
@@ -130,7 +148,10 @@
         23
       ]
     ],
-    "text": "Южные округа, созданные после покорения Наньюэ в 111 до н.э."
+    "text": "Южные округа, созданные после покорения Наньюэ в 111 до н.э.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jiaozhou_(region)"
+    ]
   },
   {
     "id": "rg-han-liang",
@@ -150,7 +171,10 @@
       ]
     ],
     "text": "Коридор Хэси — выход на Великий шёлковый путь.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hexi_Corridor"
+    ]
   },
   {
     "id": "rg-han-lelang",
@@ -165,7 +189,10 @@
         39
       ]
     ],
-    "text": "Округ на севере Кореи, основанный после разгрома Чосона."
+    "text": "Округ на севере Кореи, основанный после разгрома Чосона.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Four_Commanderies_of_Han"
+    ]
   },
   {
     "id": "rg-tang-guannei",
@@ -180,7 +207,11 @@
         35.5
       ]
     ],
-    "text": "Столичная область вокруг Чанъани."
+    "text": "Столичная область вокруг Чанъани.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Administrative_divisions_of_the_Tang_dynasty",
+      "https://en.wikipedia.org/wiki/Circuit_(administrative_division)"
+    ]
   },
   {
     "id": "rg-tang-hedong",
@@ -195,7 +226,11 @@
         37.8
       ]
     ],
-    "text": "Нынешняя Шаньси, колыбель династии."
+    "text": "Нынешняя Шаньси, колыбель династии.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Administrative_divisions_of_the_Tang_dynasty",
+      "https://en.wikipedia.org/wiki/Circuit_(administrative_division)"
+    ]
   },
   {
     "id": "rg-tang-hebei",
@@ -210,7 +245,11 @@
         38.5
       ]
     ],
-    "text": "Земли к северу от Хуанхэ; после мятежа Ань Лушаня почти не подчинялись двору."
+    "text": "Земли к северу от Хуанхэ; после мятежа Ань Лушаня почти не подчинялись двору.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Administrative_divisions_of_the_Tang_dynasty",
+      "https://en.wikipedia.org/wiki/An_Lushan_rebellion"
+    ]
   },
   {
     "id": "rg-tang-henan",
@@ -229,7 +268,11 @@
         36
       ]
     ],
-    "text": "Равнина к югу от Хуанхэ с Лояном."
+    "text": "Равнина к югу от Хуанхэ с Лояном.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Administrative_divisions_of_the_Tang_dynasty",
+      "https://en.wikipedia.org/wiki/Circuit_(administrative_division)"
+    ]
   },
   {
     "id": "rg-tang-jiangnan",
@@ -248,7 +291,11 @@
         28
       ]
     ],
-    "text": "Земли южнее Янцзы, ставшие главной житницей империи."
+    "text": "Земли южнее Янцзы, ставшие главной житницей империи.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Administrative_divisions_of_the_Tang_dynasty",
+      "https://en.wikipedia.org/wiki/Circuit_(administrative_division)"
+    ]
   },
   {
     "id": "rg-tang-jiannan",
@@ -263,7 +310,11 @@
         30.5
       ]
     ],
-    "text": "Сычуань и подступы к Тибету."
+    "text": "Сычуань и подступы к Тибету.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Administrative_divisions_of_the_Tang_dynasty",
+      "https://en.wikipedia.org/wiki/Circuit_(administrative_division)"
+    ]
   },
   {
     "id": "rg-tang-lingnan",
@@ -282,7 +333,11 @@
         21.5
       ]
     ],
-    "text": "Крайний юг с портом Гуанчжоу."
+    "text": "Крайний юг с портом Гуанчжоу.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Administrative_divisions_of_the_Tang_dynasty",
+      "https://en.wikipedia.org/wiki/Circuit_(administrative_division)"
+    ]
   },
   {
     "id": "rg-tang-longyou",
@@ -302,7 +357,11 @@
       ]
     ],
     "text": "Западный коридор, захваченный тибетцами после 763 года.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Timeline_of_the_Tibetan_Empire",
+      "https://en.wikipedia.org/wiki/Guiyi_Prefecture"
+    ]
   },
   {
     "id": "rg-tang-anxi",
@@ -328,7 +387,10 @@
       ]
     ],
     "text": "Протекторат над оазисами Таримской впадины.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Protectorate_General_to_Pacify_the_West"
+    ]
   },
   {
     "id": "rg-mongol-center",
@@ -344,7 +406,11 @@
       ]
     ],
     "text": "Монгольская степь с Каракорумом.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mongol_Empire",
+      "https://en.wikipedia.org/wiki/Northern_Yuan"
+    ]
   },
   {
     "id": "rg-mongol-manchuria",
@@ -360,7 +426,11 @@
       ]
     ],
     "text": "Уделы братьев Чингисхана на востоке степи и в Маньчжурии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Тэмуге",
+      "https://en.wikipedia.org/wiki/Nayan_(Mongol_prince)"
+    ]
   },
   {
     "id": "rg-mongol-china",
@@ -401,7 +471,10 @@
       }
     ],
     "text": "Завоёванные земли Цзинь, позднее Сун; с 1271 года — ядро державы Юань.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Yuan_dynasty"
+    ]
   },
   {
     "id": "rg-mongol-jochi",
@@ -425,7 +498,11 @@
       ]
     ],
     "text": "Западный улус, известный как Золотая Орда.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Золотая_Орда",
+      "https://en.wikipedia.org/wiki/Golden_Horde"
+    ]
   },
   {
     "id": "rg-mongol-chagatai",
@@ -445,7 +522,11 @@
       ]
     ],
     "text": "Средняя Азия; в XIV веке распался на западную и восточную части.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Чагатайский_улус",
+      "https://en.wikipedia.org/wiki/Chagatai_Khanate"
+    ]
   },
   {
     "id": "rg-mongol-ogedei",
@@ -453,7 +534,7 @@
     "name": "Улус Угэдэя",
     "kind": "улус",
     "start": 1224,
-    "end": 1309,
+    "end": 1310,
     "seeds": [
       [
         85,
@@ -461,7 +542,11 @@
       ]
     ],
     "text": "Джунгария и Западная Монголия, упразднён после поражения Чапара.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/House_of_Ögedei",
+      "https://ru.wikipedia.org/wiki/Чапар-хан"
+    ]
   },
   {
     "id": "rg-mongol-tibet",
@@ -477,7 +562,11 @@
       ]
     ],
     "text": "Тибет под монгольской властью через школу Сакья.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Сакья-пандита",
+      "https://en.wikipedia.org/wiki/Tibet_under_Yuan_rule"
+    ]
   },
   {
     "id": "rg-mongol-ilkhanate",
@@ -497,7 +586,10 @@
       ]
     ],
     "text": "Иран и Ирак под властью ильханов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ilkhanate"
+    ]
   },
   {
     "id": "rg-ming-beizhili",
@@ -527,7 +619,11 @@
       ]
     ],
     "text": "Северная столичная область с Пекином.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Beijing",
+      "https://en.wikipedia.org/wiki/Former_capitals_of_Chinese_provinces"
+    ]
   },
   {
     "id": "rg-ming-nanzhili",
@@ -557,7 +653,11 @@
       ]
     ],
     "text": "Нижняя Янцзы с Нанкином и соседние приморские земли.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Former_capitals_of_Chinese_provinces",
+      "https://en.wikipedia.org/wiki/Nanjing"
+    ]
   },
   {
     "id": "rg-ming-henan",
@@ -573,7 +673,10 @@
       ]
     ],
     "text": "Центральная равнина.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Former_capitals_of_Chinese_provinces"
+    ]
   },
   {
     "id": "rg-ming-shaanxi",
@@ -609,7 +712,10 @@
       ]
     ],
     "text": "Сычуаньская котловина.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ming_conquest_of_Xia"
+    ]
   },
   {
     "id": "rg-ming-huguang",
@@ -641,7 +747,10 @@
       ]
     ],
     "text": "Южные приморские земли.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Former_capitals_of_Chinese_provinces"
+    ]
   },
   {
     "id": "rg-ming-yunnan",
@@ -656,7 +765,10 @@
         25
       ]
     ],
-    "text": "Юго-запад, отвоёванный у монгольского наместника."
+    "text": "Юго-запад, отвоёванный у монгольского наместника.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ming_conquest_of_Yunnan"
+    ]
   },
   {
     "id": "rg-ming-jiaozhi",
@@ -671,6 +783,1173 @@
         21
       ]
     ],
-    "text": "Вьетнам под китайской властью."
+    "text": "Вьетнам под китайской властью.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Четвёртое_китайское_завоевание_государства_вьетов",
+      "https://en.wikipedia.org/wiki/Fourth_Era_of_Northern_Domination"
+    ]
+  },
+  {
+    "id": "rg-qing-north",
+    "parent": "qing",
+    "name": "Северный Китай",
+    "kind": "наместничества",
+    "start": 1644,
+    "end": 1912,
+    "seeds": [
+      [
+        116.4,
+        39.9
+      ],
+      [
+        113.6,
+        35.2
+      ],
+      [
+        108.9,
+        34.3
+      ],
+      [
+        103.8,
+        36.1
+      ]
+    ],
+    "text": "Столичная провинция Чжили и соседние северные и северо-западные провинции с Пекином. Объединение нескольких наместничеств и провинций условное.",
+    "approx": true
+  },
+  {
+    "id": "rg-qing-jiangnan",
+    "parent": "qing",
+    "name": "Бассейн Янцзы и Фуцзянь",
+    "kind": "наместничества",
+    "start": 1644,
+    "end": 1912,
+    "seeds": [
+      [
+        119.0,
+        31.8
+      ],
+      [
+        113.8,
+        30.3
+      ],
+      [
+        118.8,
+        26.3
+      ]
+    ],
+    "text": "Лянцзян, Хугуан и Минь-Чжэ: главные житницы и источник налогов империи. Объединение трёх наместничеств условное.",
+    "approx": true
+  },
+  {
+    "id": "rg-qing-lingnan",
+    "parent": "qing",
+    "name": "Лянгуан",
+    "kind": "наместничество",
+    "start": 1644,
+    "end": 1912,
+    "seeds": [
+      [
+        113.3,
+        23.3
+      ],
+      [
+        108.8,
+        23.5
+      ]
+    ],
+    "text": "Гуандун и Гуанси; через Гуанчжоу шла морская торговля с Европой.",
+    "approx": true
+  },
+  {
+    "id": "rg-qing-southwest",
+    "parent": "qing",
+    "name": "Сычуань и Юньгуй",
+    "kind": "наместничества",
+    "start": 1644,
+    "end": 1912,
+    "seeds": [
+      [
+        104.2,
+        30.5
+      ],
+      [
+        102.7,
+        25.2
+      ],
+      [
+        106.7,
+        26.7
+      ]
+    ],
+    "text": "Юго-западные провинции с многочисленными неханьскими народами и местными вождями. Объединение двух наместничеств условное.",
+    "approx": true
+  },
+  {
+    "id": "rg-qing-manchuria",
+    "parent": "qing",
+    "name": "Маньчжурия",
+    "kind": "наместничества",
+    "start": 1644,
+    "end": 1912,
+    "seeds": [
+      [
+        123.4,
+        41.9
+      ],
+      [
+        126.5,
+        44.0
+      ],
+      [
+        126.8,
+        48.0
+      ]
+    ],
+    "text": "Родина маньчжурской династии под управлением военных наместников; с 1907 года — Три восточные провинции."
+  },
+  {
+    "id": "rg-qing-mongolia",
+    "parent": "qing",
+    "name": "Монголия",
+    "kind": "край",
+    "start": 1644,
+    "end": 1911,
+    "seeds": [
+      [
+        112.0,
+        42.3
+      ],
+      [
+        119.0,
+        43.5
+      ]
+    ],
+    "text": "Монгольские знамёна под властью своих князей и цинской Палаты по делам вассалов; Халха подчинилась в 1691 году.",
+    "stages": [
+      {
+        "from": 1691,
+        "seeds": [
+          [
+            106.9,
+            47.6
+          ],
+          [
+            112.0,
+            42.7
+          ],
+          [
+            119.0,
+            44.0
+          ],
+          [
+            95.0,
+            47.5
+          ]
+        ]
+      }
+    ],
+    "approx": true
+  },
+  {
+    "id": "rg-qing-xinjiang",
+    "parent": "qing",
+    "name": "Илийский край",
+    "kind": "наместничество",
+    "start": 1759,
+    "end": 1912,
+    "seeds": [
+      [
+        81.0,
+        43.5
+      ],
+      [
+        77.0,
+        39.5
+      ],
+      [
+        87.5,
+        43.5
+      ]
+    ],
+    "text": "Завоёван после разгрома Джунгарии и управлялся военным наместником из Или; в 1884 году стал провинцией Синьцзян.",
+    "names": [
+      {
+        "from": 1759,
+        "name": "Илийский край"
+      },
+      {
+        "from": 1884,
+        "name": "Синьцзян"
+      }
+    ]
+  },
+  {
+    "id": "rg-qing-tibet",
+    "parent": "qing",
+    "name": "Тибет",
+    "kind": "протекторат",
+    "start": 1720,
+    "end": 1912,
+    "seeds": [
+      [
+        91.1,
+        29.7
+      ],
+      [
+        84.0,
+        31.0
+      ]
+    ],
+    "text": "Управлялся далай-ламами под надзором цинских амбаней в Лхасе."
+  },
+  {
+    "id": "rg-song-hebei",
+    "parent": "song",
+    "name": "Хэбэй и Хэдун",
+    "kind": "лу",
+    "start": 960,
+    "end": 1127,
+    "seeds": [
+      [
+        115.3,
+        38.0
+      ],
+      [
+        112.5,
+        37.3
+      ]
+    ],
+    "text": "Пограничные округа против киданьской Ляо; Хэдун присоединён в 979 году. Потеряны при вторжении чжурчжэней.",
+    "approx": true
+  },
+  {
+    "id": "rg-song-jingji",
+    "parent": "song",
+    "name": "Столичная область и Цзинси",
+    "kind": "лу",
+    "start": 960,
+    "end": 1127,
+    "seeds": [
+      [
+        114.3,
+        34.8
+      ],
+      [
+        112.4,
+        34.3
+      ],
+      [
+        117.0,
+        35.7
+      ]
+    ],
+    "text": "Кайфэн и Центральная равнина — политическое сердце Северной Сун. Объединяет несколько лу.",
+    "approx": true
+  },
+  {
+    "id": "rg-song-shaanxi",
+    "parent": "song",
+    "name": "Шэньси",
+    "kind": "лу",
+    "start": 960,
+    "end": 1127,
+    "seeds": [
+      [
+        108.9,
+        34.3
+      ],
+      [
+        106.5,
+        35.5
+      ]
+    ],
+    "text": "Фронтовой край против тангутского государства Си Ся с большими гарнизонами.",
+    "approx": true
+  },
+  {
+    "id": "rg-song-liangzhe",
+    "parent": "song",
+    "name": "Лянчжэ и Фуцзянь",
+    "kind": "лу",
+    "start": 978,
+    "end": 1279,
+    "seeds": [
+      [
+        120.1,
+        30.2
+      ],
+      [
+        118.8,
+        26.5
+      ]
+    ],
+    "text": "Приморский юго-восток с Ханчжоу, столицей Южной Сун, и портом Цюаньчжоу. Объединяет два лу.",
+    "approx": true
+  },
+  {
+    "id": "rg-song-jiangnan",
+    "parent": "song",
+    "name": "Цзяннань и Хуайнань",
+    "kind": "лу",
+    "start": 975,
+    "end": 1279,
+    "seeds": [
+      [
+        118.0,
+        32.5
+      ],
+      [
+        115.8,
+        28.5
+      ]
+    ],
+    "text": "Рисовый край и оборонительный пояс между Хуайхэ и Янцзы. Объединяет несколько лу.",
+    "approx": true
+  },
+  {
+    "id": "rg-song-jinghu",
+    "parent": "song",
+    "name": "Цзинху",
+    "kind": "лу",
+    "start": 963,
+    "end": 1279,
+    "seeds": [
+      [
+        112.5,
+        31.2
+      ],
+      [
+        112.5,
+        28.0
+      ]
+    ],
+    "text": "Среднее течение Янцзы; при Южной Сун здесь оборонялся Сянъян.",
+    "approx": true
+  },
+  {
+    "id": "rg-song-sichuan",
+    "parent": "song",
+    "name": "Сычуань",
+    "kind": "лу",
+    "start": 965,
+    "end": 1279,
+    "seeds": [
+      [
+        104.1,
+        30.6
+      ],
+      [
+        106.5,
+        30.0
+      ]
+    ],
+    "text": "Четыре западных лу с Чэнду: здесь впервые появились государственные бумажные деньги.",
+    "approx": true
+  },
+  {
+    "id": "rg-song-guangnan",
+    "parent": "song",
+    "name": "Гуаннань",
+    "kind": "лу",
+    "start": 971,
+    "end": 1279,
+    "seeds": [
+      [
+        113.3,
+        23.3
+      ],
+      [
+        108.5,
+        23.5
+      ]
+    ],
+    "text": "Дальний юг с портом Гуанчжоу; последнее убежище сунского двора.",
+    "approx": true
+  },
+  {
+    "id": "rg-zhou-domain",
+    "parent": "zhou",
+    "name": "Царский домен",
+    "kind": "домен",
+    "start": -1046,
+    "end": -256,
+    "seeds": [
+      [
+        108.8,
+        34.3
+      ],
+      [
+        112.4,
+        34.7
+      ]
+    ],
+    "text": "Земли под прямой властью вана вокруг Хаоцзина и Лои; после переноса столицы на восток сильно сократился.",
+    "stages": [
+      {
+        "from": -770,
+        "seeds": [
+          [
+            112.4,
+            34.7
+          ]
+        ]
+      }
+    ],
+    "approx": true
+  },
+  {
+    "id": "rg-zhou-qi",
+    "parent": "zhou",
+    "name": "Ци",
+    "kind": "удел",
+    "start": -1045,
+    "end": -256,
+    "seeds": [
+      [
+        118.3,
+        36.8
+      ]
+    ],
+    "text": "Богатый восточный удел на Шаньдуне; его правитель Хуань-гун стал первым гегемоном.",
+    "approx": true
+  },
+  {
+    "id": "rg-zhou-lu",
+    "parent": "zhou",
+    "name": "Лу",
+    "kind": "удел",
+    "start": -1042,
+    "end": -256,
+    "seeds": [
+      [
+        117.0,
+        35.5
+      ]
+    ],
+    "text": "Удел потомков Чжоу-гуна, родина Конфуция.",
+    "approx": true
+  },
+  {
+    "id": "rg-zhou-yan",
+    "parent": "zhou",
+    "name": "Янь",
+    "kind": "удел",
+    "start": -1045,
+    "end": -256,
+    "seeds": [
+      [
+        116.3,
+        39.6
+      ]
+    ],
+    "text": "Северный удел в районе нынешнего Пекина.",
+    "stages": [
+      {
+        "from": -770,
+        "seeds": [
+          [
+            116.3,
+            39.5
+          ],
+          [
+            118.5,
+            39.8
+          ]
+        ]
+      }
+    ],
+    "approx": true
+  },
+  {
+    "id": "rg-zhou-jin",
+    "parent": "zhou",
+    "name": "Цзинь",
+    "kind": "удел",
+    "start": -1035,
+    "end": -256,
+    "seeds": [
+      [
+        111.6,
+        35.9
+      ],
+      [
+        112.6,
+        37.6
+      ]
+    ],
+    "text": "Сильнейший северный удел; в конце V века до н.э. распался на царства Чжао, Вэй и Хань.",
+    "names": [
+      {
+        "from": -1035,
+        "name": "Цзинь"
+      },
+      {
+        "from": -403,
+        "name": "Чжао, Вэй и Хань"
+      }
+    ],
+    "stages": [
+      {
+        "from": -403,
+        "seeds": [
+          [
+            114.4,
+            36.6
+          ],
+          [
+            112.6,
+            37.8
+          ],
+          [
+            114.0,
+            35.0
+          ]
+        ]
+      }
+    ],
+    "approx": true
+  },
+  {
+    "id": "rg-zhou-song",
+    "parent": "zhou",
+    "name": "Сун",
+    "kind": "удел",
+    "start": -1040,
+    "end": -286,
+    "seeds": [
+      [
+        115.7,
+        34.4
+      ]
+    ],
+    "text": "Удел потомков дома Шан; уничтожен царством Ци.",
+    "approx": true
+  },
+  {
+    "id": "rg-zhou-chu",
+    "parent": "zhou",
+    "name": "Чу",
+    "kind": "царство",
+    "start": -1030,
+    "end": -256,
+    "seeds": [
+      [
+        111.5,
+        31.6
+      ]
+    ],
+    "text": "Южное царство, лишь номинально признававшее Чжоу; его правители сами приняли титул вана.",
+    "stages": [
+      {
+        "from": -770,
+        "seeds": [
+          [
+            112.2,
+            30.4
+          ],
+          [
+            113.0,
+            28.5
+          ],
+          [
+            115.5,
+            32.0
+          ]
+        ]
+      }
+    ],
+    "approx": true
+  },
+  {
+    "id": "rg-zhou-qin",
+    "parent": "zhou",
+    "name": "Цинь",
+    "kind": "удел",
+    "start": -770,
+    "end": -256,
+    "seeds": [
+      [
+        107.3,
+        34.5
+      ],
+      [
+        105.6,
+        34.8
+      ]
+    ],
+    "text": "Западный пограничный удел, получивший земли после ухода двора на восток; позже объединил Китай."
+  },
+  {
+    "id": "rg-tokugawa-oshu",
+    "parent": "tokugawa",
+    "name": "Осю и Дэва",
+    "kind": "край",
+    "start": 1603,
+    "end": 1868,
+    "seeds": [
+      [
+        141.0,
+        39.3
+      ],
+      [
+        140.2,
+        38.0
+      ]
+    ],
+    "text": "Обширный север с крупными владениями Датэ, Уэсуги и Сатакэ. Деление на крупные края условное.",
+    "approx": true
+  },
+  {
+    "id": "rg-tokugawa-kanto",
+    "parent": "tokugawa",
+    "name": "Канто",
+    "kind": "край",
+    "start": 1603,
+    "end": 1868,
+    "seeds": [
+      [
+        139.7,
+        35.7
+      ],
+      [
+        139.9,
+        36.5
+      ]
+    ],
+    "text": "Опора сёгуната: Эдо и земли самих Токугава и их наследственных вассалов.",
+    "approx": true
+  },
+  {
+    "id": "rg-tokugawa-tokai",
+    "parent": "tokugawa",
+    "name": "Токай и Тосан",
+    "kind": "край",
+    "start": 1603,
+    "end": 1868,
+    "seeds": [
+      [
+        137.0,
+        35.1
+      ],
+      [
+        138.0,
+        36.1
+      ],
+      [
+        138.4,
+        35.0
+      ]
+    ],
+    "text": "Дороги Токайдо и Накасэндо между Эдо и Киото; здесь же княжество Овари.",
+    "approx": true
+  },
+  {
+    "id": "rg-tokugawa-hokuriku",
+    "parent": "tokugawa",
+    "name": "Хокурику",
+    "kind": "край",
+    "start": 1603,
+    "end": 1868,
+    "seeds": [
+      [
+        136.6,
+        36.6
+      ],
+      [
+        138.8,
+        37.5
+      ]
+    ],
+    "text": "Побережье Японского моря с Кагой, самым богатым княжеством после владений сёгуна.",
+    "approx": true
+  },
+  {
+    "id": "rg-tokugawa-kinai",
+    "parent": "tokugawa",
+    "name": "Кинай",
+    "kind": "край",
+    "start": 1603,
+    "end": 1868,
+    "seeds": [
+      [
+        135.7,
+        35.0
+      ],
+      [
+        135.6,
+        34.4
+      ]
+    ],
+    "text": "Киото с императорским двором и торговая Осака.",
+    "approx": true
+  },
+  {
+    "id": "rg-tokugawa-chugoku",
+    "parent": "tokugawa",
+    "name": "Тюгоку",
+    "kind": "край",
+    "start": 1603,
+    "end": 1868,
+    "seeds": [
+      [
+        132.6,
+        34.6
+      ],
+      [
+        134.0,
+        35.1
+      ]
+    ],
+    "text": "Запад Хонсю; княжество Тёсю стало одним из могильщиков сёгуната.",
+    "approx": true
+  },
+  {
+    "id": "rg-tokugawa-shikoku",
+    "parent": "tokugawa",
+    "name": "Сикоку",
+    "kind": "край",
+    "start": 1603,
+    "end": 1868,
+    "seeds": [
+      [
+        133.6,
+        33.7
+      ]
+    ],
+    "text": "Остров с княжествами Тоса, Ава и другими.",
+    "approx": true
+  },
+  {
+    "id": "rg-tokugawa-kyushu",
+    "parent": "tokugawa",
+    "name": "Кюсю",
+    "kind": "край",
+    "start": 1603,
+    "end": 1868,
+    "seeds": [
+      [
+        130.7,
+        32.7
+      ],
+      [
+        130.6,
+        31.6
+      ]
+    ],
+    "text": "Юг с Сацумой и Нагасаки, главными воротами внешней торговли.",
+    "approx": true
+  },
+  {
+    "id": "rg-joseon-gyeonggi",
+    "parent": "joseon",
+    "name": "Кёнгидо",
+    "kind": "провинция",
+    "start": 1413,
+    "end": 1910,
+    "seeds": [
+      [
+        127.1,
+        37.5
+      ]
+    ],
+    "text": "Столичная провинция вокруг Ханяна (Сеула)."
+  },
+  {
+    "id": "rg-joseon-chungcheong",
+    "parent": "joseon",
+    "name": "Чхунчхондо",
+    "kind": "провинция",
+    "start": 1413,
+    "end": 1910,
+    "seeds": [
+      [
+        127.0,
+        36.6
+      ]
+    ],
+    "text": "Провинция между столицей и югом, родина многих учёных-чиновников; в 1896 году разделена на северную и южную."
+  },
+  {
+    "id": "rg-joseon-jeolla",
+    "parent": "joseon",
+    "name": "Чолладо",
+    "kind": "провинция",
+    "start": 1413,
+    "end": 1910,
+    "seeds": [
+      [
+        127.0,
+        35.4
+      ],
+      [
+        126.8,
+        34.9
+      ]
+    ],
+    "text": "Главная житница страны и база флота; в 1896 году разделена надвое."
+  },
+  {
+    "id": "rg-joseon-gyeongsang",
+    "parent": "joseon",
+    "name": "Кёнсандо",
+    "kind": "провинция",
+    "start": 1413,
+    "end": 1910,
+    "seeds": [
+      [
+        128.7,
+        36.2
+      ],
+      [
+        128.4,
+        35.4
+      ]
+    ],
+    "text": "Самая населённая провинция юго-востока, первой принявшая удар японского вторжения 1592 года."
+  },
+  {
+    "id": "rg-joseon-gangwon",
+    "parent": "joseon",
+    "name": "Канвондо",
+    "kind": "провинция",
+    "start": 1413,
+    "end": 1910,
+    "seeds": [
+      [
+        128.2,
+        37.6
+      ]
+    ],
+    "text": "Горная восточная провинция."
+  },
+  {
+    "id": "rg-joseon-hwanghae",
+    "parent": "joseon",
+    "name": "Хванхэдо",
+    "kind": "провинция",
+    "start": 1413,
+    "end": 1910,
+    "seeds": [
+      [
+        125.8,
+        38.4
+      ]
+    ],
+    "text": "Провинция у Жёлтого моря на дороге в Китай."
+  },
+  {
+    "id": "rg-joseon-pyongan",
+    "parent": "joseon",
+    "name": "Пхёнандо",
+    "kind": "провинция",
+    "start": 1413,
+    "end": 1910,
+    "seeds": [
+      [
+        125.8,
+        39.4
+      ],
+      [
+        126.2,
+        40.5
+      ]
+    ],
+    "text": "Северо-западная граница с Пхеньяном; в 1896 году разделена надвое."
+  },
+  {
+    "id": "rg-joseon-hamgyong",
+    "parent": "joseon",
+    "name": "Хамгёндо",
+    "kind": "провинция",
+    "start": 1413,
+    "end": 1910,
+    "seeds": [
+      [
+        127.5,
+        40.0
+      ]
+    ],
+    "text": "Северо-восточная окраина, освоенная до реки Туманган в XV веке; в 1896 году разделена надвое.",
+    "stages": [
+      {
+        "from": 1450,
+        "seeds": [
+          [
+            127.5,
+            40.0
+          ],
+          [
+            129.4,
+            41.8
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rg-heian-kinai",
+    "parent": "heian",
+    "name": "Кинай",
+    "kind": "область",
+    "start": 794,
+    "end": 1185,
+    "seeds": [
+      [
+        135.7,
+        35.0
+      ],
+      [
+        135.7,
+        34.5
+      ]
+    ],
+    "text": "Пять столичных провинций вокруг Хэйан-кё."
+  },
+  {
+    "id": "rg-heian-tokaido",
+    "parent": "heian",
+    "name": "Токайдо",
+    "kind": "дорога",
+    "start": 794,
+    "end": 1185,
+    "seeds": [
+      [
+        137.2,
+        34.9
+      ],
+      [
+        138.6,
+        35.2
+      ],
+      [
+        140.1,
+        35.6
+      ]
+    ],
+    "text": "Приморские провинции по пути на восток; на равнине Канто росли воинские дома."
+  },
+  {
+    "id": "rg-heian-tosando",
+    "parent": "heian",
+    "name": "Тосандо",
+    "kind": "дорога",
+    "start": 794,
+    "end": 1185,
+    "seeds": [
+      [
+        137.6,
+        36.0
+      ],
+      [
+        139.4,
+        36.5
+      ],
+      [
+        140.7,
+        38.3
+      ],
+      [
+        140.8,
+        39.3
+      ]
+    ],
+    "text": "Горные провинции и дальний север, Муцу и Дэва, где шли войны с эмиси."
+  },
+  {
+    "id": "rg-heian-hokurikudo",
+    "parent": "heian",
+    "name": "Хокурикудо",
+    "kind": "дорога",
+    "start": 794,
+    "end": 1185,
+    "seeds": [
+      [
+        136.5,
+        36.4
+      ],
+      [
+        138.5,
+        37.3
+      ]
+    ],
+    "text": "Провинции вдоль Японского моря к северо-востоку от столицы."
+  },
+  {
+    "id": "rg-heian-chugoku",
+    "parent": "heian",
+    "name": "Санъёдо и Санъиндо",
+    "kind": "дороги",
+    "start": 794,
+    "end": 1185,
+    "seeds": [
+      [
+        133.2,
+        34.6
+      ],
+      [
+        133.0,
+        35.3
+      ]
+    ],
+    "text": "Западный Хонсю вдоль Внутреннего и Японского морей."
+  },
+  {
+    "id": "rg-heian-nankaido",
+    "parent": "heian",
+    "name": "Нанкайдо",
+    "kind": "дорога",
+    "start": 794,
+    "end": 1185,
+    "seeds": [
+      [
+        133.6,
+        33.7
+      ],
+      [
+        135.5,
+        33.9
+      ]
+    ],
+    "text": "Сикоку и полуостров Кии; воды Внутреннего моря тревожили пираты."
+  },
+  {
+    "id": "rg-heian-saikaido",
+    "parent": "heian",
+    "name": "Сайкайдо",
+    "kind": "дорога",
+    "start": 794,
+    "end": 1185,
+    "seeds": [
+      [
+        130.6,
+        33.3
+      ],
+      [
+        130.9,
+        32.0
+      ]
+    ],
+    "text": "Кюсю под надзором управы Дадзайфу, ведавшей обороной и сношениями с материком."
+  },
+  {
+    "id": "rg-tibet-utsang",
+    "parent": "tibet",
+    "name": "Уй и Цанг",
+    "kind": "крылья",
+    "start": 633,
+    "end": 842,
+    "seeds": [
+      [
+        91.2,
+        29.5
+      ],
+      [
+        89.0,
+        29.2
+      ]
+    ],
+    "text": "Коренные земли, разделённые на военные «крылья» (ру), — опора власти цэнпо.",
+    "approx": true
+  },
+  {
+    "id": "rg-tibet-zhangzhung",
+    "parent": "tibet",
+    "name": "Шангшунг",
+    "kind": "царство",
+    "start": 645,
+    "end": 842,
+    "seeds": [
+      [
+        81.0,
+        31.5
+      ],
+      [
+        85.0,
+        31.5
+      ]
+    ],
+    "text": "Западное царство, покорённое в середине VII века.",
+    "approx": true
+  },
+  {
+    "id": "rg-tibet-sumpa",
+    "parent": "tibet",
+    "name": "Сумпа",
+    "kind": "край",
+    "start": 633,
+    "end": 842,
+    "seeds": [
+      [
+        94.0,
+        32.3
+      ],
+      [
+        98.0,
+        31.0
+      ]
+    ],
+    "text": "Северо-восточные земли народа сумпа; границы известны плохо.",
+    "approx": true
+  },
+  {
+    "id": "rg-tibet-tuyuhun",
+    "parent": "tibet",
+    "name": "Туюйхунь",
+    "kind": "царство",
+    "start": 663,
+    "end": 842,
+    "seeds": [
+      [
+        98.5,
+        36.3
+      ],
+      [
+        101.0,
+        35.5
+      ]
+    ],
+    "text": "Покорённое царство у озера Кукунор, плацдарм против Тан.",
+    "approx": true
+  },
+  {
+    "id": "rg-tibet-longyou",
+    "parent": "tibet",
+    "name": "Хэси и Лунъю",
+    "kind": "край",
+    "start": 763,
+    "end": 842,
+    "seeds": [
+      [
+        104.0,
+        35.3
+      ],
+      [
+        99.0,
+        39.3
+      ]
+    ],
+    "text": "Отнятые у Тан земли Ганьсу с городами Шёлкового пути.",
+    "approx": true
+  },
+  {
+    "id": "rg-tibet-tarim",
+    "parent": "tibet",
+    "name": "Тарим",
+    "kind": "край",
+    "start": 790,
+    "end": 842,
+    "seeds": [
+      [
+        80.0,
+        37.3
+      ],
+      [
+        86.0,
+        39.0
+      ]
+    ],
+    "text": "Южные оазисы Восточного Туркестана, включая Хотан.",
+    "approx": true
   }
 ]

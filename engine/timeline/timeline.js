@@ -131,6 +131,14 @@ export class Timeline {
     tk.selectAll('*').remove();
     tk.append('line').attr('y1', ERA_H).attr('y2', laneBottom + 4);
     tk.append('text').attr('y', laneBottom + 15).attr('text-anchor', 'middle').text((y) => fmtYearShort(y === 1 ? 1 : y));
+    // на стыках отрезков шкалы деления сходятся вплотную: подпись, налезающую на предыдущую, пропускаем
+    let right = -Infinity;
+    const x = (y) => this.x(y);
+    tk.select('text').each(function (y) {
+      const half = this.getComputedTextLength() / 2;
+      if (x(y) - half < right + 4) this.remove();
+      else right = x(y) + half;
+    });
 
     // развилка активной ветки
     const br = this.ctx.branch();

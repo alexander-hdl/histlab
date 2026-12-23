@@ -12,7 +12,10 @@
         19.4
       ]
     ],
-    "text": "Ядро Тройственного союза с Теночтитланом."
+    "text": "Ядро Тройственного союза с Теночтитланом.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Aztec_Empire"
+    ]
   },
   {
     "id": "rg-aztec-acolhuacan",
@@ -28,14 +31,17 @@
       ]
     ],
     "text": "Владения Тескоко, второго участника союза.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Acolhua"
+    ]
   },
   {
     "id": "rg-aztec-toluca",
     "parent": "aztec",
     "name": "Матлацинко",
     "kind": "провинция",
-    "start": 1476,
+    "start": 1474,
     "end": 1521,
     "seeds": [
       [
@@ -48,14 +54,18 @@
       ]
     ],
     "text": "Долина Толуки, покорённая Ашаякатлем.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Axayacatl",
+      "https://en.wikipedia.org/wiki/Aztec_Empire"
+    ]
   },
   {
     "id": "rg-aztec-huaxtec",
     "parent": "aztec",
     "name": "Уастека",
     "kind": "провинция",
-    "start": 1486,
+    "start": 1455,
     "end": 1521,
     "seeds": [
       [
@@ -64,14 +74,18 @@
       ]
     ],
     "text": "Северо-восточные данники на побережье залива.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Монтесума_I",
+      "https://en.wikipedia.org/wiki/Moctezuma_I"
+    ]
   },
   {
     "id": "rg-aztec-gulf",
     "parent": "aztec",
     "name": "Побережье залива",
     "kind": "провинция",
-    "start": 1486,
+    "start": 1466,
     "end": 1521,
     "seeds": [
       [
@@ -84,7 +98,11 @@
       ]
     ],
     "text": "Тропические земли тотонаков и Точтепека, поставлявшие какао, хлопок и перья.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Монтесума_I",
+      "https://en.wikipedia.org/wiki/Moctezuma_I"
+    ]
   },
   {
     "id": "rg-aztec-guerrero",
@@ -100,14 +118,17 @@
       ]
     ],
     "text": "Южные земли нынешнего штата Герреро.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Aztec_Empire"
+    ]
   },
   {
     "id": "rg-aztec-oaxaca",
     "parent": "aztec",
     "name": "Миштека и Оахака",
     "kind": "провинция",
-    "start": 1486,
+    "start": 1458,
     "end": 1521,
     "seeds": [
       [
@@ -116,7 +137,12 @@
       ]
     ],
     "text": "Горные долины миштеков и сапотеков.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Moctezuma_I",
+      "https://ru.wikipedia.org/wiki/Монтесума_I",
+      "https://en.wikipedia.org/wiki/Aztec_Empire"
+    ]
   },
   {
     "id": "rg-aztec-soconusco",
@@ -132,7 +158,10 @@
       ]
     ],
     "text": "Отдалённая приморская провинция, славившаяся какао.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Soconusco"
+    ]
   },
   {
     "id": "rg-maya-peten",
@@ -148,7 +177,10 @@
       ]
     ],
     "text": "Сердце классических низменностей с Тикалем.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maya_civilization"
+    ]
   },
   {
     "id": "rg-maya-calakmul",
@@ -164,7 +196,10 @@
       ]
     ],
     "text": "Центр полуострова, владения «Змеиной» династии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maya_civilization"
+    ]
   },
   {
     "id": "rg-maya-usumacinta",
@@ -180,7 +215,10 @@
       ]
     ],
     "text": "Западные царства: Паленке, Яшчилан, Пьедрас-Неграс.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maya_civilization"
+    ]
   },
   {
     "id": "rg-maya-belize",
@@ -196,7 +234,10 @@
       ]
     ],
     "text": "Земли нынешнего Белиза с Караколем.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maya_civilization"
+    ]
   },
   {
     "id": "rg-maya-north",
@@ -212,7 +253,10 @@
       ]
     ],
     "text": "Сухие равнины с Кобой и Ек-Баламом.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maya_civilization"
+    ]
   },
   {
     "id": "rg-maya-puuc",
@@ -228,7 +272,10 @@
       ]
     ],
     "text": "Холмистый район с Ушмалем, расцветший в конце классики.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Puuc"
+    ]
   },
   {
     "id": "rg-maya-highlands",
@@ -244,7 +291,10 @@
       ]
     ],
     "text": "Нагорье Гватемалы — источник обсидиана и нефрита.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maya_civilization"
+    ]
   },
   {
     "id": "rg-maya-copan",
@@ -260,7 +310,10 @@
       ]
     ],
     "text": "Долины Копана и Киригуа.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maya_civilization"
+    ]
   },
   {
     "id": "rg-usa-south",
@@ -286,7 +339,10 @@
       ]
     ],
     "text": "От Виргинии, первой постоянной английской колонии, до Джорджии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Southern_Colonies"
+    ]
   },
   {
     "id": "rg-usa-newengland",
@@ -301,7 +357,10 @@
         43
       ]
     ],
-    "text": "Северо-восток, заселённый пуританами."
+    "text": "Северо-восток, заселённый пуританами.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/New_England"
+    ]
   },
   {
     "id": "rg-usa-middle",
@@ -327,7 +386,10 @@
       ]
     ],
     "text": "Нью-Йорк, Пенсильвания и соседи.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Middle_Colonies"
+    ]
   },
   {
     "id": "rg-usa-deepsouth",
@@ -358,7 +420,10 @@
       }
     ],
     "text": "Земли хлопка к западу от Джорджии; с 1821 года вместе с Флоридой.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Adams–Onís_Treaty"
+    ]
   },
   {
     "id": "rg-usa-midwest",
@@ -378,7 +443,10 @@
       ]
     ],
     "text": "Бывшая Северо-Западная территория у Великих озёр.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Northwest_Territory"
+    ]
   },
   {
     "id": "rg-usa-plains",
@@ -398,7 +466,10 @@
       ]
     ],
     "text": "Земли Луизианской покупки и прерии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Louisiana_Purchase"
+    ]
   },
   {
     "id": "rg-usa-texas",
@@ -414,7 +485,10 @@
       ]
     ],
     "text": "Техас присоединён в 1845 году.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Texas_annexation"
+    ]
   },
   {
     "id": "rg-usa-mountain",
@@ -434,7 +508,10 @@
       ]
     ],
     "text": "Скалистые горы и пустыни, в основном по мексиканской уступке.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mexican_Cession"
+    ]
   },
   {
     "id": "rg-usa-pacific",
@@ -454,6 +531,372 @@
       ]
     ],
     "text": "Орегон (1846) и Калифорния (1848).",
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Oregon_Treaty",
+      "https://en.wikipedia.org/wiki/Mexican_Cession"
+    ]
+  },
+  {
+    "id": "rg-iroquois-mohawk",
+    "parent": "iroquois",
+    "name": "Могавки",
+    "kind": "народ Лиги",
+    "start": 1450,
+    "end": 1777,
+    "seeds": [
+      [
+        -74.5,
+        42.95
+      ],
+      [
+        -74.3,
+        43.7
+      ]
+    ],
+    "text": "Хранители восточных дверей Длинного дома, ближайшие к голландским и английским торговцам. Границы земель условны.",
     "approx": true
+  },
+  {
+    "id": "rg-iroquois-oneida",
+    "parent": "iroquois",
+    "name": "Онайда",
+    "kind": "народ Лиги",
+    "start": 1450,
+    "end": 1777,
+    "seeds": [
+      [
+        -75.55,
+        43.15
+      ]
+    ],
+    "text": "Народ «стоячего камня»; в Войне за независимость в основном поддержал колонистов. Границы земель условны.",
+    "approx": true
+  },
+  {
+    "id": "rg-iroquois-onondaga",
+    "parent": "iroquois",
+    "name": "Онондага",
+    "kind": "народ Лиги",
+    "start": 1450,
+    "end": 1777,
+    "seeds": [
+      [
+        -76.1,
+        42.95
+      ]
+    ],
+    "text": "Хранители огня совета: в их земле собирался Великий совет Лиги. Границы земель условны.",
+    "approx": true
+  },
+  {
+    "id": "rg-iroquois-cayuga",
+    "parent": "iroquois",
+    "name": "Кайюга",
+    "kind": "народ Лиги",
+    "start": 1450,
+    "end": 1777,
+    "seeds": [
+      [
+        -76.7,
+        42.9
+      ]
+    ],
+    "text": "Младшие братья в совете Лиги, жившие у озёр Фингер. Границы земель условны.",
+    "approx": true
+  },
+  {
+    "id": "rg-iroquois-seneca",
+    "parent": "iroquois",
+    "name": "Сенека",
+    "kind": "народ Лиги",
+    "start": 1450,
+    "end": 1777,
+    "seeds": [
+      [
+        -77.6,
+        42.75
+      ],
+      [
+        -79.0,
+        42.4
+      ]
+    ],
+    "text": "Самый многочисленный народ, хранители западных дверей. Границы земель условны.",
+    "approx": true
+  },
+  {
+    "id": "rg-iroquois-tuscarora",
+    "parent": "iroquois",
+    "name": "Тускарора",
+    "kind": "народ Лиги",
+    "start": 1722,
+    "end": 1777,
+    "seeds": [
+      [
+        -75.7,
+        42.2
+      ]
+    ],
+    "text": "Переселенцы из Каролины, принятые шестым народом Лиги. Границы земель условны.",
+    "approx": true
+  },
+  {
+    "id": "rg-newspain-mexico",
+    "parent": "newspain",
+    "name": "Королевство Мексика",
+    "kind": "королевство",
+    "start": 1521,
+    "end": 1821,
+    "seeds": [
+      [
+        -99.1,
+        19.4
+      ],
+      [
+        -96.7,
+        17.1
+      ]
+    ],
+    "text": "Центральные земли бывшей Ацтекской державы, ядро вице-королевства."
+  },
+  {
+    "id": "rg-newspain-guatemala",
+    "parent": "newspain",
+    "name": "Гватемала",
+    "kind": "генерал-капитанство",
+    "start": 1524,
+    "end": 1821,
+    "seeds": [
+      [
+        -90.7,
+        14.7
+      ],
+      [
+        -85.8,
+        12.3
+      ]
+    ],
+    "text": "Центральная Америка со своей аудиенсией; вице-королю подчинялась по большей части формально."
+  },
+  {
+    "id": "rg-newspain-galicia",
+    "parent": "newspain",
+    "name": "Новая Галисия",
+    "kind": "королевство",
+    "start": 1531,
+    "end": 1821,
+    "seeds": [
+      [
+        -103.3,
+        20.9
+      ]
+    ],
+    "text": "Западные земли с аудиенсией в Гвадалахаре и серебром Сакатекаса."
+  },
+  {
+    "id": "rg-newspain-yucatan",
+    "parent": "newspain",
+    "name": "Юкатан",
+    "kind": "губернаторство",
+    "start": 1542,
+    "end": 1821,
+    "seeds": [
+      [
+        -89.2,
+        20.4
+      ]
+    ],
+    "text": "Полуостров майя, управлявшийся во многом обособленно."
+  },
+  {
+    "id": "rg-newspain-vizcaya",
+    "parent": "newspain",
+    "name": "Новая Бискайя",
+    "kind": "провинция",
+    "start": 1562,
+    "end": 1821,
+    "seeds": [
+      [
+        -104.7,
+        24.5
+      ],
+      [
+        -106.0,
+        28.2
+      ]
+    ],
+    "text": "Северный горнорудный край с центром в Дуранго.",
+    "stages": [
+      {
+        "from": 1562,
+        "seeds": [
+          [
+            -104.7,
+            24.5
+          ]
+        ]
+      },
+      {
+        "from": 1700,
+        "seeds": [
+          [
+            -104.7,
+            24.5
+          ],
+          [
+            -106.0,
+            28.2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rg-newspain-new-mexico",
+    "parent": "newspain",
+    "name": "Новая Мексика",
+    "kind": "провинция",
+    "start": 1598,
+    "end": 1821,
+    "seeds": [
+      [
+        -106.0,
+        35.5
+      ]
+    ],
+    "text": "Дальний северный форпост на Рио-Гранде; после восстания пуэбло 1680 года был на время потерян.",
+    "gaps": [
+      [
+        1681,
+        1691
+      ]
+    ]
+  },
+  {
+    "id": "rg-newspain-texas",
+    "parent": "newspain",
+    "name": "Техас",
+    "kind": "провинция",
+    "start": 1716,
+    "end": 1821,
+    "seeds": [
+      [
+        -98.5,
+        29.4
+      ]
+    ],
+    "text": "Пограничная провинция, основанная, чтобы сдержать французов из Луизианы."
+  },
+  {
+    "id": "rg-newspain-californias",
+    "parent": "newspain",
+    "name": "Калифорнии",
+    "kind": "провинция",
+    "start": 1769,
+    "end": 1821,
+    "seeds": [
+      [
+        -121.0,
+        36.5
+      ],
+      [
+        -111.5,
+        25.5
+      ]
+    ],
+    "text": "Цепь миссий и пресидий вдоль тихоокеанского побережья."
+  },
+  {
+    "id": "rg-new-france-canada",
+    "parent": "new-france",
+    "name": "Канада",
+    "kind": "колония",
+    "start": 1608,
+    "end": 1763,
+    "seeds": [
+      [
+        -71.2,
+        46.8
+      ],
+      [
+        -73.6,
+        45.6
+      ]
+    ],
+    "text": "Долина реки Святого Лаврентия с Квебеком и Монреалем — главная колония Новой Франции."
+  },
+  {
+    "id": "rg-new-france-acadia",
+    "parent": "new-france",
+    "name": "Акадия",
+    "kind": "колония",
+    "start": 1608,
+    "end": 1713,
+    "seeds": [
+      [
+        -65.3,
+        45.0
+      ]
+    ],
+    "text": "Приморская колония, отошедшая Британии по Утрехтскому миру."
+  },
+  {
+    "id": "rg-new-france-ile-royale",
+    "parent": "new-france",
+    "name": "Иль-Руаяль",
+    "kind": "колония",
+    "start": 1713,
+    "end": 1758,
+    "seeds": [
+      [
+        -60.2,
+        46.1
+      ]
+    ],
+    "text": "Остров Кейп-Бретон с крепостью Луисбур, прикрывавшей вход в залив Святого Лаврентия."
+  },
+  {
+    "id": "rg-new-france-pays-den-haut",
+    "parent": "new-france",
+    "name": "Верхние земли",
+    "kind": "край",
+    "start": 1682,
+    "end": 1763,
+    "seeds": [
+      [
+        -84.8,
+        45.0
+      ],
+      [
+        -80.0,
+        42.5
+      ]
+    ],
+    "text": "Район Великих озёр — край пушной торговли и фортов, административно связанный с Канадой. Пределы условны.",
+    "approx": true
+  },
+  {
+    "id": "rg-new-france-louisiana",
+    "parent": "new-france",
+    "name": "Луизиана",
+    "kind": "колония",
+    "start": 1682,
+    "end": 1762,
+    "seeds": [
+      [
+        -90.5,
+        30.5
+      ],
+      [
+        -91.0,
+        36.0
+      ],
+      [
+        -97.0,
+        41.0
+      ]
+    ],
+    "text": "Огромные земли по Миссисипи с Новым Орлеаном; в 1762 г. западная часть уступлена Испании."
   }
 ]

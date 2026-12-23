@@ -1,6 +1,6 @@
 // Проверка записей, пришедших извне: из файла ветки, из хранилища браузера, от языковой модели.
 // Поля с неверным типом или вне диапазона отбрасываются: дальше движок полагается на то, что число — это число.
-import { validEvent, validPolity } from './data.js';
+import { validEvent, validPolity, validPlace, validRegion, validRoute, ROUTE_KINDS } from './data.js';
 
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -39,6 +39,33 @@ function gaps(v) {
   return out.length ? out : undefined;
 }
 
+// Опорные точки области: от одной до четырёх пар чисел.
+function seeds(v) {
+  const ok = Array.isArray(v) && v.length >= 1 && v.length <= 4
+    && v.every((p) => Array.isArray(p) && isNum(p[0]) && Math.abs(p[0]) <= 360 && isNum(p[1]) && Math.abs(p[1]) <= 90);
+  return ok ? v.map((p) => [p[0], p[1]]) : undefined;
+}
+
+function stages(v) {
+  const out = list(v).map((s) => (isObj(s) ? { from: year(s.from), seeds: seeds(s.seeds) } : {}))
+    .filter((s) => s.from !== undefined && s.seeds).sort((a, b) => a.from - b.from);
+  return out.length ? out : undefined;
+}
+
+// Линия пути: точки { at, year?, label? }, не меньше двух.
+function line(v) {
+  if (!Array.isArray(v) || v.length < 2) return undefined;
+  const ok = v.every((p) => isObj(p) && Array.isArray(p.at) && isNum(p.at[0]) && Math.abs(p.at[0]) <= 360 && isNum(p.at[1]) && Math.abs(p.at[1]) <= 90);
+  return ok ? v.map((p) => ({
+    at: [p.at[0], p.at[1]], ...(isNum(p.year) ? { year: year(p.year) } : {}), ...(typeof p.label === 'string' ? { label: p.label } : {}),
+  })) : undefined;
+}
+
+function lines(v) {
+  const out = list(v).map(line);
+  return out.length && out.every(Boolean) ? out : undefined;
+}
+
 const RULES = {
   id: text, title: text, name: text, text, place: text, region: text, cat: text, why: text,
   year, end: year, start: year,
@@ -48,13 +75,20 @@ const RULES = {
   links: (v) => list(v).filter((x) => typeof x === 'string'),
   sources: (v) => list(v).filter(isUrl),
   shapes, names, gaps,
+  // города и области
+  rank: oneOf(1, 2, 3), r: within(0.1, 30), parent: text, capital: text, seeds, stages,
 };
+// у области kind — свободная строка («сатрапия», «улус»), у державы — 'state' | 'culture'
+const REGION_RULES = { ...RULES, kind: (v) => (typeof v === 'string' && v.trim() ? v : undefined) };
+
+const ROUTE_RULES = { ...RULES, kind: oneOf(...Object.keys(ROUTE_KINDS)), path: line, paths: lines };
+const BY_TYPE = { region: REGION_RULES, route: ROUTE_RULES };
 
 // Оставить в записи только известные поля с допустимыми значениями.
-export function cleanFields(o) {
+export function cleanFields(o, type) {
   const out = {};
   if (!isObj(o)) return out;
-  for (const [k, rule] of Object.entries(RULES)) {
+  for (const [k, rule] of Object.entries(BY_TYPE[type] || RULES)) {
     if (!Object.hasOwn(o, k)) continue;
     const v = rule(o[k]);
     if (v !== undefined) out[k] = v;
@@ -67,7 +101,7 @@ export function cleanFields(o) {
 export function cleanBranch(b) {
   if (!isObj(b)) return { branch: null, dropped: 0 };
   let dropped = 0;
-  const keep = (items, defaults, valid) => list(items).map((x) => ({ ...defaults, ...cleanFields(x) })).filter((x) => {
+  const keep = (items, defaults, valid, type) => list(items).map((x) => ({ ...defaults, ...cleanFields(x, type) })).filter((x) => {
     const ok = valid(x);
     if (!ok) dropped++;
     return ok;
@@ -76,8 +110,10 @@ export function cleanBranch(b) {
   const div = isObj(b.divergence) ? b.divergence : {};
   const patch = {};
   for (const [id, fields] of Object.entries(isObj(b.patch) ? b.patch : {})) {
-    const f = cleanFields(fields);
+    // какая это запись, видно по id: области — rg-…, пути — rt-…
+    const f = cleanFields(fields, id.startsWith('rg-') ? 'region' : id.startsWith('rt-') ? 'route' : undefined);
     delete f.id;
+    delete f.parent; // область не переезжает в другую державу
     if (id === '__proto__' || !Object.keys(f).length) dropped++;
     else patch[id] = f;
   }
@@ -92,6 +128,9 @@ export function cleanBranch(b) {
     add: {
       events: keep(add.events, { weight: 2, text: '' }, validEvent),
       polities: keep(add.polities, { kind: 'state', text: '' }, validPolity),
+      places: keep(add.places, { rank: 3, text: '' }, validPlace),
+      regions: keep(add.regions, { kind: 'область', text: '' }, validRegion, 'region'),
+      routes: keep(add.routes, { weight: 2, text: '' }, validRoute, 'route'),
     },
   };
   return { branch, dropped };

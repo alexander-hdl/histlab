@@ -56,6 +56,7 @@
       "polities/modern.json"
     ],
     "places": ["places/europe.json", "places/neareast.json", "places/africa.json", "places/southasia.json", "places/eastasia.json", "places/namerica.json", "places/samerica.json", "places/oceania.json"],
-    "regions": ["regions/europe.json", "regions/neareast.json", "regions/africa.json", "regions/southasia.json", "regions/eastasia.json", "regions/namerica.json", "regions/samerica.json", "regions/oceania.json"]
+    "regions": ["regions/europe.json", "regions/neareast.json", "regions/africa.json", "regions/southasia.json", "regions/eastasia.json", "regions/namerica.json", "regions/samerica.json", "regions/oceania.json"],
+    "routes": ["routes/europe.json", "routes/neareast.json", "routes/africa.json", "routes/southasia.json", "routes/eastasia.json", "routes/namerica.json", "routes/samerica.json", "routes/oceania.json"]
   }
 }

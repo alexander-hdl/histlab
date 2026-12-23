@@ -9,7 +9,11 @@
     "end": 700,
     "rank": 1,
     "text": "Первая столица объединённого Египта.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Мемфис_(Египет)",
+      "https://en.wikipedia.org/wiki/Memphis,_Egypt"
+    ]
   },
   {
     "id": "pl-thebes",
@@ -34,7 +38,11 @@
     "start": -2500,
     "rank": 1,
     "text": "Столица Египта Нового царства и город храмов Амона.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Фивы_(Египет)",
+      "https://en.wikipedia.org/wiki/Luxor"
+    ]
   },
   {
     "id": "pl-amarna",
@@ -46,7 +54,10 @@
     "end": -1330,
     "rank": 3,
     "text": "Новая столица Эхнатона, покинутая вскоре после его смерти.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Amarna"
+    ]
   },
   {
     "id": "pl-kerma",
@@ -58,7 +69,10 @@
     "end": -1500,
     "rank": 2,
     "text": "Столица раннего царства Куш в Нубии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kerma"
+    ]
   },
   {
     "id": "pl-meroe",
@@ -70,7 +84,11 @@
     "end": 350,
     "rank": 2,
     "text": "Столица Куша, центр железоделательного производства.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Meroë",
+      "https://ru.wikipedia.org/wiki/Мероэ"
+    ]
   },
   {
     "id": "pl-alexandria",
@@ -80,7 +98,11 @@
     "region": "africa",
     "start": -331,
     "rank": 1,
-    "text": "Основана Александром Македонским; крупнейший порт и научный центр эллинистического мира."
+    "text": "Основана Александром Македонским; крупнейший порт и научный центр эллинистического мира.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Alexandria",
+      "https://ru.wikipedia.org/wiki/Александрия"
+    ]
   },
   {
     "id": "pl-fustat",
@@ -92,7 +114,10 @@
     "end": 1168,
     "rank": 2,
     "text": "Первая арабская столица Египта, позже часть Каира.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fustat"
+    ]
   },
   {
     "id": "pl-cairo",
@@ -102,7 +127,11 @@
     "region": "africa",
     "start": 969,
     "rank": 1,
-    "text": "Основан Фатимидами; крупнейший город арабского мира."
+    "text": "Основан Фатимидами; крупнейший город арабского мира.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Каир",
+      "https://en.wikipedia.org/wiki/Cairo"
+    ]
   },
   {
     "id": "pl-carthage",
@@ -120,7 +149,11 @@
     ],
     "rank": 1,
     "text": "Финикийская морская держава; после разрушения Римом заново основан и снова стал крупным городом.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Carthage",
+      "https://ru.wikipedia.org/wiki/Карфаген_(город)"
+    ]
   },
   {
     "id": "pl-hippo",
@@ -149,7 +182,11 @@
     "start": -700,
     "rank": 3,
     "text": "Финикийский и римский порт, где епископом был Августин.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hippo_Regius",
+      "https://ru.wikipedia.org/wiki/Аннаба"
+    ]
   },
   {
     "id": "pl-kairouan",
@@ -159,7 +196,10 @@
     "region": "africa",
     "start": 670,
     "rank": 2,
-    "text": "Арабская столица Ифрикии и религиозный центр Магриба."
+    "text": "Арабская столица Ифрикии и религиозный центр Магриба.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Кайруан"
+    ]
   },
   {
     "id": "pl-fez",
@@ -170,7 +210,10 @@
     "start": 789,
     "rank": 3,
     "text": "Столица марокканских династий, город мечети-университета аль-Карауин.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Фес"
+    ]
   },
   {
     "id": "pl-marrakesh",
@@ -181,7 +224,10 @@
     "start": 1070,
     "rank": 2,
     "text": "Столица Альморавидов и Альмохадов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Marrakesh"
+    ]
   },
   {
     "id": "pl-aksum",
@@ -192,7 +238,11 @@
     "start": 100,
     "rank": 2,
     "text": "Столица Аксумского царства, одного из первых христианских государств.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Axum",
+      "https://en.wikipedia.org/wiki/Kingdom_of_Aksum"
+    ]
   },
   {
     "id": "pl-adulis",
@@ -204,7 +254,10 @@
     "end": 700,
     "rank": 3,
     "text": "Красноморский порт Аксума.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Adulis"
+    ]
   },
   {
     "id": "pl-lalibela",
@@ -225,7 +278,10 @@
     "start": 1180,
     "rank": 3,
     "text": "Город высеченных в скале церквей.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Лалибэла"
+    ]
   },
   {
     "id": "pl-jenne-jeno",
@@ -237,7 +293,10 @@
     "end": 1400,
     "rank": 3,
     "text": "Один из древнейших городов Африки южнее Сахары.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Djenné-Djenno"
+    ]
   },
   {
     "id": "pl-kumbi",
@@ -249,7 +308,10 @@
     "end": 1400,
     "rank": 3,
     "text": "Предполагаемая столица царства Гана на транссахарских путях.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Koumbi_Saleh"
+    ]
   },
   {
     "id": "pl-gao",
@@ -260,7 +322,10 @@
     "start": 850,
     "rank": 2,
     "text": "Столица державы Сонгай.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gao"
+    ]
   },
   {
     "id": "pl-timbuktu",
@@ -271,7 +336,11 @@
     "start": 1100,
     "rank": 2,
     "text": "Караванный город Мали и Сонгай, известный учёными и рукописями.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Томбукту",
+      "https://en.wikipedia.org/wiki/Timbuktu"
+    ]
   },
   {
     "id": "pl-benin",
@@ -292,7 +361,10 @@
     "start": 1180,
     "rank": 3,
     "text": "Столица королевства Бенин, знаменитого бронзовым литьём.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kingdom_of_Benin"
+    ]
   },
   {
     "id": "pl-kumasi",
@@ -303,7 +375,10 @@
     "start": 1680,
     "rank": 3,
     "text": "Столица Ашанти.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kumasi"
+    ]
   },
   {
     "id": "pl-elmina",
@@ -313,7 +388,10 @@
     "region": "africa",
     "start": 1482,
     "rank": 3,
-    "text": "Португальская крепость на Золотом Берегу, один из узлов работорговли."
+    "text": "Португальская крепость на Золотом Берегу, один из узлов работорговли.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Elmina"
+    ]
   },
   {
     "id": "pl-mbanzakongo",
@@ -328,7 +406,7 @@
         "name": "Сан-Салвадор"
       },
       {
-        "from": 1975,
+        "from": 1976,
         "name": "Мбанза-Конго"
       }
     ],
@@ -338,7 +416,11 @@
     "start": 1390,
     "rank": 3,
     "text": "Столица королевства Конго.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/M'banza-Kongo",
+      "https://ru.wikipedia.org/wiki/Мбанза-Конго"
+    ]
   },
   {
     "id": "pl-kilwa",
@@ -350,7 +432,10 @@
     "end": 1843,
     "rank": 2,
     "text": "Суахилийский город-государство, державший торговлю золотом.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kilwa_Kisiwani"
+    ]
   },
   {
     "id": "pl-greatzimbabwe",
@@ -362,7 +447,11 @@
     "end": 1450,
     "rank": 2,
     "text": "Каменный город, центр государства народа шона.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Great_Zimbabwe",
+      "https://ru.wikipedia.org/wiki/Большой_Зимбабве"
+    ]
   },
   {
     "id": "pl-capetown",
@@ -372,7 +461,10 @@
     "region": "africa",
     "start": 1652,
     "rank": 2,
-    "text": "Основан голландцами как стоянка на пути в Азию."
+    "text": "Основан голландцами как стоянка на пути в Азию.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Кейптаун"
+    ]
   },
   {
     "id": "pl-kinshasa",
@@ -392,6 +484,9 @@
     "region": "africa",
     "start": 1881,
     "rank": 3,
-    "text": "Колониальный пост на реке Конго, ставший одним из крупнейших городов Африки."
+    "text": "Колониальный пост на реке Конго, ставший одним из крупнейших городов Африки.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kinshasa"
+    ]
   }
 ]

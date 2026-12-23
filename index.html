@@ -13,19 +13,21 @@
       <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Историческая лаборатория</div>
       <div class="branchbar">
         <label class="field-inline">Линия истории
-          <select id="branch-select"></select>
+          <select id="branch-select" title="Линия истории: реальная или ветка"></select>
         </label>
         <div class="seg" id="view-mode" hidden role="group" aria-label="Что показывать">
           <button data-mode="real" title="Как было на самом деле">Реальность</button>
           <button data-mode="alt" title="Мир выбранной ветки">Ветка</button>
           <button data-mode="diff" title="Ветка поверх реальности: видно отменённое, изменённое и новое">Различия</button>
         </div>
-        <button id="btn-new-branch" class="btn">+ Развилка</button>
-        <button id="btn-branches" class="btn">Ветки…</button>
+        <button id="btn-new-branch" class="btn" title="Новая развилка: начать ветку альтернативной истории">+ Развилка</button>
+        <button id="btn-branches" class="btn" title="Ветки: открыть, копировать, импорт и экспорт">Ветки…</button>
+        <button id="btn-table" class="btn" title="Синхронная таблица: что происходило во всех регионах в одно время">▦ Таблица</button>
         <button id="btn-battles" class="btn" title="Схемы хода исторических сражений">⚔︎ Сражения</button>
-        <button id="btn-ai" class="btn btn-accent" hidden>ИИ-помощник</button>
+        <button id="btn-ai" class="btn btn-accent" title="ИИ-помощник ветки" hidden>ИИ-помощник</button>
       </div>
       <div class="spacer"></div>
+      <div id="search" class="search"></div>
       <button id="btn-theme" class="btn btn-icon" title="Светлая / тёмная тема">◐</button>
       <button id="btn-help" class="btn btn-icon" title="Как пользоваться">?</button>
     </header>
@@ -61,6 +63,12 @@
                 <option value="all">реки и города</option>
                 <option value="water">только реки</option>
                 <option value="off">нет</option>
+              </select>
+            </label>
+            <label class="field-inline" title="Военные походы, плавания, переселения народов и торговые пути">Пути
+              <select id="sel-routes">
+                <option value="on">показывать</option>
+                <option value="off">скрыть</option>
               </select>
             </label>
             <button id="btn-world" class="btn btn-small" title="Показать весь мир">Весь мир</button>

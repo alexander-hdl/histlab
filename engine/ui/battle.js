@@ -122,6 +122,7 @@ export class BattleView {
     this._token = 0;
     this._cache = new Map();
     this._onKey = (e) => this._key(e);
+    ctx.onWorld?.(() => this._worldChanged()); // ветку поправили или переключили режим при открытом экране
   }
 
   get current() { return this._id; }
@@ -140,18 +141,51 @@ export class BattleView {
     this.$('.bt-title').textContent = 'Сражения';
     this.$('.bt-sub').textContent = 'Схемы хода боя по фазам';
     this.$('[data-a="back"]').hidden = true;
-    const items = [...(this.ctx.battles || [])].sort((a, b) => a.year - b.year);
-    this.$('.bt-list').innerHTML = `${error ? `<p class="bt-error">${esc(error)}</p>` : ''}${items.length ? `<ul>${items.map((b) => {
-      const reg = this.ctx.regionById?.[b.region];
-      return `<li><button type="button" class="bt-item" data-id="${esc(b.id)}" style="--sc:${esc(reg?.color || 'var(--muted)')}">
-        <span class="bt-year">${esc(yearText(b.year))}</span>
-        <span class="bt-item-main"><b>${esc(b.title)}</b><small>${esc([b.place, b.war].filter(Boolean).join(' · '))}</small></span>
-        <span class="bt-item-sides">${esc((b.sides || []).join(' — '))}</span>
-      </button></li>`;
-    }).join('')}</ul>` : '<p class="bt-empty">Схем сражений пока нет.</p>'}`;
+    this.$('.bt-branch').hidden = true;
+    this.$('[data-a="toggle"]').hidden = true;
+    this._renderList(error);
     this.$('.bt-list').scrollTop = 0;
     this.root.focus();
     this._setId(null);
+  }
+
+  // Список берётся из мира с учётом ветки и режима, поэтому читается заново при каждом показе.
+  _renderList(error = '') {
+    const items = [...(this.ctx.battles || [])].sort((a, b) => a.year - b.year);
+    this.$('.bt-list').innerHTML = `${error ? `<p class="bt-error">${esc(error)}</p>` : ''}${items.length ? `<ul>${items.map((b) => {
+      const reg = this.ctx.regionById?.[b.region];
+      const gone = b._status === 'removed';
+      return `<li><button type="button" class="bt-item${gone ? ' bt-gone' : ''}" data-id="${esc(b.id)}" style="--sc:${esc(reg?.color || 'var(--muted)')}">
+        <span class="bt-year">${esc(yearText(b.year))}</span>
+        <span class="bt-item-main"><b>${esc(b.title)}</b><small>${esc([b.place, b.war].filter(Boolean).join(' · '))}</small>${gone ? '<small class="bt-gone-note">в ветке не состоялось</small>' : ''}</span>
+        <span class="bt-item-sides">${esc((b.sides || []).join(' — '))}</span>
+      </button></li>`;
+    }).join('')}</ul>` : '<p class="bt-empty">Схем сражений пока нет.</p>'}`;
+  }
+
+  // Что ветка говорит об открытой схеме, и кнопка отменить или вернуть сражение.
+  _branchBar() {
+    const note = this.$('.bt-branch');
+    const btn = this.$('[data-a="toggle"]');
+    const { state } = this.ctx.store || {};
+    const on = !!this.ctx.branch?.() && state.viewMode !== 'real';
+    const b = on ? this.ctx.world().battles.find((x) => x.id === this._id) : null;
+    const lines = [];
+    if (b) {
+      if (b._eventChanged) lines.push('В этой ветке событие изменено; схема показывает реальный ход.');
+      if (b._inherited) lines.push('В этой ветке сражение отменено вместе с событием; схема показывает реальный ход.');
+      else if (b._status === 'removed') lines.push('В этой ветке сражение отменено; схема показывает реальный ход.');
+    }
+    note.textContent = lines.join(' ');
+    note.hidden = !lines.length;
+    btn.hidden = !b || b._inherited;
+    if (b) btn.textContent = b._status === 'removed' ? 'Вернуть в ветку' : 'Отменить в ветке';
+  }
+
+  _worldChanged() {
+    if (!this.root) return;
+    if (this.battle) this._branchBar();
+    else if (this.root.classList.contains('bt-is-list')) this._renderList();
   }
 
   async open(id) {
@@ -177,6 +211,7 @@ export class BattleView {
     this._stop();
     this._show(data);
     this._setId(id);
+    this._branchBar();
   }
 
   close() {
@@ -216,10 +251,12 @@ export class BattleView {
       <header class="bt-head">
         <div class="bt-titles"><h2 class="bt-title"></h2><p class="bt-sub"></p></div>
         <div class="bt-head-btns">
+          <button type="button" class="btn" data-a="toggle" hidden></button>
           <button type="button" class="btn" data-a="back">← К списку сражений</button>
           <button type="button" class="btn" data-a="close">✕ Закрыть</button>
         </div>
       </header>
+      <p class="bt-branch" hidden></p>
       <div class="bt-body">
         <div class="bt-stage">
           <div class="bt-canvas"><svg class="bt-svg" role="img"></svg></div>
@@ -243,6 +280,10 @@ export class BattleView {
       if (a === 'close') this.close();
       else if (a === 'back') this.list();
       else if (a === 'play') this._toggle();
+      else if (a === 'toggle') {
+        const b = this.ctx.world().battles.find((x) => x.id === this._id);
+        if (b) this.ctx.act(b._status === 'removed' ? 'restore' : 'remove', b.id);
+      }
       else { this._stop(); this.go(this.phase + (a === 'next' ? 1 : -1)); }
     });
     document.body.append(root);
@@ -260,6 +301,7 @@ export class BattleView {
 
   // Пока слой открыт, клавиши не доходят до приложения.
   _key(e) {
+    if (document.querySelector('dialog[open]')) return; // поверх схемы открыт диалог — клавиши его
     e.stopPropagation();
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const down = e.type === 'keydown';

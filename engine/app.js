@@ -1,7 +1,7 @@
 // Точка входа: связывает данные, состояние, карту, шкалу времени, панель и редактор.
 import { CONFIG } from './config.js';
 import { createStore } from './core/store.js';
-import { loadPack, activeAt } from './core/data.js';
+import { loadPack, activeAt, ROUTE_KINDS } from './core/data.js';
 import { makeScale, addYears } from './core/time.js';
 import { BranchStore, buildWorld, viewOf } from './core/branch.js';
 import { Borders } from './core/borders.js';
@@ -11,6 +11,8 @@ import { Panel } from './ui/panel.js';
 import { Editor } from './ui/editor.js';
 import { AiAssistant } from './ui/ai.js';
 import { BattleView } from './ui/battle.js';
+import { SyncTable } from './ui/table.js';
+import { Search } from './ui/search.js';
 import { esc, htmlDialog } from './ui/dom.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -56,6 +58,7 @@ async function main() {
     tab: 'world',
     areas: localStorage.getItem('histlab.areas') || 'borders', // borders | blobs | off
     geo: localStorage.getItem('histlab.geo') || 'all', // ориентиры: all — реки и города | water — только реки | off
+    routes: localStorage.getItem('histlab.routes') === 'off' ? 'off' : 'on', // пути на карте
     focus: parseFocus(hash.get('f')), // крупный план: {kind:'polity',id} | {kind:'area',name} | {kind:'spot',lon,lat,r} | {kind:'place',id} | {kind:'region',id}
   });
   const { state } = store;
@@ -63,17 +66,20 @@ async function main() {
   let world;   // база + ветка, со статусами
   let full;    // то же в выбранном режиме просмотра
   let view;    // …и после фильтров
+  const worldListeners = [];
   const byId = (list) => Object.fromEntries(list.map((x) => [x.id, x]));
 
   const ctx = {
     pack, scale, store, branches,
-    // города и области ветками не меняются: всегда из реального пакета
-    places: base.places,
-    regions: base.regions,
-    battles: base.battles,
+    // города, области и сражения — с учётом ветки и режима просмотра, поэтому всегда свежие
+    get places() { return full.places; },
+    get regions() { return full.regions; },
+    get battles() { return full.battles; },
+    get routes() { return full.routes; },
     packBase: CONFIG.pack.replace(/[^/]+$/, ''),
-    battleFor: (eventId) => base.battles.find((b) => b.event === eventId) || null,
-    regionsOf: (polityId, y) => base.regions.filter((r) => r.parent === polityId && activeAt(r, y)),
+    battleFor: (eventId) => full.battles.find((b) => b.event === eventId) || null,
+    regionsOf: (polityId, y) => full.regions.filter((r) => r.parent === polityId && activeAt(r, y)),
+    onWorld: (fn) => worldListeners.push(fn), // мир пересчитан: сменилась ветка, её правки или режим
     locate: (lon, lat) => map.locate(lon, lat),
     borders: null,
     regionById: byId(pack.regions),
@@ -81,8 +87,9 @@ async function main() {
     branch: () => (state.branchId ? branches.get(state.branchId) : null),
     world: () => world,
     visible: () => view,
-    find: (id) => full.events.find((e) => e.id === id) || full.polities.find((p) => p.id === id) || null,
-    findReal: (id) => world.events.find((e) => e.id === id) || world.polities.find((p) => p.id === id) || null,
+    full: () => full, // всё в выбранном режиме просмотра, без фильтров
+    find: (id) => findIn(full, id),
+    findReal: (id) => findIn(world, id),
     colorOf(item) {
       const src = state.colorBy === 'cat' && item.cat ? ctx.catById[item.cat] : ctx.regionById[item.region];
       return src ? src.color : '#777';
@@ -107,9 +114,22 @@ async function main() {
         ctx.focus({ kind: 'polity', id: it.id });
         return;
       }
+      // город и область тоже открываются крупным планом
+      if (it && (it._kind === 'place' || it._kind === 'region')) {
+        const y0 = Math.round(state.year);
+        if (opts.jump || y0 < it.start || y0 > it.end) ctx.goto(y0 > it.end && !it.open ? it.end : y0 < it.start ? it.start : y0);
+        ctx.focus({ kind: it._kind, id: it.id });
+        return;
+      }
       store.set({ selected: id || null });
       if (!it) return;
       const y = Math.round(state.year);
+      if (it._kind === 'route') {
+        // год не трогаем, если путь в этом году виден на карте
+        const last = it.kind === 'trade' ? it.end : it.end + Math.max(10, state.window);
+        if (opts.jump || y < it.start || y > last) ctx.goto(it.start);
+        map.revealRoute(it);
+      }
       if (it._kind === 'event') {
         const end = it.end ?? it.year;
         if (opts.jump || y < it.year - state.window || y > end + state.window) ctx.goto(it.year);
@@ -126,6 +146,14 @@ async function main() {
         next = state.regions.size === 1 && state.regions.has(id) ? new Set(all) : new Set([id]);
       }
       store.set({ regions: next });
+    },
+    // отменённое в ветке видно только в «Различиях»: переключаемся туда, не дожидаясь кадра
+    showRemoved(id) {
+      if (!ctx.branch() || state.viewMode !== 'alt') return;
+      const it = ctx.findReal(id) || world.battles.find((b) => b.id === id);
+      if (!it || it._status !== 'removed') return;
+      store.set({ viewMode: 'diff' });
+      refilter();
     },
     fitRegion(id) {
       const r = ctx.regionById[id];
@@ -153,8 +181,11 @@ async function main() {
         'go-region': () => ctx.focus({ kind: 'region', id }),
         'go-place': () => ctx.focus({ kind: 'place', id }),
         battle: () => ctx.openBattle && ctx.openBattle(id),
+        replay: () => { const r = ctx.find(id); if (r) { ctx.goto(r.start); store.set({ playing: true }); } },
         'add-event': () => editor.event(null),
         'add-polity': () => editor.polity(null),
+        'add-place': () => editor.place(null),
+        'add-region': () => editor.region(null, id),
         'branch-meta': () => editor.branchMeta(),
         'copy-branch': () => editor.copyBranch(),
         export: () => editor.exportBranch(),
@@ -163,6 +194,14 @@ async function main() {
       if (a) a();
     },
   };
+
+  function findIn(w, id) {
+    for (const list of [w.events, w.polities, w.places, w.regions, w.routes]) {
+      const it = list.find((x) => x.id === id);
+      if (it) return it;
+    }
+    return null;
+  }
 
   function rebuild() {
     world = buildWorld(base, ctx.branch());
@@ -173,6 +212,7 @@ async function main() {
     view = {
       events: full.events.filter((e) => state.regions.has(e.region) && state.cats.has(e.cat) && e.weight >= state.minWeight),
       polities: full.polities.filter((p) => state.regions.has(p.region)),
+      routes: full.routes.filter((r) => (!r.region || state.regions.has(r.region)) && state.cats.has(ROUTE_KINDS[r.kind].cat) && (r.weight || 2) >= state.minWeight),
     };
   }
   rebuild();
@@ -189,6 +229,10 @@ async function main() {
   const battleView = new BattleView(ctx);
   ctx.openBattle = (id) => battleView.open(id);
   battleView.onChange = () => syncControls();
+  // синхронная таблица «регионы × время» и поиск по базе
+  const table = new SyncTable(ctx);
+  table.onChange = () => syncControls();
+  const search = new Search($('#search'), ctx);
   const timeline = new Timeline($('#timeline'), ctx);
   const panel = new Panel($('#panel'), ctx);
   const editor = new Editor(ctx, map);
@@ -206,6 +250,7 @@ async function main() {
     raf = 0;
     if (dirty.has('world')) rebuild();
     else if (dirty.has('filter')) refilter();
+    if (dirty.has('world') || dirty.has('filter')) worldListeners.forEach((fn) => fn());
     const structural = dirty.has('world') || dirty.has('filter') || dirty.has('select');
     const y = Math.round(state.year);
     const redraw = structural || dirty.has('window') || y !== shownYear;
@@ -224,7 +269,7 @@ async function main() {
   store.on(['branchId'], () => invalidate('world'));
   store.on(['viewMode', 'regions', 'cats', 'minWeight', 'colorBy'], () => invalidate('filter'));
   store.on(['selected', 'tab', 'focus'], () => invalidate('select'));
-  store.on(['window', 'areas', 'geo'], () => invalidate('window'));
+  store.on(['window', 'areas', 'geo', 'routes'], () => invalidate('window'));
   store.on(['year', 'playing', 'speed'], () => invalidate('frame'));
   branches.onChange(() => {
     // открытую ветку удалили — здесь или в другой вкладке
@@ -266,8 +311,9 @@ async function main() {
   $('#view-mode').onclick = (e) => { if (e.target.dataset.mode) store.set({ viewMode: e.target.dataset.mode }); };
   $('#btn-new-branch').onclick = () => editor.newBranch();
   $('#btn-branches').onclick = () => editor.manage();
-  $('#btn-battles').hidden = !ctx.battles.length;
+  $('#btn-battles').hidden = !base.battles.length;
   $('#btn-battles').onclick = () => battleView.list();
+  $('#btn-table').onclick = () => table.open();
   $('#btn-ai').onclick = () => ai.open();
   $('#btn-world').onclick = () => map.reset();
   $('#btn-help').onclick = help;
@@ -312,6 +358,10 @@ async function main() {
   } else {
     selGeo.closest('label').hidden = true;
   }
+  const selRoutes = $('#sel-routes');
+  selRoutes.value = state.routes;
+  selRoutes.closest('label').hidden = !base.routes.length;
+  selRoutes.onchange = () => { localStorage.setItem('histlab.routes', selRoutes.value); store.set({ routes: selRoutes.value }); };
   $('#btn-play').onclick = () => store.set({ playing: !state.playing });
   const step = (d) => { store.set({ playing: false }); ctx.goto(addYears(state.year, d)); };
   document.querySelector('.stepper').onclick = (e) => { if (e.target.dataset.step) step(Number(e.target.dataset.step)); };
@@ -364,6 +414,7 @@ async function main() {
       if (state.branchId) { p.set('b', state.branchId); p.set('m', state.viewMode); }
       if (state.selected) p.set('sel', state.selected);
       if (battleView.current) p.set('bt', battleView.current);
+      if (table.step) p.set('t', table.step);
       const f = state.focus;
       if (f) p.set('f', f.kind === 'area' ? `a:${f.name}` : f.kind === 'spot' ? `s:${f.lon},${f.lat},${f.r}`
         : `${{ polity: 'p', place: 'c', region: 'g' }[f.kind]}:${f.id}`);
@@ -376,6 +427,7 @@ async function main() {
       <p><b>Шкала времени.</b> Тяните бегунок или щёлкайте по шкале. У каждого региона своя дорожка: точки — события. Стрелки ← → двигают на год, с Shift — на десять, с Ctrl — на век. Пробел запускает ход времени.</p>
       <p><b>Окно.</b> События показываются, если они попадают в окно вокруг выбранного года (по умолчанию ±25 лет); чем дальше от года, тем бледнее метка.</p>
       <p><b>Карта.</b> Колесо мыши — масштаб, перетаскивание — сдвиг. Цветные области — державы и культуры этого года: щелчок по метке или области открывает описание. Переключатель «Державы» выбирает, чем закрашивать сушу: границами из исторического атласа (год действующего среза подписан в углу карты; серым показаны государства и народы, которых нет в базе) или условными ареалами. Реки, озёра и города нарисованы для ориентира и появляются по мере приближения; города — современные, с нынешними названиями (переключатель «Ориентиры»).</p>
+      <p><b>Пути.</b> Линии на карте — военные походы (сплошные), плавания (штриховые), переселения (широкие полосы) и торговые пути (точки). Походы, плавания и переселения растут вместе со шкалой времени, стрелка показывает, куда путь дошёл; закончившийся путь бледнеет и исчезает. Торговый путь виден целиком, пока им пользовались. Значимые пути видны сразу, остальные — при приближении. Щелчок по линии открывает карточку, кнопка «Показать с начала» проигрывает путь заново; скрыть линии можно переключателем «Пути» над картой.</p>
       <p><b>Крупный план.</b> Щелчок по стране приближает карту к ней и затеняет остальное; справа появляется «История этой земли» — все события внутри этих границ за все эпохи, а на карте бледными метками с годом показаны события других времён. Двойной щелчок по любой точке открывает крупный план её окрестностей. В крупном плане державы щелчок по области приближает её; квадратики — исторические города, щелчок по ним открывает крупный план города. Выйти — кнопка «← Весь мир» или Esc.</p>
       <p><b>Сражения.</b> Кнопка «Сражения» вверху открывает список схем: ход боя по фазам, с отрядами и стрелками манёвров. Та же схема открывается кнопкой «Ход сражения» в карточке события и из раздела «Сражения здесь» в крупном плане. Стрелки ← → листают фазы, пробел запускает показ, Esc закрывает. Схемы условные.</p>
       <p><b>Панель справа</b> показывает, что происходит в каждом регионе одновременно. В карточке события есть раздел «В это же время в других регионах».</p>
@@ -389,9 +441,10 @@ async function main() {
   if (CONFIG.geo) map.loadGeo(CONFIG.geo); // не ждём: ориентиры появятся, когда загрузятся
   invalidate('world');
   if (hash.get('sel')) ctx.select(hash.get('sel'));
+  if (hash.get('t')) table.open({ step: Number(hash.get('t')) }); // ссылка может сразу открыть таблицу
   if (hash.get('bt')) battleView.open(hash.get('bt')); // ссылка может сразу открыть схему сражения
   if (hash.get('r')) ctx.fitRegion(hash.get('r')); // ссылка может сразу открыть регион
-  window.histlab = { ctx, map, timeline, store, editor, ai, battleView, flush }; // для отладки из консоли
+  window.histlab = { ctx, map, timeline, store, editor, ai, battleView, table, search, flush }; // для отладки из консоли
 }
 
 main().catch((e) => {

@@ -1,0 +1,110 @@
+/* Синхронная таблица. Цвета — из переменных app.css; --c — цвет региона или темы. */
+.st-root {
+  position: fixed; inset: 0; z-index: 900; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; outline: none;
+  --st-mix: #000 12%;
+}
+:root[data-theme="dark"] .st-root { --st-mix: #fff 35%; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .st-root { --st-mix: #fff 35%; }
+}
+.st-head { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.st-title { margin: 0; font: 600 20px/1.2 var(--serif); white-space: nowrap; }
+.st-branch { color: var(--muted); font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-branch:not(:empty) { border-left: 4px solid var(--branch); padding-left: 8px; }
+.st-spacer { flex: 1; }
+
+.st-tools { display: flex; flex-direction: column; gap: 6px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.st-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.st-cap { color: var(--muted); font-size: 12.5px; }
+.st-cap ~ .st-cap { margin-left: 10px; }
+.st-era { max-width: 100%; }
+.st-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 20px; background: var(--raised); font-size: 12.5px; cursor: pointer; }
+.st-chip span { color: color-mix(in srgb, var(--c), var(--st-mix)); }
+.st-chip i { width: 9px; height: 9px; border-radius: 2px; background: var(--c); }
+.st-chip.st-off { opacity: .45; background: transparent; }
+.st-chip.st-reg.st-off { text-decoration: line-through; }
+
+.st-scroll { flex: 1; min-height: 0; overflow: auto; position: relative; outline: none; }
+.st-empty { margin: 40px; text-align: center; color: var(--muted); }
+
+/* separate, а не collapse: иначе у прилипающих ячеек пропадают границы */
+.st-table { width: 100%; min-width: calc(128px + var(--cols) * 168px); table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.st-ctime { width: 128px; }
+.st-table th, .st-table td { border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; overflow-wrap: break-word; }
+.st-table thead th { position: sticky; top: 0; z-index: 2; padding: 7px 8px; background: var(--panel); border-top: 4px solid var(--c, var(--line)); border-bottom: 2px solid var(--c, var(--line)); font: 600 13.5px/1.25 var(--serif); vertical-align: bottom; }
+.st-table tbody th { position: sticky; left: 0; z-index: 1; padding: 6px 8px; background: var(--panel); border-right: 1px solid var(--line); font-weight: 400; cursor: pointer; }
+.st-table thead th.st-corner { left: 0; z-index: 3; color: var(--muted); }
+.st-table tbody th button { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
+.st-table tbody th:hover button { color: var(--accent); }
+.st-when { font: 600 14px/1.3 var(--serif); }
+.st-nowmark, .st-eraname { display: block; font-size: 11.5px; line-height: 1.3; margin-top: 3px; }
+.st-nowmark { color: var(--accent); font-weight: 600; }
+.st-eraname { color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-size: 10.5px; hyphens: auto; }
+.st-table tr.st-era-start > * { border-top: 2px solid var(--muted); }
+.st-table td { padding: 5px 6px; }
+.st-table tbody tr:nth-child(even) td { background: var(--lane-b); }
+.st-table tbody tr.st-now td { background: color-mix(in srgb, var(--accent) 11%, var(--paper)); }
+.st-table tbody tr.st-now th { background: color-mix(in srgb, var(--accent) 16%, var(--panel)); box-shadow: inset 4px 0 0 var(--accent); }
+/* бледная черта слева: в клетке есть державы, названные раньше */
+.st-table td.st-cont { box-shadow: inset 2px 0 0 color-mix(in srgb, var(--muted) 40%, transparent); }
+
+.st-fold:not(.st-open) > .st-extra { display: none; }
+.st-pol, .st-ev, .st-more { display: block; width: 100%; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.st-pol { font: italic 12px/1.3 var(--serif); color: var(--muted); }
+.st-pol:hover, .st-ev:hover .st-t { color: var(--accent); text-decoration: underline; }
+.st-pols + .st-going { margin-top: 1px; }
+.st-more { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.st-more:hover { color: var(--accent); }
+.st-pols + .st-events, .st-going + .st-events { margin-top: 5px; }
+.st-ev { font-size: 12.5px; line-height: 1.32; margin-bottom: 4px; padding-left: 15px; text-indent: -15px; }
+.st-ev * { text-indent: 0; }
+.st-g { display: inline-block; width: 11px; text-align: center; color: color-mix(in srgb, var(--c), var(--st-mix)); }
+.st-y { color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.st-w1 .st-t { color: color-mix(in srgb, var(--ink) 80%, var(--muted)); }
+.st-w3 .st-t { font-weight: 700; }
+.st-long { display: inline-block; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+
+/* ветка альтернативной истории */
+.st-mark { color: var(--branch); }
+.st-removed, .st-removed .st-t { text-decoration: line-through; opacity: .65; }
+.st-tag { font-size: 10.5px; border-bottom: 2px solid var(--branch); color: var(--muted); }
+
+.st-table tr.st-gap > * { padding-top: 1px; padding-bottom: 1px; font-size: 11.5px; color: var(--muted); background: var(--paper); }
+.st-table tr.st-gap th button { font-size: 10.5px; color: var(--muted); }
+.st-gap td span { position: sticky; left: 140px; font-style: italic; }
+
+@media (max-width: 899px) {
+  .st-title { font-size: 17px; }
+  .st-table { min-width: calc(104px + var(--cols) * 160px); }
+  .st-ctime { width: 104px; }
+  .st-gap td span { left: 112px; }
+}
+
+/* ——— печать: только таблица, всегда светлая ——— */
+@media print {
+  @page { size: A4 landscape; margin: 9mm; }
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --paper: #fff; --panel: #fff; --raised: #fff; --ink: #000; --muted: #555; --line: #999; --line-soft: #bbb;
+    --accent: #9b2c1d; --lane-b: #fff; color-scheme: light;
+  }
+  html:has(.st-root), body:has(> .st-root) { height: auto; overflow: visible; background: #fff; }
+  body:has(> .st-root) > *:not(.st-root) { display: none !important; }
+  .st-root, :root[data-theme] .st-root { position: static; display: block; --st-mix: #000 12%; visibility: visible; }
+  .st-head { border: 0; padding: 0 0 6px; }
+  .st-head .btn, .st-tools, .st-more { display: none !important; }
+  .st-scroll { overflow: visible; }
+  .st-table { min-width: 0; font-size: 8pt; }
+  .st-ctime { width: 76px; }
+  .st-table thead { display: table-header-group; }
+  .st-table thead th, .st-table tbody th, .st-table thead th.st-corner, .st-gap td span { position: static; }
+  .st-table tr { break-inside: avoid; page-break-inside: avoid; }
+  .st-table th, .st-table td { padding: 3px 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .st-table thead th { font-size: 8.5pt; }
+  .st-fold > .st-extra, .st-fold:not(.st-open) > .st-extra { display: block; }
+  .st-going { display: none; }
+  .st-when { font-size: 9pt; }
+  .st-pol { font-size: 7.5pt; }
+  .st-ev { font-size: 8pt; margin-bottom: 2px; }
+  .st-y, .st-long, .st-tag { font-size: 7pt; }
+}

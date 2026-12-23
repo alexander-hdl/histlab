@@ -10,6 +10,32 @@
   },
   "remove": [
     "na-1492-columbus",
+    "na-1876-little-bighorn",
+    "sa-1571-manila",
+    "rt-cortes",
+    "rt-pizarro",
+    "rt-orellana",
+    "rt-magellan",
+    "rt-manila-galleons",
+    "pl-santodomingo",
+    "pl-havana",
+    "pl-lima",
+    "pl-buenosaires",
+    "pl-bogota",
+    "pl-santiago",
+    "pl-potosi",
+    "pl-zacatecas",
+    "pl-jamestown",
+    "pl-santafe",
+    "pl-ouropreto",
+    "pl-pittsburgh",
+    "pl-philadelphia",
+    "pl-angostura",
+    "pl-losangeles",
+    "pl-washington",
+    "pl-chicago",
+    "pl-dawson",
+    "pl-brasilia",
     "na-1521-tenochtitlan",
     "na-1545-cocoliztli",
     "na-1546-zacatecas",
@@ -73,6 +99,38 @@
     "chile"
   ],
   "patch": {
+    "rt-columbus1": {
+      "title": "Плавание Колумба: флотилия не вернулась",
+      "end": 1492,
+      "path": [
+        { "at": [-6.9, 37.2], "year": 1492, "label": "Палос" },
+        { "at": [-15.6, 28.1], "year": 1492, "label": "Канары" },
+        { "at": [-35.0, 28.0] },
+        { "at": [-55.0, 26.0], "year": 1492, "label": "след теряется" }
+      ],
+      "text": "Три корабля ушли с Канар на запад и пропали в океане. В Европе решили, что западного пути в Азию нет."
+    },
+    "rt-slave-trade": {
+      "start": 1570,
+      "text": "Без испанских рудников и плантаций на Антильских островах вывоз невольников из Африки начинается позже — с расцветом португальских сахарных хозяйств в Бразилии."
+    },
+    "pl-tenochtitlan": {
+      "name": "Теночтитлан",
+      "names": [{ "from": 1325, "name": "Теночтитлан" }],
+      "text": "Столица ацтеков на озере. В этой ветке конкистадоры сюда не пришли: город не разрушен и не стал Мехико."
+    },
+    "pl-cajamarca": {
+      "text": "Инкский город в северных Андах."
+    },
+    "pl-quito": {
+      "text": "Северный центр инков."
+    },
+    "pl-rio": {
+      "text": "Португальский порт на атлантическом берегу."
+    },
+    "pl-manila": {
+      "text": "Порт на Лусоне."
+    },
     "aztec": {
       "end": 1610,
       "text": "Союз Теночтитлана, Тескоко и Тлакопана. В этой ветке он не встречает конкистадоров, но с середины XVI века его подтачивают завезённые торговцами эпидемии и восстания данников."

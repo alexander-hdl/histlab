@@ -1,5 +1,6 @@
-// Редактор альтернативной истории: развилки, отмена и правка событий, свои события и державы.
+// Редактор альтернативной истории: развилки, отмена и правка событий, свои события, державы, города и области.
 import { emptyBranch } from '../core/branch.js';
+import { nameAt } from '../core/data.js';
 import { fmtYear } from '../core/time.js';
 import { esc, formDialog, htmlDialog, confirmDialog, download, pickFile } from './dom.js';
 
@@ -8,6 +9,14 @@ const WEIGHTS = [
   { value: 2, label: '2 — важное для региона' },
   { value: 3, label: '3 — веха мирового масштаба' },
 ];
+
+const RANKS = [
+  { value: 1, label: '1 — мировой центр своего времени' },
+  { value: 2, label: '2 — крупный центр державы' },
+  { value: 3, label: '3 — виден только вблизи' },
+];
+
+const wrapLon = (lon) => (Math.abs(lon) <= 180 ? lon : ((((lon + 180) % 360) + 360) % 360) - 180);
 
 export class Editor {
   constructor(ctx, map) {
@@ -105,6 +114,127 @@ export class Editor {
     if (br) this.branches.restoreItem(br, id);
   }
 
+  // Регион пакета, в чью область на карте попала точка (самый тесный из подходящих).
+  regionOfPoint(ll) {
+    return this.ctx.pack.regions.filter((g) => g.view && ll[0] >= g.view[0] && ll[0] <= g.view[2] && ll[1] >= g.view[1] && ll[1] <= g.view[3])
+      .sort((a, b) => (a.view[2] - a.view[0]) * (a.view[3] - a.view[1]) - (b.view[2] - b.view[0]) * (b.view[3] - b.view[1]))[0] || null;
+  }
+
+  // Город: новый (id == null) или правка существующего.
+  async place(id) {
+    const br = await this.editable();
+    if (!br) return;
+    const src = id ? this.ctx.find(id) : null;
+    const { pack } = this.ctx;
+    let values = src ? { ...src, end: src.open ? '' : src.end, rank: src.rank || 3 } : {
+      start: Math.max(br.divergence.year, Math.round(this.store.state.year)), rank: 3, region: pack.regions[0].id,
+    };
+    for (;;) {
+      const r = await formDialog({
+        title: src ? 'Изменить город в ветке' : 'Новый город ветки',
+        intro: src && src._status !== 'added' ? 'Реальный город останется в базе нетронутым — в ветке сохранится только разница.' : '',
+        fields: [
+          { name: 'name', label: 'Название', required: true, hint: src && src.names ? 'Если изменить, прежние переименования заменятся этим названием' : '' },
+          { name: 'start', label: 'Год основания', type: 'number', required: true, third: true },
+          { name: 'end', label: 'Год гибели', type: 'number', third: true, hint: 'пусто — существует и дальше' },
+          { name: 'rank', label: 'Ранг', type: 'select', options: RANKS, third: true },
+          { name: 'region', label: 'Регион', type: 'select', options: this.opts(pack.regions) },
+          { name: 'lon', label: 'Долгота', type: 'number', step: 'any', required: true, half: true },
+          { name: 'lat', label: 'Широта', type: 'number', step: 'any', required: true, half: true },
+          { name: 'text', label: 'Чем город важен', type: 'textarea', rows: 3, required: true },
+        ],
+        values,
+        extra: [{ action: 'pick', label: 'Указать место на карте' }],
+      });
+      if (!r) return;
+      values = { ...values, ...r.values };
+      if (r.action === 'pick') {
+        const ll = await this.map.pickPoint('Щёлкните по карте — там, где стоит город.');
+        if (ll) {
+          [values.lon, values.lat] = ll;
+          const hit = this.regionOfPoint(ll);
+          if (hit && !src) values.region = hit.id;
+        }
+        continue;
+      }
+      break;
+    }
+    const start = values.start || 1;
+    const f = {
+      name: values.name, start, lon: wrapLon(values.lon), lat: Math.max(-90, Math.min(90, values.lat)),
+      rank: Number(values.rank) || 3, region: values.region, text: values.text,
+    };
+    const end = values.end === '' || values.end == null ? null : Math.max(values.end, start);
+    if (src) {
+      f.end = end ?? pack.timeline.max; // «без года гибели» у изменённого города — до конца шкалы
+      if (src.names && f.name !== src.name) f.names = [{ from: start, name: f.name }];
+      this.branches.patchItem(br, src._orig || src, f);
+      this.ctx.select(src.id);
+    } else {
+      if (end != null) f.end = end;
+      const it = this.branches.addItem(br, 'place', f);
+      this.showAdded(it.id, f.start);
+    }
+  }
+
+  // Область державы: новая (id == null, parentId — держава) или правка существующей.
+  async region(id, parentId) {
+    const br = await this.editable();
+    if (!br) return;
+    const src = id ? this.ctx.find(id) : null;
+    const parent = this.ctx.find(src ? src.parent : parentId);
+    if (!parent) return;
+    const y = Math.round(this.store.state.year);
+    let values = src ? { ...src } : { kind: 'область', start: Math.max(parent.start, Math.min(parent.end, y)), end: parent.end };
+    let seeds = null;
+    for (;;) {
+      const r = await formDialog({
+        title: src ? 'Изменить область в ветке' : 'Новая область',
+        intro: `Держава: <b>${esc(nameAt(parent, y))}</b> (${esc(fmtYear(parent.start))} — ${esc(fmtYear(parent.end))}). `
+          + (seeds ? `Указано точек: ${seeds.length}.` : src ? 'Опорные точки прежние.' : 'Заполните поля и укажите на карте от одной до четырёх точек внутри области.'),
+        fields: [
+          { name: 'name', label: 'Название', required: true },
+          { name: 'kind', label: 'Что это', required: true, third: true, placeholder: 'провинция, улус…' },
+          { name: 'start', label: 'С года', type: 'number', required: true, third: true },
+          { name: 'end', label: 'По год', type: 'number', required: true, third: true },
+          { name: 'text', label: 'Описание', type: 'textarea', rows: 3, required: true },
+        ],
+        values,
+        extra: [{ action: 'seeds', label: src || seeds ? 'Указать точки заново' : 'Указать точки на карте' }],
+      });
+      if (!r) return;
+      values = { ...values, ...r.values };
+      if (r.action === 'seeds' || (!src && !seeds)) {
+        const p = await this.map.pickSeeds(`Щёлкните внутри области «${values.name || 'новая область'}»: от одной до четырёх точек, первая — ядро.`);
+        if (p) seeds = p;
+        else if (!seeds && !src && r.action !== 'seeds') return; // отказались указывать точки
+        continue;
+      }
+      break;
+    }
+    // годы области лежат внутри лет державы
+    const start = Math.max(parent.start, Math.min(parent.end, values.start || parent.start));
+    const f = { name: values.name, kind: values.kind, start, end: Math.max(start, Math.min(parent.end, values.end || parent.end)), text: values.text };
+    if (seeds) f.seeds = seeds;
+    if (src) {
+      if (src.names && f.name !== src.name) f.names = [{ from: f.start, name: f.name }];
+      if (seeds && src.stages) f.stages = [{ from: f.start, seeds }]; // новые точки заменяют этапы
+      this.branches.patchItem(br, src._orig || src, f);
+      this.ctx.select(src.id);
+    } else {
+      const it = this.branches.addItem(br, 'region', { ...f, parent: parent.id });
+      this.showAdded(it.id, f.start);
+    }
+  }
+
+  // Открыть только что добавленное: мир пересчитывается в следующем кадре, поэтому крупный план задаём по id.
+  showAdded(id, start) {
+    const kind = this.ctx.branch().add.places.some((p) => p.id === id) ? 'place' : 'region';
+    if (this.store.state.viewMode === 'real') this.store.set({ viewMode: 'diff' });
+    if (Math.round(this.store.state.year) < start) this.ctx.goto(start);
+    this.ctx.focus({ kind, id });
+  }
+
   // Событие: новое (id == null) или правка существующего.
   async event(id) {
     const br = await this.editable();
@@ -142,8 +272,7 @@ export class Editor {
           values.lon = ll[0];
           values.lat = ll[1];
           // регион подставляем по тому, в чью область на карте попала точка
-          const hit = pack.regions.filter((g) => g.view && ll[0] >= g.view[0] && ll[0] <= g.view[2] && ll[1] >= g.view[1] && ll[1] <= g.view[3])
-            .sort((a, b) => (a.view[2] - a.view[0]) * (a.view[3] - a.view[1]) - (b.view[2] - b.view[0]) * (b.view[3] - b.view[1]))[0];
+          const hit = this.regionOfPoint(ll);
           if (hit && !src) values.region = hit.id;
         }
         continue;
@@ -152,7 +281,7 @@ export class Editor {
     }
     const f = {
       title: values.title, year: values.year || 1, place: values.place || '',
-      lon: Math.abs(values.lon) <= 180 ? values.lon : ((((values.lon + 180) % 360) + 360) % 360) - 180, lat: Math.max(-90, Math.min(90, values.lat)),
+      lon: wrapLon(values.lon), lat: Math.max(-90, Math.min(90, values.lat)),
       region: values.region, cat: values.cat, weight: Number(values.weight) || 2, text: values.text,
     };
     if (values.end != null && values.end > f.year) f.end = values.end;
@@ -223,10 +352,38 @@ export class Editor {
     this.branches.patchItem(br, src._orig || src, { shapes });
   }
 
+  // Путь: только названия, годы и текст; линия на карте не правится.
+  async route(id) {
+    const br = await this.editable();
+    const src = br && this.ctx.find(id);
+    if (!src) return;
+    const r = await formDialog({
+      title: 'Изменить путь в ветке',
+      intro: src._status !== 'added' ? 'Реальный путь останется в базе нетронутым — в ветке сохранится только разница. Линия на карте не меняется; годы точек сдвинутся вместе с годами пути.' : '',
+      fields: [
+        { name: 'title', label: 'Название', required: true },
+        { name: 'start', label: 'Год начала', type: 'number', required: true, half: true },
+        { name: 'end', label: 'Год конца', type: 'number', required: true, half: true },
+        { name: 'text', label: 'Описание', type: 'textarea', rows: 4, required: true },
+      ],
+      values: { ...src },
+      submit: 'Сохранить',
+    });
+    if (!r) return;
+    const v = r.values;
+    const start = v.start || 1;
+    this.branches.patchItem(br, src._orig || src, { title: v.title, start, end: Math.max(start, v.end || start), text: v.text });
+    this.ctx.select(src.id);
+  }
+
   edit(id) {
     const it = this.ctx.find(id);
     if (!it) return null;
-    return it._kind === 'polity' ? this.polity(id) : this.event(id);
+    if (it._kind === 'polity') return this.polity(id);
+    if (it._kind === 'place') return this.place(id);
+    if (it._kind === 'region') return this.region(id);
+    if (it._kind === 'route') return this.route(id);
+    return this.event(id);
   }
 
   exportBranch(id) {

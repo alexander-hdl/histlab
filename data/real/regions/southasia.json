@@ -17,7 +17,10 @@
       ]
     ],
     "text": "Ядро империи со столицей Паталипутрой.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maurya_Empire"
+    ]
   },
   {
     "id": "rg-maurya-avanti",
@@ -33,7 +36,11 @@
       ]
     ],
     "text": "Западная провинция с центром в Удджайне.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maurya_Empire",
+      "https://en.wikipedia.org/wiki/Chandragupta_Maurya"
+    ]
   },
   {
     "id": "rg-maurya-surashtra",
@@ -49,7 +56,10 @@
       ]
     ],
     "text": "Полуостров Катхиавар с морской торговлей.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chandragupta_Maurya"
+    ]
   },
   {
     "id": "rg-maurya-uttarapatha",
@@ -69,7 +79,10 @@
       ]
     ],
     "text": "Северо-западная провинция с центром в Таксиле.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chandragupta_Maurya"
+    ]
   },
   {
     "id": "rg-maurya-arachosia",
@@ -85,7 +98,11 @@
       ]
     ],
     "text": "Земли, уступленные Селевком Чандрагупте.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Seleucid%E2%80%93Mauryan_war",
+      "https://en.wikipedia.org/wiki/Maurya_Empire"
+    ]
   },
   {
     "id": "rg-maurya-dakshina",
@@ -105,7 +122,10 @@
       ]
     ],
     "text": "Южная провинция с центром в Суварнагири.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bindusara"
+    ]
   },
   {
     "id": "rg-maurya-kalinga",
@@ -125,7 +145,10 @@
       ]
     ],
     "text": "Покорена Ашокой в кровопролитной войне около 261 до н.э.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maurya_Empire"
+    ]
   },
   {
     "id": "rg-mughal-delhi",
@@ -141,7 +164,11 @@
       ]
     ],
     "text": "Столичная область.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Subah",
+      "https://en.wikipedia.org/wiki/Delhi_Subah"
+    ]
   },
   {
     "id": "rg-mughal-agra",
@@ -157,7 +184,11 @@
       ]
     ],
     "text": "Вторая столичная область с Агрой и Фатехпур-Сикри.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Agra_Fort",
+      "https://en.wikipedia.org/wiki/Subah"
+    ]
   },
   {
     "id": "rg-mughal-lahore",
@@ -173,7 +204,10 @@
       ]
     ],
     "text": "Пенджаб.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lahore_Subah"
+    ]
   },
   {
     "id": "rg-mughal-kabul",
@@ -189,7 +223,10 @@
       ]
     ],
     "text": "Северо-западные ворота империи.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kabul_Subah"
+    ]
   },
   {
     "id": "rg-mughal-malwa",
@@ -205,7 +242,10 @@
       ]
     ],
     "text": "Центральная Индия на пути в Декан.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Malwa_Subah"
+    ]
   },
   {
     "id": "rg-mughal-gujarat",
@@ -221,7 +261,10 @@
       ]
     ],
     "text": "Богатые порты западного побережья.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gujarat_Subah"
+    ]
   },
   {
     "id": "rg-mughal-bengal",
@@ -241,7 +284,10 @@
       ]
     ],
     "text": "Самая доходная провинция, позднее под самостоятельными навабами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bengal_Subah"
+    ]
   },
   {
     "id": "rg-mughal-awadh",
@@ -257,7 +303,11 @@
       ]
     ],
     "text": "Среднее течение Ганга.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Subah",
+      "https://en.wikipedia.org/wiki/Oudh_State"
+    ]
   },
   {
     "id": "rg-mughal-deccan",
@@ -301,6 +351,722 @@
       }
     ],
     "text": "Южные провинции, расширенные Аурангзебом.",
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ahmadnagar_Sultanate",
+      "https://en.wikipedia.org/wiki/Siege_of_Golconda"
+    ]
+  },
+  {
+    "id": "rg-delhi-doab",
+    "parent": "delhi",
+    "name": "Дели и Доаб",
+    "kind": "область",
+    "start": 1206,
+    "end": 1526,
+    "seeds": [
+      [
+        77.2,
+        28.6
+      ],
+      [
+        79.0,
+        27.5
+      ]
+    ],
+    "text": "Столичный край и междуречье Ганга и Джамны — главный источник доходов султана.",
+    "approx": true
+  },
+  {
+    "id": "rg-delhi-punjab",
+    "parent": "delhi",
+    "name": "Панджаб и Мултан",
+    "kind": "наместничество",
+    "start": 1206,
+    "end": 1526,
+    "seeds": [
+      [
+        74.3,
+        31.3
+      ],
+      [
+        71.5,
+        30.0
+      ]
+    ],
+    "text": "Северо-западный заслон против монгольских набегов.",
+    "approx": true
+  },
+  {
+    "id": "rg-delhi-awadh",
+    "parent": "delhi",
+    "name": "Авадх и Бихар",
+    "kind": "наместничество",
+    "start": 1206,
+    "end": 1526,
+    "seeds": [
+      [
+        82.0,
+        26.7
+      ],
+      [
+        85.0,
+        25.5
+      ]
+    ],
+    "text": "Восточные земли по Гангу; в 1394–1479 годах здесь правил независимый султанат Джаунпура.",
+    "gaps": [
+      [
+        1395,
+        1478
+      ]
+    ],
+    "approx": true
+  },
+  {
+    "id": "rg-delhi-bengal",
+    "parent": "delhi",
+    "name": "Бенгалия (Лакхнаути)",
+    "kind": "наместничество",
+    "start": 1206,
+    "end": 1338,
+    "seeds": [
+      [
+        88.2,
+        24.8
+      ],
+      [
+        89.8,
+        23.8
+      ]
+    ],
+    "text": "Далёкая и часто мятежная провинция, окончательно отложившаяся в XIV веке.",
+    "approx": true
+  },
+  {
+    "id": "rg-delhi-gujarat",
+    "parent": "delhi",
+    "name": "Гуджарат",
+    "kind": "провинция",
+    "start": 1304,
+    "end": 1407,
+    "seeds": [
+      [
+        72.6,
+        23.0
+      ],
+      [
+        71.0,
+        22.0
+      ]
+    ],
+    "text": "Приморская провинция с богатыми портами Камбейского залива.",
+    "approx": true
+  },
+  {
+    "id": "rg-delhi-malwa",
+    "parent": "delhi",
+    "name": "Малва",
+    "kind": "провинция",
+    "start": 1305,
+    "end": 1401,
+    "seeds": [
+      [
+        75.8,
+        23.2
+      ],
+      [
+        78.0,
+        23.5
+      ]
+    ],
+    "text": "Плато на пути из Дели в Декан; позже самостоятельный султанат.",
+    "approx": true
+  },
+  {
+    "id": "rg-delhi-deccan",
+    "parent": "delhi",
+    "name": "Декан (Даулатабад)",
+    "kind": "провинция",
+    "start": 1318,
+    "end": 1347,
+    "seeds": [
+      [
+        75.2,
+        19.9
+      ],
+      [
+        77.0,
+        17.5
+      ]
+    ],
+    "text": "Бывшие земли Ядавов; сюда Мухаммад Туглак переносил столицу. Южные завоевания удерживались недолго.",
+    "stages": [
+      {
+        "from": 1323,
+        "seeds": [
+          [
+            75.2,
+            19.9
+          ],
+          [
+            77.0,
+            17.5
+          ],
+          [
+            79.6,
+            17.9
+          ],
+          [
+            78.3,
+            10.5
+          ]
+        ]
+      },
+      {
+        "from": 1336,
+        "seeds": [
+          [
+            75.2,
+            19.9
+          ],
+          [
+            77.0,
+            17.5
+          ]
+        ]
+      }
+    ],
+    "approx": true
+  },
+  {
+    "id": "rg-khmer-angkor",
+    "parent": "khmer",
+    "name": "Область Ангкора",
+    "kind": "область",
+    "start": 802,
+    "end": 1431,
+    "seeds": [
+      [
+        103.9,
+        13.4
+      ],
+      [
+        103.0,
+        13.6
+      ]
+    ],
+    "text": "Ядро державы у озера Тонлесап с ирригацией и храмами. Деление империи на крупные части условное.",
+    "approx": true
+  },
+  {
+    "id": "rg-khmer-mekong",
+    "parent": "khmer",
+    "name": "Нижний Меконг",
+    "kind": "область",
+    "start": 802,
+    "end": 1431,
+    "seeds": [
+      [
+        105.0,
+        11.8
+      ],
+      [
+        106.0,
+        13.0
+      ]
+    ],
+    "text": "Старые земли Ченлы по Меконгу. Выделены условно.",
+    "approx": true
+  },
+  {
+    "id": "rg-khmer-mun",
+    "parent": "khmer",
+    "name": "Пхимай и долина Муна",
+    "kind": "область",
+    "start": 900,
+    "end": 1350,
+    "seeds": [
+      [
+        102.5,
+        15.2
+      ],
+      [
+        104.5,
+        15.0
+      ]
+    ],
+    "text": "Плато Корат с крупным центром в Пхимае, связанным с Ангкором царской дорогой.",
+    "approx": true
+  },
+  {
+    "id": "rg-khmer-lavo",
+    "parent": "khmer",
+    "name": "Лаво (Лопбури)",
+    "kind": "область",
+    "start": 1022,
+    "end": 1290,
+    "seeds": [
+      [
+        100.6,
+        14.8
+      ],
+      [
+        99.8,
+        14.0
+      ]
+    ],
+    "text": "Западная провинция в бассейне Чаупхраи, временами добивавшаяся самостоятельности.",
+    "approx": true
+  },
+  {
+    "id": "rg-majapahit-jawa",
+    "parent": "majapahit",
+    "name": "Ява",
+    "kind": "область",
+    "start": 1293,
+    "end": 1527,
+    "seeds": [
+      [
+        112.4,
+        -7.5
+      ],
+      [
+        110.4,
+        -7.4
+      ]
+    ],
+    "text": "Коренные земли с двором в Тровулане, поделённые между родичами государя.",
+    "approx": true
+  },
+  {
+    "id": "rg-majapahit-bali",
+    "parent": "majapahit",
+    "name": "Бали",
+    "kind": "земля",
+    "start": 1343,
+    "end": 1527,
+    "seeds": [
+      [
+        115.2,
+        -8.4
+      ]
+    ],
+    "text": "Завоёван в 1343 году и надолго перенял яванскую придворную культуру.",
+    "approx": true
+  },
+  {
+    "id": "rg-majapahit-melayu",
+    "parent": "majapahit",
+    "name": "Малайю (Суматра)",
+    "kind": "владения",
+    "start": 1350,
+    "end": 1450,
+    "seeds": [
+      [
+        102.0,
+        -1.5
+      ],
+      [
+        99.5,
+        1.5
+      ],
+      [
+        105.0,
+        -4.0
+      ]
+    ],
+    "text": "Княжества Суматры, признававшие верховенство Маджапахита. Список зависимых земель известен по поэме «Нагаракертагама» (1365); степень власти спорна.",
+    "approx": true
+  },
+  {
+    "id": "rg-majapahit-pahang",
+    "parent": "majapahit",
+    "name": "Паханг и Малаккский полуостров",
+    "kind": "владения",
+    "start": 1350,
+    "end": 1400,
+    "seeds": [
+      [
+        102.5,
+        3.3
+      ]
+    ],
+    "text": "Малайские княжества полуострова. Список зависимых земель известен по поэме «Нагаракертагама» (1365); степень власти спорна.",
+    "approx": true
+  },
+  {
+    "id": "rg-majapahit-tanjungpura",
+    "parent": "majapahit",
+    "name": "Танджунгпура (Борнео)",
+    "kind": "владения",
+    "start": 1350,
+    "end": 1450,
+    "seeds": [
+      [
+        110.5,
+        -1.5
+      ],
+      [
+        114.5,
+        -2.5
+      ]
+    ],
+    "text": "Прибрежные владения на Калимантане. Список зависимых земель известен по поэме «Нагаракертагама» (1365); степень власти спорна.",
+    "approx": true
+  },
+  {
+    "id": "rg-majapahit-east",
+    "parent": "majapahit",
+    "name": "Восточные острова",
+    "kind": "владения",
+    "start": 1350,
+    "end": 1450,
+    "seeds": [
+      [
+        117.5,
+        -8.6
+      ],
+      [
+        120.3,
+        -4.5
+      ]
+    ],
+    "text": "Сумбава, Южный Сулавеси и соседние земли на пути к островам пряностей. Список зависимых земель известен по поэме «Нагаракертагама» (1365); степень власти спорна.",
+    "approx": true
+  },
+  {
+    "id": "rg-srivijaya-palembang",
+    "parent": "srivijaya",
+    "name": "Палембанг",
+    "kind": "область",
+    "start": 683,
+    "end": 1288,
+    "seeds": [
+      [
+        104.7,
+        -3.0
+      ]
+    ],
+    "text": "Центр морской державы на реке Муси, державший торговлю через проливы.",
+    "approx": true
+  },
+  {
+    "id": "rg-srivijaya-malayu",
+    "parent": "srivijaya",
+    "name": "Малайю (Джамби)",
+    "kind": "княжество",
+    "start": 683,
+    "end": 1288,
+    "seeds": [
+      [
+        103.0,
+        -1.5
+      ],
+      [
+        101.5,
+        -0.5
+      ]
+    ],
+    "text": "Подчинено в конце VII века; позже само стало главным центром Суматры.",
+    "approx": true
+  },
+  {
+    "id": "rg-srivijaya-lampung",
+    "parent": "srivijaya",
+    "name": "Лампунг и Банка",
+    "kind": "владения",
+    "start": 686,
+    "end": 1288,
+    "seeds": [
+      [
+        105.2,
+        -4.9
+      ],
+      [
+        106.0,
+        -2.2
+      ]
+    ],
+    "text": "Южные подступы к Зондскому проливу, где найдены клятвенные надписи Шривиджаи.",
+    "approx": true
+  },
+  {
+    "id": "rg-srivijaya-kedah",
+    "parent": "srivijaya",
+    "name": "Кедах",
+    "kind": "княжество",
+    "start": 800,
+    "end": 1288,
+    "seeds": [
+      [
+        100.4,
+        5.8
+      ]
+    ],
+    "text": "Порт на западе Малаккского полуострова, ворота из Индийского океана.",
+    "approx": true
+  },
+  {
+    "id": "rg-chola-cholamandalam",
+    "parent": "chola",
+    "name": "Чоламандалам",
+    "kind": "мандалам",
+    "start": 848,
+    "end": 1279,
+    "seeds": [
+      [
+        79.1,
+        10.8
+      ],
+      [
+        79.5,
+        11.3
+      ]
+    ],
+    "text": "Коренная область в дельте Кавери с Танджавуром и Гангайкондачолапурамом."
+  },
+  {
+    "id": "rg-chola-tondaimandalam",
+    "parent": "chola",
+    "name": "Тондаймандалам",
+    "kind": "мандалам",
+    "start": 890,
+    "end": 1250,
+    "seeds": [
+      [
+        79.7,
+        12.8
+      ]
+    ],
+    "text": "Бывшие земли Паллавов вокруг Канчипурама.",
+    "approx": true
+  },
+  {
+    "id": "rg-chola-pandimandalam",
+    "parent": "chola",
+    "name": "Пандимандалам",
+    "kind": "мандалам",
+    "start": 920,
+    "end": 1215,
+    "seeds": [
+      [
+        78.1,
+        9.9
+      ],
+      [
+        77.6,
+        8.8
+      ]
+    ],
+    "text": "Покорённое царство Пандьев с Мадурой; здесь не раз вспыхивали восстания.",
+    "approx": true
+  },
+  {
+    "id": "rg-chola-kongu",
+    "parent": "chola",
+    "name": "Конгу",
+    "kind": "область",
+    "start": 900,
+    "end": 1220,
+    "seeds": [
+      [
+        77.5,
+        11.2
+      ]
+    ],
+    "text": "Внутренняя область на путях к западному побережью.",
+    "approx": true
+  },
+  {
+    "id": "rg-chola-gangavadi",
+    "parent": "chola",
+    "name": "Гангавади",
+    "kind": "область",
+    "start": 1004,
+    "end": 1116,
+    "seeds": [
+      [
+        76.8,
+        12.4
+      ],
+      [
+        78.1,
+        13.1
+      ]
+    ],
+    "text": "Южная Карнатака, отнятая у Гангов; потеряна в борьбе с Хойсалами.",
+    "approx": true
+  },
+  {
+    "id": "rg-chola-ila",
+    "parent": "chola",
+    "name": "Ила (Шри-Ланка)",
+    "kind": "мандалам",
+    "start": 993,
+    "end": 1070,
+    "seeds": [
+      [
+        80.9,
+        8.0
+      ],
+      [
+        80.3,
+        9.2
+      ]
+    ],
+    "text": "Север и центр Ланки с управлением из Полоннарувы."
+  },
+  {
+    "id": "rg-chola-vengi",
+    "parent": "chola",
+    "name": "Венги",
+    "kind": "область",
+    "start": 1070,
+    "end": 1190,
+    "seeds": [
+      [
+        81.2,
+        16.8
+      ],
+      [
+        83.0,
+        18.0
+      ]
+    ],
+    "text": "Земли Восточных Чалукьев в дельтах Годавари и Кришны, соединённые с домом Чола браками и престолом.",
+    "approx": true
+  },
+  {
+    "id": "rg-vietnam-north",
+    "parent": "vietnam",
+    "name": "Север (дельта Красной реки)",
+    "kind": "край",
+    "start": 968,
+    "end": 2000,
+    "seeds": [
+      [
+        105.8,
+        21.0
+      ],
+      [
+        106.3,
+        20.6
+      ]
+    ],
+    "text": "Колыбель государства с Тханглонгом (Ханоем).",
+    "names": [
+      {
+        "from": 968,
+        "name": "Дельта Красной реки"
+      },
+      {
+        "from": 1600,
+        "name": "Дангнгоай (Север)"
+      },
+      {
+        "from": 1834,
+        "name": "Бакки"
+      },
+      {
+        "from": 1945,
+        "name": "Бакбо"
+      }
+    ],
+    "approx": true
+  },
+  {
+    "id": "rg-vietnam-thanhnghe",
+    "parent": "vietnam",
+    "name": "Тханьхоа и Нгеан",
+    "kind": "край",
+    "start": 968,
+    "end": 2000,
+    "seeds": [
+      [
+        105.7,
+        19.8
+      ],
+      [
+        105.4,
+        18.8
+      ]
+    ],
+    "text": "Южная опора старого государства, родина династий Поздних Ле и домов Чинь и Нгуен.",
+    "approx": true
+  },
+  {
+    "id": "rg-vietnam-thuanhoa",
+    "parent": "vietnam",
+    "name": "Тхуанхоа",
+    "kind": "край",
+    "start": 1306,
+    "end": 2000,
+    "seeds": [
+      [
+        107.5,
+        16.5
+      ],
+      [
+        106.6,
+        17.4
+      ]
+    ],
+    "text": "Бывшие земли Чампы с Хюэ, позже столицей династии Нгуен.",
+    "approx": true
+  },
+  {
+    "id": "rg-vietnam-quangnam",
+    "parent": "vietnam",
+    "name": "Куангнам и южное побережье",
+    "kind": "край",
+    "start": 1471,
+    "end": 2000,
+    "seeds": [
+      [
+        108.2,
+        15.6
+      ],
+      [
+        108.9,
+        14.0
+      ]
+    ],
+    "text": "Присоединён после разгрома Чампы; отсюда шло движение на юг.",
+    "approx": true
+  },
+  {
+    "id": "rg-vietnam-namky",
+    "parent": "vietnam",
+    "name": "Зядинь (Юг)",
+    "kind": "край",
+    "start": 1698,
+    "end": 2000,
+    "seeds": [
+      [
+        106.7,
+        10.8
+      ],
+      [
+        105.6,
+        10.0
+      ]
+    ],
+    "text": "Дельта Меконга, освоенная последней и ставшая главной житницей.",
+    "names": [
+      {
+        "from": 1698,
+        "name": "Зядинь"
+      },
+      {
+        "from": 1834,
+        "name": "Намки"
+      },
+      {
+        "from": 1945,
+        "name": "Намбо"
+      }
+    ],
     "approx": true
   }
 ]

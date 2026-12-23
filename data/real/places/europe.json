@@ -9,7 +9,10 @@
     "end": -1600,
     "rank": 3,
     "text": "Город бронзового века на Санторине, погребённый под пеплом извержения вулкана.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Akrotiri_(prehistoric_city)"
+    ]
   },
   {
     "id": "pl-knossos",
@@ -21,7 +24,10 @@
     "end": 650,
     "rank": 2,
     "text": "Дворцовый центр минойского Крита; позже греческий и римский город.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Knossos"
+    ]
   },
   {
     "id": "pl-mycenae",
@@ -33,7 +39,11 @@
     "end": -468,
     "rank": 3,
     "text": "Крепость, давшая имя микенской цивилизации; в 468 г. до н.э. разрушена Аргосом.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mycenae",
+      "https://ru.wikipedia.org/wiki/Микены"
+    ]
   },
   {
     "id": "pl-pylos",
@@ -45,7 +55,11 @@
     "end": -1180,
     "rank": 3,
     "text": "Микенский дворцовый центр; архив табличек линейным письмом Б сохранился благодаря пожару дворца.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Пилос",
+      "https://en.wikipedia.org/wiki/Palace_of_Nestor"
+    ]
   },
   {
     "id": "pl-athens",
@@ -56,7 +70,10 @@
     "start": -1400,
     "rank": 1,
     "text": "Крупнейший полис классической Греции, родина афинской демократии и философских школ.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Athens"
+    ]
   },
   {
     "id": "pl-sparta",
@@ -65,15 +82,13 @@
     "lat": 37.08,
     "region": "europe",
     "start": -900,
-    "gaps": [
-      [
-        1300,
-        1833
-      ]
-    ],
     "rank": 3,
     "text": "Военный полис, соперник Афин; античный город пришёл в упадок, современный основан в 1834 г.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sparta",
+      "https://en.wikipedia.org/wiki/Sparta_(modern_city)"
+    ]
   },
   {
     "id": "pl-constantinople",
@@ -98,7 +113,11 @@
     "start": -657,
     "rank": 1,
     "text": "Столица Восточной Римской, затем Османской империи; один из крупнейших городов мира на протяжении веков.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Стамбул",
+      "https://en.wikipedia.org/wiki/Istanbul"
+    ]
   },
   {
     "id": "pl-rome",
@@ -109,7 +128,10 @@
     "start": -753,
     "rank": 1,
     "text": "Столица Римской республики и империи, затем резиденция пап и столица Италии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Рим"
+    ]
   },
   {
     "id": "pl-syracuse",
@@ -120,7 +142,10 @@
     "start": -734,
     "rank": 2,
     "text": "Коринфская колония, сильнейший греческий город Сицилии; здесь жил Архимед.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Сиракузы"
+    ]
   },
   {
     "id": "pl-marseille",
@@ -141,7 +166,11 @@
     "start": -600,
     "rank": 2,
     "text": "Греческая колония фокейцев и крупный порт западного Средиземноморья.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Марсель",
+      "https://en.wikipedia.org/wiki/Marseille"
+    ]
   },
   {
     "id": "pl-pompeii",
@@ -153,7 +182,10 @@
     "end": 79,
     "rank": 3,
     "text": "Римский город, засыпанный пеплом Везувия и сохранивший картину повседневной жизни.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pompeii"
+    ]
   },
   {
     "id": "pl-alesia",
@@ -165,14 +197,18 @@
     "end": 450,
     "rank": 3,
     "text": "Галльская крепость, где Цезарь осадил Верцингеторига; позже небольшой галло-римский город.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Алезия",
+      "https://en.wikipedia.org/wiki/Alesia_(city)"
+    ]
   },
   {
     "id": "pl-milan",
     "name": "Милан",
     "names": [
       {
-        "from": -400,
+        "from": -600,
         "name": "Медиолан"
       },
       {
@@ -183,10 +219,14 @@
     "lon": 9.19,
     "lat": 45.46,
     "region": "europe",
-    "start": -400,
+    "start": -600,
     "rank": 2,
     "text": "Город инсубров, резиденция западных императоров, затем центр Ломбардии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Милан",
+      "https://en.wikipedia.org/wiki/Milan"
+    ]
   },
   {
     "id": "pl-bologna",
@@ -211,7 +251,11 @@
     "start": -500,
     "rank": 3,
     "text": "Этрусский, затем римский город; здесь действует один из старейших университетов Европы.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bologna",
+      "https://ru.wikipedia.org/wiki/Болонья"
+    ]
   },
   {
     "id": "pl-ravenna",
@@ -219,10 +263,13 @@
     "lon": 12.2,
     "lat": 44.42,
     "region": "europe",
-    "start": -200,
+    "start": -500,
     "rank": 2,
     "text": "Столица Западной Римской империи, королевства остготов и византийского экзархата.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ravenna"
+    ]
   },
   {
     "id": "pl-florence",
@@ -233,7 +280,10 @@
     "start": -59,
     "rank": 2,
     "text": "Банковский и художественный центр, один из главных городов Возрождения.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Флоренция"
+    ]
   },
   {
     "id": "pl-venice",
@@ -244,7 +294,11 @@
     "start": 600,
     "rank": 2,
     "text": "Купеческая республика, господствовавшая в средиземноморской торговле с Востоком.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Venice",
+      "https://ru.wikipedia.org/wiki/Венеция"
+    ]
   },
   {
     "id": "pl-cordoba",
@@ -265,7 +319,11 @@
     "start": -169,
     "rank": 2,
     "text": "Столица омейядской Испании, в X веке один из крупнейших городов Европы.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Кордова",
+      "https://en.wikipedia.org/wiki/Córdoba,_Spain"
+    ]
   },
   {
     "id": "pl-madrid",
@@ -276,28 +334,36 @@
     "start": 865,
     "rank": 2,
     "text": "Арабская крепость, с 1561 года столица Испании.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Madrid",
+      "https://ru.wikipedia.org/wiki/Мадрид"
+    ]
   },
   {
     "id": "pl-lisbon",
     "name": "Лиссабон",
     "names": [
       {
-        "from": -700,
+        "from": -1000,
         "name": "Олисипо"
       },
       {
-        "from": 714,
+        "from": 711,
         "name": "Лиссабон"
       }
     ],
     "lon": -9.14,
     "lat": 38.71,
     "region": "europe",
-    "start": -700,
+    "start": -1000,
     "rank": 2,
     "text": "Атлантический порт, откуда начинались португальские морские экспедиции; разрушен землетрясением 1755 года и отстроен.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lisbon",
+      "https://ru.wikipedia.org/wiki/Лиссабон"
+    ]
   },
   {
     "id": "pl-paris",
@@ -318,7 +384,11 @@
     "start": -250,
     "rank": 1,
     "text": "Город паризиев, ставший столицей Франции и крупнейшим центром европейской культуры.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Париж",
+      "https://en.wikipedia.org/wiki/Paris"
+    ]
   },
   {
     "id": "pl-london",
@@ -339,7 +409,10 @@
     "start": 47,
     "rank": 1,
     "text": "Римский порт, позже столица Англии и Британской империи.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/London"
+    ]
   },
   {
     "id": "pl-manchester",
@@ -360,7 +433,11 @@
     "start": 79,
     "rank": 3,
     "text": "Вырос из римского форта; в XVIII–XIX веках главный город хлопковой промышленности.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Manchester",
+      "https://ru.wikipedia.org/wiki/Манчестер"
+    ]
   },
   {
     "id": "pl-cologne",
@@ -385,7 +462,10 @@
     "start": -38,
     "rank": 2,
     "text": "Римская колония на Рейне и крупнейший город средневековой Германии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cologne"
+    ]
   },
   {
     "id": "pl-mainz",
@@ -406,7 +486,11 @@
     "start": -13,
     "rank": 3,
     "text": "Римский лагерь и резиденция архиепископа; здесь Гутенберг начал книгопечатание.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Майнц",
+      "https://en.wikipedia.org/wiki/Mainz"
+    ]
   },
   {
     "id": "pl-vienna",
@@ -427,7 +511,10 @@
     "start": 15,
     "rank": 2,
     "text": "Римский лагерь на Дунае, затем столица владений Габсбургов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vienna"
+    ]
   },
   {
     "id": "pl-prague",
@@ -438,7 +525,10 @@
     "start": 885,
     "rank": 2,
     "text": "Столица Чехии; при Карле IV резиденция императора.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Prague"
+    ]
   },
   {
     "id": "pl-ladoga",
@@ -448,7 +538,10 @@
     "region": "europe",
     "start": 753,
     "rank": 3,
-    "text": "Одно из древнейших городских поселений Руси на пути из Балтики на восток."
+    "text": "Одно из древнейших городских поселений Руси на пути из Балтики на восток.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Старая_Ладога"
+    ]
   },
   {
     "id": "pl-novgorod",
@@ -459,7 +552,10 @@
     "start": 859,
     "rank": 2,
     "text": "Торговый город и вечевая республика, партнёр Ганзы.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Великий_Новгород"
+    ]
   },
   {
     "id": "pl-kyiv",
@@ -467,10 +563,14 @@
     "lon": 30.52,
     "lat": 50.45,
     "region": "europe",
-    "start": 860,
+    "start": 482,
     "rank": 2,
     "text": "Столица Древней Руси, затем крупный город Литвы, России и Украины.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kyiv",
+      "https://ru.wikipedia.org/wiki/Киев"
+    ]
   },
   {
     "id": "pl-moscow",
@@ -480,7 +580,10 @@
     "region": "europe",
     "start": 1147,
     "rank": 2,
-    "text": "Центр объединения русских земель, столица России и СССР."
+    "text": "Центр объединения русских земель, столица России и СССР.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Москва"
+    ]
   },
   {
     "id": "pl-kazan",
@@ -491,7 +594,11 @@
     "start": 1005,
     "rank": 3,
     "text": "Столица Казанского ханства, после 1552 года крупный город на Волге.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Казань",
+      "https://en.wikipedia.org/wiki/Kazan"
+    ]
   },
   {
     "id": "pl-stpetersburg",
@@ -519,7 +626,10 @@
     "region": "europe",
     "start": 1703,
     "rank": 2,
-    "text": "Основан Петром I как новая столица России; город трёх революций и блокады."
+    "text": "Основан Петром I как новая столица России; город трёх революций и блокады.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Санкт-Петербург"
+    ]
   },
   {
     "id": "pl-volgograd",
@@ -543,7 +653,10 @@
     "region": "europe",
     "start": 1589,
     "rank": 3,
-    "text": "Крепость на Волге; в 1942–1943 годах место Сталинградской битвы."
+    "text": "Крепость на Волге; в 1942–1943 годах место Сталинградской битвы.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Волгоград"
+    ]
   },
   {
     "id": "pl-warsaw",
@@ -554,7 +667,10 @@
     "start": 1300,
     "rank": 2,
     "text": "Столица Польши; разрушена во Вторую мировую войну и отстроена заново.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Warsaw"
+    ]
   },
   {
     "id": "pl-gdansk",
@@ -564,7 +680,10 @@
     "region": "europe",
     "start": 997,
     "rank": 3,
-    "text": "Балтийский порт, переходивший между Польшей, орденом и Пруссией."
+    "text": "Балтийский порт, переходивший между Польшей, орденом и Пруссией.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Гданьск"
+    ]
   },
   {
     "id": "pl-lubeck",
@@ -574,7 +693,10 @@
     "region": "europe",
     "start": 1143,
     "rank": 2,
-    "text": "Главный город Ганзейского союза."
+    "text": "Главный город Ганзейского союза.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Любек"
+    ]
   },
   {
     "id": "pl-nuremberg",
@@ -584,7 +706,10 @@
     "region": "europe",
     "start": 1050,
     "rank": 3,
-    "text": "Вольный имперский город ремёсел и печати."
+    "text": "Вольный имперский город ремёсел и печати.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Нюрнберг"
+    ]
   },
   {
     "id": "pl-amsterdam",
@@ -594,7 +719,10 @@
     "region": "europe",
     "start": 1275,
     "rank": 2,
-    "text": "Торговая и финансовая столица Европы XVII века."
+    "text": "Торговая и финансовая столица Европы XVII века.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Амстердам"
+    ]
   },
   {
     "id": "pl-berlin",
@@ -604,7 +732,10 @@
     "region": "europe",
     "start": 1237,
     "rank": 2,
-    "text": "Столица Пруссии и Германии; с 1961 по 1989 год разделён стеной."
+    "text": "Столица Пруссии и Германии; с 1961 по 1989 год разделён стеной.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Берлин"
+    ]
   },
   {
     "id": "pl-sarajevo",
@@ -615,6 +746,9 @@
     "start": 1461,
     "rank": 3,
     "text": "Османский город в Боснии; убийство эрцгерцога здесь в 1914 году стало поводом к мировой войне.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Сараево"
+    ]
   }
 ]

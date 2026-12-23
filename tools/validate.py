@@ -1,7 +1,7 @@
 """Проверка данных исторической лаборатории.
 
     python tools/validate.py            — проверить весь пакет data/real и ветки
-    python tools/validate.py файл.json  — проверить отдельные файлы событий, держав, городов, областей
+    python tools/validate.py файл.json  — проверить отдельные файлы событий, держав, городов, областей, путей
 """
 import json
 import pathlib
@@ -136,10 +136,10 @@ def check_fields(o, where, need, strings):
     check_sources(o, where)
 
 
-def check_place(p, where):
+def check_place(p, where, prefix="pl-"):
     check_fields(p, where, ["id", "name", "lon", "lat", "region", "start", "rank", "text"], ["id", "name", "text"])
-    if not str(p.get("id", "")).startswith("pl-"):
-        err(where, "id города начинается с pl-")
+    if not str(p.get("id", "")).startswith(prefix):
+        err(where, f"id города начинается с {prefix}")
     if "lon" in p and "lat" in p:
         check_point(where, p["lon"], p["lat"])
     if "region" in p and p["region"] not in REGIONS:
@@ -161,10 +161,10 @@ def check_seeds(seeds, where):
             check_point(where, pt[0], pt[1], lon_max=260)
 
 
-def check_region(r, where, polities, places):
+def check_region(r, where, polities, places, prefix="rg-"):
     check_fields(r, where, ["id", "parent", "name", "kind", "start", "end", "seeds", "text"], ["id", "parent", "name", "kind", "text"])
-    if not str(r.get("id", "")).startswith("rg-"):
-        err(where, "id области начинается с rg-")
+    if not str(r.get("id", "")).startswith(prefix):
+        err(where, f"id области начинается с {prefix}")
     parent = polities.get(r.get("parent"))
     if parent is None:
         if "parent" in r:
@@ -190,6 +190,55 @@ def check_region(r, where, polities, places):
         check_seeds(s["seeds"], w)
     if "capital" in r and r["capital"] not in places:
         err(where, f"столицы {r['capital']} нет среди городов")
+
+
+ROUTE_KINDS = ("campaign", "voyage", "migration", "trade")
+
+
+def check_route(r, where, prefix="rt-"):
+    check_fields(r, where, ["id", "title", "kind", "region", "start", "end", "weight", "text"], ["id", "title", "text"])
+    if not str(r.get("id", "")).startswith(prefix):
+        err(where, f"id пути начинается с {prefix}")
+    if "kind" in r and r["kind"] not in ROUTE_KINDS:
+        err(where, f"kind должен быть одним из: {', '.join(ROUTE_KINDS)}")
+    if "region" in r and r["region"] not in REGIONS:
+        err(where, f"неизвестный регион {r['region']}")
+    if "weight" in r and r["weight"] not in (1, 2, 3):
+        err(where, "weight должен быть 1, 2 или 3")
+    if "approx" in r and not isinstance(r["approx"], bool):
+        err(where, "approx должен быть true или false")
+    if ("path" in r) == ("paths" in r):
+        err(where, "нужно одно из двух: path или paths")
+        return
+    lines = r["paths"] if "paths" in r else [r["path"]]
+    if not isinstance(lines, list) or not lines:
+        err(where, "paths должен быть непустым списком линий")
+        return
+    grows = r.get("kind") != "trade"
+    for i, line in enumerate(lines):
+        w = f"{where} линия {i}" if "paths" in r else where
+        if not isinstance(line, list) or len(line) < 2:
+            err(w, "в линии должно быть не меньше двух точек")
+            continue
+        prev = None
+        for j, p in enumerate(line):
+            at = p.get("at") if isinstance(p, dict) else None
+            if not (isinstance(at, list) and len(at) == 2):
+                err(w, f"точка {j}: нужно поле at = [долгота, широта]")
+                continue
+            check_point(f"{w} точка {j}", at[0], at[1], lon_max=360)
+            if "year" not in p:
+                if grows and j in (0, len(line) - 1):
+                    err(w, f"точка {j}: у первой и последней точки нужен year")
+                continue
+            y = p["year"]
+            if not check_year(f"{w} точка {j}", y) or not grows:
+                continue
+            if prev is not None and y < prev:
+                err(w, f"точка {j}: годы убывают ({prev} → {y})")
+            prev = y
+            if is_int(r.get("start")) and is_int(r.get("end")) and not r["start"] <= y <= r["end"]:
+                err(w, f"точка {j}: год {y} вне {r['start']}..{r['end']}")
 
 
 def check_polity(p, where, partial=False):
@@ -246,6 +295,8 @@ def load(path):
 
 
 def kind_of(o):
+    if "path" in o or "paths" in o:
+        return "routes"
     if "parent" in o or "seeds" in o:
         return "regions"
     if "shapes" in o or "kind" in o:
@@ -268,6 +319,50 @@ def records(kind):
     return out
 
 
+def check_branch(b, w, ids, polities, places):
+    """Ветка: ссылки remove/patch и новые записи add. Правка проверяется на записи, какой она станет."""
+    for k in ("id", "title", "divergence"):
+        if k not in b:
+            err(w, f"нет поля {k}")
+    index = load(PACK / pack["battles"]) if pack.get("battles") else []
+    battles = {x.get("id") for x in index or []}
+    regions = records("regions")
+    patches, add = b.get("patch", {}), b.get("add", {})
+    for rid in b.get("remove", []):
+        if rid not in ids and rid not in battles:
+            warnings.append(f"{w}: remove ссылается на несуществующий id {rid}")
+    all_polities = {i: {**p, **patches.get(i, {})} for i, p in polities.items()}
+    all_polities.update({p.get("id"): p for p in add.get("polities", [])})
+    all_places = dict(places)
+    all_places.update({p.get("id"): p for p in add.get("places", [])})
+    routes = records("routes")
+    for pid, patch in patches.items():
+        where = f"{w} patch {pid}"
+        if pid in battles:
+            err(where, "схемы сражений не правятся, их можно только убрать")
+            continue
+        if pid not in ids:
+            warnings.append(f"{w}: patch ссылается на несуществующий id {pid}")
+        if pid in routes:
+            check_route({**routes[pid], **patch}, where)
+        elif pid in places:
+            check_place({**places[pid], **patch}, where)
+        elif pid in regions:
+            check_region({**regions[pid], **patch}, where, all_polities, all_places)
+        else:
+            (check_polity if is_polity(patch) else check_event)(patch, where, partial=True)
+    for e in add.get("events", []):
+        check_event(e, f"{w} add {e.get('id', '?')}")
+    for p in add.get("polities", []):
+        check_polity(p, f"{w} add {p.get('id', '?')}")
+    for p in add.get("places", []):
+        check_place(p, f"{w} add {p.get('id', '?')}", prefix="alt-")
+    for r in add.get("regions", []):
+        check_region(r, f"{w} add {r.get('id', '?')}", all_polities, all_places, prefix="alt-")
+    for r in add.get("routes", []):
+        check_route(r, f"{w} add {r.get('id', '?')}", prefix="alt-")
+
+
 def check_file(path, ids, stats, refs):
     data = load(path)
     if data is None:
@@ -283,7 +378,10 @@ def check_file(path, ids, stats, refs):
         ids.add(o.get("id"))
         stats["sourced"] += "sources" in o
         kind = kind_of(o)
-        if kind == "regions":
+        if kind == "routes":
+            check_route(o, where)
+            stats["routes"] += 1
+        elif kind == "regions":
             check_region(o, where, *refs)
             stats["regions"] += 1
         elif kind == "places":
@@ -299,15 +397,22 @@ def check_file(path, ids, stats, refs):
 
 
 def main():
-    ids, stats = set(), {"events": 0, "polities": 0, "places": 0, "regions": 0, "sourced": 0, "by_region": {}}
+    ids, stats = set(), {"events": 0, "polities": 0, "places": 0, "regions": 0, "routes": 0, "sourced": 0, "by_region": {}}
     refs = (records("polities"), records("places"))
     args = sys.argv[1:]
     if args:
         for a in args:
             check_file(a, ids, stats, refs)
     else:
-        for kind in ("events", "polities", "places", "regions"):
-            for rel in pack["files"].get(kind, []):
+        files = dict(pack["files"])
+        if "routes" not in files:
+            misplaced = next((r["routes"] for r in pack["regions"] if "routes" in r), None)
+            if misplaced:
+                warnings.append("pack.json: список routes записан внутри региона, а не в files")
+                files["routes"] = misplaced
+                pack["files"]["routes"] = misplaced
+        for kind in ("events", "polities", "places", "regions", "routes"):
+            for rel in files.get(kind, []):
                 p = PACK / rel
                 if p.exists():
                     check_file(p, ids, stats, refs)
@@ -321,6 +426,13 @@ def main():
                     for l in o.get("links", []):
                         if l not in ids:
                             warnings.append(f"{o.get('id')}: ссылка на несуществующий id {l}")
+        for rel in pack["files"].get("routes", []):
+            p = PACK / rel
+            if p.exists():
+                for o in load(p) or []:
+                    for l in o.get("links", []):
+                        if l not in ids:
+                            err(f"{pathlib.Path(rel).name} {o.get('id')}", f"links: нет записи {l}")
         # таблица связей «название в срезе границ → держава»
         mfile = PACK / pack.get("borders", {}).get("match", "borders/match.json")
         if pack.get("borders") and mfile.exists():
@@ -335,27 +447,13 @@ def main():
                 b = load(bdir / rel)
                 if not b:
                     continue
-                w = f"ветка {rel}"
-                for k in ("id", "title", "divergence"):
-                    if k not in b:
-                        err(w, f"нет поля {k}")
-                for rid in b.get("remove", []):
-                    if rid not in ids:
-                        warnings.append(f"{w}: remove ссылается на несуществующий id {rid}")
-                for pid, patch in b.get("patch", {}).items():
-                    if pid not in ids:
-                        warnings.append(f"{w}: patch ссылается на несуществующий id {pid}")
-                    (check_polity if is_polity(patch) else check_event)(patch, f"{w} patch {pid}", partial=True)
-                for e in b.get("add", {}).get("events", []):
-                    check_event(e, f"{w} add {e.get('id', '?')}")
-                for p in b.get("add", {}).get("polities", []):
-                    check_polity(p, f"{w} add {p.get('id', '?')}")
+                check_branch(b, f"ветка {rel}", ids, *refs)
     for w in warnings:
         print("предупреждение:", w)
     for e in errors:
         print("ОШИБКА:", e)
-    print(f"событий: {stats['events']}, держав: {stats['polities']}, городов: {stats['places']}, областей: {stats['regions']}, по регионам: {stats['by_region']}")
-    print(f"записей с источниками: {stats['sourced']} из {stats['events'] + stats['polities'] + stats['places'] + stats['regions']}")
+    print(f"событий: {stats['events']}, держав: {stats['polities']}, городов: {stats['places']}, областей: {stats['regions']}, путей: {stats['routes']}, по регионам: {stats['by_region']}")
+    print(f"записей с источниками: {stats['sourced']} из {stats['events'] + stats['polities'] + stats['places'] + stats['regions'] + stats['routes']}")
     print("ошибок:", len(errors), "предупреждений:", len(warnings))
     sys.exit(1 if errors else 0)
 

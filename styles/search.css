@@ -1,0 +1,41 @@
+/* Поиск в шапке. Цвета — из переменных app.css, поэтому темы работают сами. */
+/* место в шапке постоянное: поле при фокусе расширяется влево поверх соседей и не двигает их */
+.search { position: relative; flex: 0 1 200px; min-width: 110px; height: 30px; }
+.search-input {
+  position: absolute; right: 0; top: 0; z-index: 2; width: 100%; height: 100%;
+  background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; color: var(--ink);
+  transition: width .15s;
+}
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus { width: max(100%, 300px); }
+
+.search-pop {
+  position: fixed; z-index: 40; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow);
+}
+.search-list { list-style: none; margin: 0; padding: 4px; }
+.search-item { display: flex; gap: 9px; align-items: flex-start; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.search-item[aria-selected="true"] { background: var(--line-soft); box-shadow: inset 2px 0 0 var(--accent); }
+.search-dot { flex: none; width: 9px; height: 9px; margin-top: 5px; border-radius: 50%; background: var(--c); }
+.search-dot-year { background: none; color: var(--accent); margin-top: 0; line-height: 20px; }
+.search-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.search-title { font: 600 14px/1.4 var(--serif); }
+.search-sub, .search-text { font-size: 12px; color: var(--muted); }
+.search-text { font-family: var(--serif); font-size: 12.5px; }
+.search-meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.search-kind { font-size: 11px; font-variant: small-caps; letter-spacing: .04em; }
+.search-item mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 2px; }
+.search-empty { margin: 0; padding: 10px 12px; color: var(--muted); }
+
+/* ветка: отменённое зачёркнуто, добавленное — ромб цвета ветки */
+.search-item.st-removed .search-title { text-decoration: line-through; color: var(--muted); }
+.search-item.st-added .search-dot { background: var(--branch); border-radius: 1px; transform: rotate(45deg); }
+
+/* только для программ чтения с экрана */
+.search-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 900px) {
+  /* шапка переносится: поле занимает свободное место в своей строке и не раздвигается */
+  .search { flex: 1 1 130px; }
+  .search-input:focus { width: 100%; }
+}

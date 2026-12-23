@@ -39,6 +39,43 @@ export function validRegion(r) {
       && r.stages.every((s) => isNum(s.from) && Array.isArray(s.seeds) && s.seeds.length > 0 && s.seeds.every(isPoint))));
 }
 
+// Виды путей: как называются, значок и тема, к фильтру которой путь относится.
+export const ROUTE_KINDS = {
+  campaign: { title: 'Военный поход', glyph: '⚔', cat: 'war' },
+  voyage: { title: 'Плавание', glyph: '⛵', cat: 'exploration' },
+  migration: { title: 'Переселение', glyph: '⇶', cat: 'exploration' },
+  trade: { title: 'Торговый путь', glyph: '⇄', cat: 'economy' },
+};
+
+const rawLines = (r) => (Array.isArray(r.paths) ? r.paths : [r.path]);
+
+export function validRoute(r) {
+  return r && typeof r.id === 'string' && typeof r.title === 'string' && Object.hasOwn(ROUTE_KINDS, r.kind)
+    && isNum(r.start) && isNum(r.end) && r.start <= r.end && rawLines(r).length > 0
+    && rawLines(r).every((l) => Array.isArray(l) && l.length >= 2 && l.every((p) => p && isPoint(p.at)));
+}
+
+// Точки пути в едином виде [[{at, year, label, dated}]]: dated — год записан в данных, а не посчитан.
+// Если ветка сдвинула годы пути, годы точек растягиваются вместе с ним.
+export function routeLines(r) {
+  const o = r._orig;
+  const moved = o && o.path === r.path && o.paths === r.paths && (o.start !== r.start || o.end !== r.end);
+  const scale = (v) => (moved ? Math.round(r.start + ((v - o.start) * (r.end - r.start)) / (o.end - o.start || 1)) : v);
+  return rawLines(r).map((line) => {
+    const pts = line.map((p) => ({ at: p.at, label: p.label || '', dated: isNum(p.year), year: isNum(p.year) ? scale(p.year) : null }));
+    const last = pts.length - 1;
+    if (pts[0].year === null) pts[0].year = r.start;
+    if (pts[last].year === null) pts[last].year = r.end;
+    for (let i = 1, a = 0; i <= last; i++) {
+      if (pts[i].year === null) continue;
+      pts[i].year = Math.max(pts[i].year, pts[a].year); // годы не убывают
+      for (let j = a + 1; j < i; j++) pts[j].year = Math.round(pts[a].year + ((pts[i].year - pts[a].year) * (j - a)) / (i - a));
+      a = i;
+    }
+    return pts;
+  });
+}
+
 // Пакет = pack.json + файлы событий и держав рядом с ним. Отсутствующий или битый файл не роняет сайт.
 export async function loadPack(url) {
   const pack = await loadJSON(url);
@@ -54,21 +91,23 @@ export async function loadPack(url) {
     if (good.length !== all.length) problems.push(`пропущено записей с ошибками: ${all.length - good.length}`);
     return good;
   };
-  // списки городов, областей и сражений необязательны
-  const [events, polities, places, allRegions, index] = await Promise.all([
+  // списки городов, областей, путей и сражений необязательны
+  const [events, polities, places, allRegions, index, routes] = await Promise.all([
     grab(pack.files.events, validEvent),
     grab(pack.files.polities, validPolity),
     grab(pack.files.places || [], validPlace),
     grab(pack.files.regions || [], validRegion),
     pack.battles ? loadJSON(base + pack.battles).catch(() => []) : [],
+    grab(pack.files.routes || [], validRoute),
   ]);
+  for (const r of routes) r.lines = routeLines(r);
   // город без end существует до конца шкалы; open — чтобы не выдавать это за год гибели
   for (const p of places) if (!isNum(p.end)) { p.end = pack.timeline.max; p.open = true; }
   const parents = new Set(polities.map((p) => p.id));
   const regions = allRegions.filter((r) => parents.has(r.parent));
   if (regions.length !== allRegions.length) problems.push(`областей без державы: ${allRegions.length - regions.length}`);
   const battles = (Array.isArray(index) ? index : []).filter((b) => b && typeof b.id === 'string' && isNum(b.lon) && isNum(b.lat));
-  return { pack, events, polities, places, regions, battles, problems };
+  return { pack, events, polities, places, regions, routes, battles, problems };
 }
 
 // Расстояние в годах от года y до события (0, если событие в этот год идёт).

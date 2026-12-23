@@ -15,6 +15,8 @@
   --grat: #c9d6d4;
   --river: #7fa9ba;
   --neutral: #e6dcc6;
+  /* пути: поход — цвет темы «войны», плавание, переселение, торговля */
+  --rt-campaign: #b23a2e; --rt-voyage: #17708c; --rt-migration: #7d4f9e; --rt-trade: #4c7d22;
   --lane-a: #f7f3e9;
   --lane-b: #efe9db;
   --shadow: 0 6px 24px rgba(60, 45, 20, .16);
@@ -39,6 +41,7 @@
   --grat: #1d252c;
   --river: #4f7d95;
   --neutral: #3a4049;
+  --rt-campaign: #ee7c68; --rt-voyage: #5cc4e2; --rt-migration: #c29ae6; --rt-trade: #9ccf6e;
   --lane-a: #1c2026;
   --lane-b: #20252c;
   --shadow: 0 6px 24px rgba(0, 0, 0, .5);
@@ -50,6 +53,7 @@
     --line: #343a43; --line-soft: #2a2f37; --accent: #e0705c; --accent-ink: #1a1210;
     --ocean: #10151a; --land: #2a2f36; --coast: #5b626c; --grat: #1d252c; --neutral: #3a4049; --river: #4f7d95;
     --lane-a: #1c2026; --lane-b: #20252c; --shadow: 0 6px 24px rgba(0, 0, 0, .5);
+    --rt-campaign: #ee7c68; --rt-voyage: #5cc4e2; --rt-migration: #c29ae6; --rt-trade: #9ccf6e;
     color-scheme: dark;
   }
 }
@@ -136,6 +140,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; min-height: 0
 .reg-cell { fill: var(--ink); fill-opacity: 0; cursor: pointer; transition: fill-opacity .15s; }
 .reg-cell:hover { fill-opacity: .13; }
 .reg-cell.on { fill: var(--accent); fill-opacity: .08; }
+.reg-cell.pass:not(.on):not(.st-added):not(.st-removed):hover { fill-opacity: 0; }
 .reg-edge { fill: none; stroke: var(--ink); stroke-opacity: .6; stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; pointer-events: none; }
 .reg-label { font: 600 11.5px var(--serif); font-variant: small-caps; letter-spacing: .06em; text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 .reg-label.on { fill: var(--accent); font-size: 13px; }
@@ -149,7 +154,46 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; min-height: 0
 .place:hover text { fill: var(--accent); }
 .place.out { opacity: .4; }
 .place.on .mark { stroke: var(--accent); stroke-width: 2.5; }
+/* города и области в ветке: отменённое — бледно и пунктиром, новое — цветом ветки, изменённое — с его обводкой */
+.place.st-removed { opacity: .55; }
+.place.st-removed .mark { fill: var(--land); stroke: var(--ink); stroke-dasharray: 2 1.5; }
+.place.st-removed text { text-decoration: line-through; fill: var(--muted); }
+.place.st-added .mark { fill: var(--branch); stroke: var(--ink); }
+.place.st-added text { fill: color-mix(in srgb, var(--branch) 75%, var(--ink)); }
+.place.st-changed .mark { stroke: var(--branch); stroke-width: 2.5; }
+.reg-cell.st-removed { fill: var(--paper); fill-opacity: .5; stroke: var(--muted); stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+.reg-cell.st-added { fill: var(--branch); fill-opacity: .22; stroke: var(--branch); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.reg-cell.st-changed { stroke: var(--branch); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.reg-cell.st-added:hover { fill-opacity: .34; }
+.reg-label.st-removed { text-decoration: line-through; opacity: .6; }
+.reg-label.st-added { fill: color-mix(in srgb, var(--branch) 75%, var(--ink)); }
 .pol-label.st-removed { text-decoration: line-through; opacity: .6; }
+
+/* пути: вид различается и без цвета — сплошная, штриховая, широкая полоса, точки */
+.k-campaign { --rt: var(--rt-campaign); }
+.k-voyage { --rt: var(--rt-voyage); }
+.k-migration { --rt: var(--rt-migration); }
+.k-trade { --rt: var(--rt-trade); }
+.routes .st-added, .route-marks .st-added { --rt: var(--branch); }
+.route path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.route .under { stroke: none; }
+.route .line { stroke: var(--rt); stroke-width: 2; pointer-events: none; }
+.route.k-voyage .line { stroke-width: 1.7; stroke-dasharray: 7 4; stroke-linecap: butt; }
+.route.k-migration .line { stroke-width: 9; stroke-opacity: .32; }
+.route.k-trade .line { stroke-width: 3; stroke-dasharray: .1 6; }
+.route.selected .line { stroke-width: 3.4; }
+.route.k-migration.selected .line { stroke-width: 12; stroke-opacity: .5; }
+.route.k-trade.selected .line { stroke-width: 5; stroke-dasharray: .1 7; }
+.route.selected:not(.k-migration) .under, .route.st-changed .under { stroke: var(--land); stroke-width: 6.5; stroke-opacity: .85; }
+.route.st-changed .under { stroke: var(--branch); stroke-opacity: .45; }
+.route .hit { stroke: transparent; stroke-width: 12; pointer-events: stroke; cursor: pointer; }
+.routes .head { fill: var(--rt); stroke: var(--land); stroke-width: .8; cursor: pointer; }
+.routes .st-removed, .route-marks .st-removed { filter: opacity(.4); }
+.route-dot { fill: var(--land); stroke: var(--rt); stroke-width: 1.4; pointer-events: none; }
+.route-label { font: italic 600 11.5px var(--sans); fill: color-mix(in srgb, var(--rt) 75%, var(--ink)); paint-order: stroke; stroke: var(--land); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.route-label.point { font: 10.5px var(--sans); fill: var(--ink); }
+.route-label.name.selected { font-size: 12.5px; font-style: normal; }
+.route-label.st-removed { text-decoration: line-through; }
 
 .ev { cursor: pointer; }
 .ev .dot { fill: var(--c); stroke: var(--land); stroke-width: 1.3; }
@@ -216,6 +260,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; min-height: 0
 .ev-row.st-added .tt::after { content: " ◆"; color: var(--branch); }
 .ev-row.st-changed .tt::after { content: " ✎"; color: var(--branch); }
 .evlist.ctx .ev-row { opacity: .8; }
+.ev-row .why { grid-column: 3; font-size: 12px; color: var(--muted); }
 .empty, .more { color: var(--muted); font-size: 12.5px; margin: 2px 0 4px; }
 .card .back { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 6px 0; }
 .card .back:hover { color: var(--ink); }
@@ -229,8 +274,12 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; min-height: 0
 .names li.on { border-left-color: var(--accent); color: var(--ink); }
 .names li:hover, .battles button:hover { background: color-mix(in srgb, var(--c) 14%, transparent); }
 .names span { font-size: 12.5px; }
+.routes-here small { color: var(--muted); white-space: nowrap; }
+.route-card .names li:not([data-jump]) { cursor: default; }
 .battles button { display: grid; grid-template-columns: 86px 1fr; width: 100%; border: 0; background: none; padding: 2px 4px; border-radius: 4px; text-align: left; cursor: pointer; }
 .battles .yr { text-align: right; padding-right: 8px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.battles .st-removed .tt { text-decoration: line-through; }
+.battles .st-removed small { color: var(--muted); }
 .kicker { color: color-mix(in srgb, var(--c) 75%, var(--ink)); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; margin-top: 4px; }
 .card h2 { font: 600 23px/1.2 var(--serif); margin: 4px 0 4px; }
 .when { color: var(--muted); }
@@ -329,13 +378,50 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; min-height: 0
 .prop-text { font: 14px/1.45 var(--serif); }
 .prop-why { color: var(--muted); font-size: 12.5px; }
 
-@media (max-width: 900px) {
-  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr); }
-  .panel { border-left: 0; border-top: 1px solid var(--line); }
-  .brand { font-size: 15px; }
-  .topbar { flex-wrap: wrap; gap: 6px 10px; }
-  .branchbar { padding-left: 0; border-left: 0; }
+/* ——— узкие окна ——— */
+/* чтобы шапка с открытой веткой помещалась в строку, подписи части кнопок сокращаются до значков (название — в подсказке) */
+@media (max-width: 1699px) {
+  .branchbar .field-inline { font-size: 0; gap: 0; } /* остаётся сам список */
+  .branchbar select { font-size: 14px; }
+  #btn-table, #btn-battles, #btn-ai { font-size: 0; }
+  #btn-table::before { content: "▦"; font-size: 14px; }
+  #btn-battles::before { content: "⚔\FE0E"; font-size: 14px; }
+  #btn-ai::before { content: "✦ ИИ"; font-size: 14px; }
+}
+@media (min-width: 1400px) and (max-width: 1699px) {
+  .branchbar { flex-wrap: nowrap; } /* сначала сжимается поле поиска */
+  /* пока ветка не выбрана, места хватает — кнопки остаются с подписями */
+  .branchbar:not(:has(#view-mode:not([hidden]))) :is(#btn-table, #btn-battles, #btn-ai) { font-size: inherit; }
+  .branchbar:not(:has(#view-mode:not([hidden]))) :is(#btn-table, #btn-battles, #btn-ai)::before { content: none; }
+}
+@media (max-width: 1399px) {
+  .topbar { flex-wrap: wrap; gap: 6px 8px; padding: 6px 10px; }
+  .brand, .branchbar .field-inline { font-size: 0; gap: 0; } /* остаются значок и сам список */
+  .branchbar { gap: 6px; padding-left: 8px; }
+  .branchbar select { font-size: 14px; }
+  #branch-select { max-width: 210px; }
+  .topbar .branchbar .btn, .seg button { padding-left: 8px; padding-right: 8px; }
   /* фильтры — в одну прокручиваемую строку, чтобы не закрывать карту */
-  .chips, .map-tools-row { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .chips, .map-tools-row { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
   .chip, .map-tools-row > * { flex: none; }
+}
+@media (max-width: 1150px) {
+  main { grid-template-columns: minmax(0, 1fr) 340px; }
+  .controls { gap: 8px; }
+  #branch-select { max-width: 170px; }
+  .topbar > .spacer { display: none; }
+  .topbar > .search { flex: 1 1 110px; max-width: 280px; margin-left: auto; }
+  .tl-axis text { font-size: 9.5px; } /* деления тесные */
+}
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .panel { border-left: 0; border-top: 1px solid var(--line); }
+  /* всё в шапке переносится одним потоком: две строки вместо трёх, значок сайта скрыт */
+  .brand { display: none; }
+  .branchbar { display: contents; }
+  .topbar > .search { max-width: none; }
+  .p-head { padding: 6px 16px; }
+  .p-year { font-size: 24px; display: inline-block; margin-right: 8px; }
+  .p-sub { display: inline-block; }
+  .p-head .p-alt, .p-head .tabs { margin-top: 4px; }
 }

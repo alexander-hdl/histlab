@@ -9,7 +9,10 @@
     "end": -2300,
     "rank": 2,
     "text": "Неолитический город с плотинами в низовьях Янцзы.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Archaeological_ruins_of_Liangzhu_City"
+    ]
   },
   {
     "id": "pl-erlitou",
@@ -21,7 +24,10 @@
     "end": -1500,
     "rank": 3,
     "text": "Ранний дворцовый город бронзового века, который часто связывают с династией Ся.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Erlitou_culture"
+    ]
   },
   {
     "id": "pl-yinxu",
@@ -33,7 +39,10 @@
     "end": -1046,
     "rank": 2,
     "text": "Поздняя столица Шан, где найдены гадательные кости с письменами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Yinxu"
+    ]
   },
   {
     "id": "pl-qufu",
@@ -44,7 +53,11 @@
     "start": -1040,
     "rank": 3,
     "text": "Столица царства Лу и родина Конфуция.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lu_(state)",
+      "https://en.wikipedia.org/wiki/Qufu"
+    ]
   },
   {
     "id": "pl-luoyang",
@@ -65,7 +78,11 @@
     "start": -1040,
     "rank": 1,
     "text": "Столица многих китайских династий.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Luoyang",
+      "https://ru.wikipedia.org/wiki/Лоян"
+    ]
   },
   {
     "id": "pl-xianyang",
@@ -76,7 +93,10 @@
     "start": -350,
     "end": -206,
     "rank": 2,
-    "text": "Столица Цинь и первой китайской империи."
+    "text": "Столица Цинь и первой китайской империи.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Xianyang"
+    ]
   },
   {
     "id": "pl-changan",
@@ -96,7 +116,11 @@
     "region": "eastasia",
     "start": -202,
     "rank": 1,
-    "text": "Столица Хань и Тан, начало Шёлкового пути."
+    "text": "Столица Хань и Тан, начало Шёлкового пути.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chang'an",
+      "https://ru.wikipedia.org/wiki/Сиань"
+    ]
   },
   {
     "id": "pl-beijing",
@@ -145,7 +169,11 @@
     "start": -1045,
     "rank": 1,
     "text": "Северная столица Китая при Юань, Мин, Цин и в КНР.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nanjing_(Liao_dynasty)",
+      "https://ru.wikipedia.org/wiki/Пекин"
+    ]
   },
   {
     "id": "pl-nanjing",
@@ -174,7 +202,11 @@
     "start": -333,
     "rank": 2,
     "text": "Южная столица Китая, столица ранней Мин и Китайской Республики.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Нанкин",
+      "https://en.wikipedia.org/wiki/Nanjing"
+    ]
   },
   {
     "id": "pl-kaifeng",
@@ -199,7 +231,11 @@
     "start": -364,
     "rank": 2,
     "text": "Столица Северной Сун, крупный торговый город XI века.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Кайфын",
+      "https://en.wikipedia.org/wiki/Kaifeng"
+    ]
   },
   {
     "id": "pl-hangzhou",
@@ -228,7 +264,11 @@
     "start": -222,
     "rank": 2,
     "text": "Столица Южной Сун на южном конце Великого канала.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hangzhou",
+      "https://ru.wikipedia.org/wiki/Ханчжоу"
+    ]
   },
   {
     "id": "pl-guangzhou",
@@ -248,7 +288,10 @@
     "region": "eastasia",
     "start": -214,
     "rank": 2,
-    "text": "Главный южный порт Китая."
+    "text": "Главный южный порт Китая.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Guangzhou"
+    ]
   },
   {
     "id": "pl-chengdu",
@@ -259,7 +302,10 @@
     "start": -311,
     "rank": 3,
     "text": "Главный город Сычуани.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chengdu"
+    ]
   },
   {
     "id": "pl-dunhuang",
@@ -269,7 +315,10 @@
     "region": "eastasia",
     "start": -111,
     "rank": 3,
-    "text": "Оазис на Шёлковом пути рядом с пещерными храмами Могао."
+    "text": "Оазис на Шёлковом пути рядом с пещерными храмами Могао.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Дуньхуан"
+    ]
   },
   {
     "id": "pl-wuhan",
@@ -289,7 +338,11 @@
     "region": "eastasia",
     "start": 223,
     "rank": 3,
-    "text": "Узел на Янцзы; здесь в 1911 году началась Синьхайская революция."
+    "text": "Узел на Янцзы; здесь в 1911 году началась Синьхайская революция.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Ухань",
+      "https://en.wikipedia.org/wiki/Wuhan"
+    ]
   },
   {
     "id": "pl-shanghai",
@@ -300,7 +353,10 @@
     "start": 1074,
     "rank": 2,
     "text": "Портовый городок, после 1842 года крупнейший торговый город Китая.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shanghai"
+    ]
   },
   {
     "id": "pl-hongkong",
@@ -310,7 +366,10 @@
     "region": "eastasia",
     "start": 1842,
     "rank": 3,
-    "text": "Британская колония, ставшая финансовым центром Азии."
+    "text": "Британская колония, ставшая финансовым центром Азии.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Гонконг"
+    ]
   },
   {
     "id": "pl-lhasa",
@@ -321,7 +380,11 @@
     "start": 633,
     "rank": 2,
     "text": "Столица Тибета и резиденция далай-лам.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gyama_Palace",
+      "https://en.wikipedia.org/wiki/Lhasa"
+    ]
   },
   {
     "id": "pl-karakorum",
@@ -333,7 +396,10 @@
     "end": 1388,
     "rank": 2,
     "text": "Столица Монгольской империи.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Karakorum"
+    ]
   },
   {
     "id": "pl-urga",
@@ -353,7 +419,10 @@
     "region": "eastasia",
     "start": 1639,
     "rank": 3,
-    "text": "Кочевой монастырь, ставший столицей Монголии."
+    "text": "Кочевой монастырь, ставший столицей Монголии.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Улан-Батор"
+    ]
   },
   {
     "id": "pl-pyongyang",
@@ -361,9 +430,14 @@
     "lon": 125.75,
     "lat": 39.03,
     "region": "eastasia",
-    "start": 427,
+    "start": -108,
     "rank": 2,
-    "text": "Столица Когурё, с 1948 года столица КНДР."
+    "text": "Центр ханьского округа Лолан, с 427 года столица Когурё, с 1948 года столица КНДР.",
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lelang_Commandery",
+      "https://en.wikipedia.org/wiki/Pyongyang"
+    ]
   },
   {
     "id": "pl-gyeongju",
@@ -384,7 +458,11 @@
     "start": -57,
     "rank": 3,
     "text": "Столица государства Силла.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/History_of_Gyeongju",
+      "https://ko.wikipedia.org/wiki/경주시"
+    ]
   },
   {
     "id": "pl-kaesong",
@@ -394,12 +472,19 @@
     "region": "eastasia",
     "start": 919,
     "rank": 3,
-    "text": "Столица Корё."
+    "text": "Столица Корё.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kaesong"
+    ]
   },
   {
     "id": "pl-seoul",
     "name": "Сеул",
     "names": [
+      {
+        "from": -18,
+        "name": "Вирёсон"
+      },
       {
         "from": 757,
         "name": "Ханян"
@@ -420,10 +505,14 @@
     "lon": 126.98,
     "lat": 37.57,
     "region": "eastasia",
-    "start": 757,
+    "start": -18,
     "rank": 2,
-    "text": "Столица Чосона и Республики Корея.",
-    "approx": true
+    "text": "Вирёсон на этом месте был ранней столицей Пэкче; позже Сеул стал столицей Чосона и Республики Корея.",
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/History_of_Seoul",
+      "https://ko.wikipedia.org/wiki/서울특별시의_역사"
+    ]
   },
   {
     "id": "pl-nara",
@@ -443,7 +532,10 @@
     "region": "eastasia",
     "start": 710,
     "rank": 3,
-    "text": "Первая долговременная столица Японии и центр буддизма."
+    "text": "Первая долговременная столица Японии и центр буддизма.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Нара_(город)"
+    ]
   },
   {
     "id": "pl-kyoto",
@@ -463,7 +555,10 @@
     "region": "eastasia",
     "start": 794,
     "rank": 2,
-    "text": "Резиденция японских императоров более тысячи лет."
+    "text": "Резиденция японских императоров более тысячи лет.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kyoto"
+    ]
   },
   {
     "id": "pl-osaka",
@@ -484,7 +579,10 @@
     "start": 645,
     "rank": 2,
     "text": "Древняя гавань, позже торговая столица Японии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Osaka"
+    ]
   },
   {
     "id": "pl-tokyo",
@@ -504,7 +602,10 @@
     "region": "eastasia",
     "start": 1457,
     "rank": 1,
-    "text": "Замковый город сёгунов Токугава, затем столица Японии."
+    "text": "Замковый город сёгунов Токугава, затем столица Японии.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tokyo"
+    ]
   },
   {
     "id": "pl-nagasaki",
@@ -514,7 +615,10 @@
     "region": "eastasia",
     "start": 1571,
     "rank": 3,
-    "text": "Порт, через который Япония торговала с Европой в эпоху изоляции; разрушен атомной бомбой в 1945 году."
+    "text": "Порт, через который Япония торговала с Европой в эпоху изоляции; разрушен атомной бомбой в 1945 году.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Нагасаки"
+    ]
   },
   {
     "id": "pl-hiroshima",
@@ -524,6 +628,9 @@
     "region": "eastasia",
     "start": 1589,
     "rank": 3,
-    "text": "Замковый город; в 1945 году на него сброшена первая атомная бомба."
+    "text": "Замковый город; в 1945 году на него сброшена первая атомная бомба.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Хиросима"
+    ]
   }
 ]

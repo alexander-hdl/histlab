@@ -13,7 +13,10 @@
       ]
     ],
     "text": "Тропический север с богатейшей наскальной живописью.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Prehistory_of_Australia"
+    ]
   },
   {
     "id": "rg-aboriginal-kimberley",
@@ -29,7 +32,10 @@
       ]
     ],
     "text": "Северо-запад с образами ванджина.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Prehistory_of_Australia"
+    ]
   },
   {
     "id": "rg-aboriginal-pilbara",
@@ -45,7 +51,10 @@
       ]
     ],
     "text": "Сухой запад с тысячами петроглифов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Murujuga"
+    ]
   },
   {
     "id": "rg-aboriginal-desert",
@@ -65,7 +74,11 @@
       ]
     ],
     "text": "Обширные пустыни с подвижными группами, связанными сетью родства и обряда.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Western_Desert_cultural_bloc",
+      "https://en.wikipedia.org/wiki/Prehistory_of_Australia"
+    ]
   },
   {
     "id": "rg-aboriginal-southwest",
@@ -169,7 +182,10 @@
       ]
     ],
     "text": "Северная оконечность, земли нгапухи и соседей.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Māori_history"
+    ]
   },
   {
     "id": "rg-maori-tainui",
@@ -185,7 +201,10 @@
       ]
     ],
     "text": "Земли потомков экипажа каноэ «Таинуи».",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Māori_history"
+    ]
   },
   {
     "id": "rg-maori-arawa",
@@ -201,7 +220,10 @@
       ]
     ],
     "text": "Залив Пленти и вулканическое плато.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Māori_history"
+    ]
   },
   {
     "id": "rg-maori-tairawhiti",
@@ -221,7 +243,10 @@
       ]
     ],
     "text": "Восточное побережье Северного острова.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Māori_history"
+    ]
   },
   {
     "id": "rg-maori-taranaki",
@@ -237,7 +262,10 @@
       ]
     ],
     "text": "Земли вокруг горы Таранаки.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Māori_history"
+    ]
   },
   {
     "id": "rg-maori-south-north",
@@ -253,7 +281,10 @@
       ]
     ],
     "text": "Южная оконечность Северного острова.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Māori_history"
+    ]
   },
   {
     "id": "rg-maori-waipounamu",
@@ -273,7 +304,10 @@
       ]
     ],
     "text": "Южный остров, источник нефрита; позднее главным народом здесь стали нгаи-таху.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Māori_history"
+    ]
   },
   {
     "id": "rg-hawaii-hawaii",
@@ -288,7 +322,10 @@
         19.6
       ]
     ],
-    "text": "Самый большой остров, родина Камеамеа I."
+    "text": "Самый большой остров, родина Камеамеа I.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hawaiian_Kingdom"
+    ]
   },
   {
     "id": "rg-hawaii-maui",
@@ -307,7 +344,10 @@
         21.1
       ]
     ],
-    "text": "Мауи с Молокаи и Ланаи."
+    "text": "Мауи с Молокаи и Ланаи.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hawaiian_Kingdom"
+    ]
   },
   {
     "id": "rg-hawaii-oahu",
@@ -322,7 +362,10 @@
         21.45
       ]
     ],
-    "text": "Остров с Гонолулу, завоёванный в 1795 году."
+    "text": "Остров с Гонолулу, завоёванный в 1795 году.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hawaiian_Kingdom"
+    ]
   },
   {
     "id": "rg-hawaii-kauai",
@@ -337,7 +380,10 @@
         22.05
       ]
     ],
-    "text": "Вошёл в королевство по соглашению 1810 года."
+    "text": "Вошёл в королевство по соглашению 1810 года.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hawaiian_Kingdom"
+    ]
   },
   {
     "id": "rg-tuitonga-tongatapu",
@@ -353,7 +399,10 @@
       ]
     ],
     "text": "Главный остров с резиденцией туи-тонга.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tuʻi_Tonga_Empire"
+    ]
   },
   {
     "id": "rg-tuitonga-haapai",
@@ -369,7 +418,10 @@
       ]
     ],
     "text": "Средняя группа островов Тонга.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tuʻi_Tonga_Empire"
+    ]
   },
   {
     "id": "rg-tuitonga-vavau",
@@ -385,7 +437,10 @@
       ]
     ],
     "text": "Северная группа островов Тонга.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tuʻi_Tonga_Empire"
+    ]
   },
   {
     "id": "rg-tuitonga-samoa",
@@ -401,7 +456,11 @@
       ]
     ],
     "text": "Под тонганской властью, пока самоанцы не изгнали пришельцев.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tuʻi_Tonga",
+      "https://en.wikipedia.org/wiki/Tuʻi_Tonga_Empire"
+    ]
   },
   {
     "id": "rg-tuitonga-lau",
@@ -417,7 +476,10 @@
       ]
     ],
     "text": "Восток Фиджи в тонганской сфере влияния.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Malietoa"
+    ]
   },
   {
     "id": "rg-tuitonga-uvea",
@@ -433,6 +495,10 @@
       ]
     ],
     "text": "Остров Уоллис, покорённый выходцами с Тонга.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tuʻi_Tonga_Empire",
+      "https://en.wikipedia.org/wiki/Wallis_Island"
+    ]
   }
 ]

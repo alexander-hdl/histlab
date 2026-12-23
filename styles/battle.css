@@ -69,6 +69,10 @@
 .bt-item-main { flex: 1 1 240px; display: flex; flex-direction: column; }
 .bt-item-main b { font-family: var(--serif); font-size: 16.5px; }
 .bt-item-main small, .bt-item-sides { color: var(--muted); font-size: 12.5px; }
+.bt-item.bt-gone { border-style: dashed; border-left-style: dashed; opacity: .75; }
+.bt-gone b, .bt-gone .bt-item-sides { text-decoration: line-through; }
+.bt-item-main .bt-gone-note { color: var(--ink); font-weight: 600; }
+.bt-root .bt-branch { padding: 6px 16px; font-size: 13.5px; border-left: 5px solid var(--branch); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--branch) 14%, var(--panel)); }
 .bt-empty, .bt-error { text-align: center; color: var(--muted); }
 .bt-root .bt-error { color: var(--accent); margin-bottom: 12px; }
 

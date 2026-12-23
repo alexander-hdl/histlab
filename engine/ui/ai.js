@@ -5,7 +5,7 @@ import { fmtYear } from '../core/time.js';
 import { esc, htmlDialog } from './dom.js';
 
 const LS_KEY = 'histlab.ai';
-const TYPE = { remove: 'не произошло', patch: 'изменилось', event: 'новое событие', polity: 'новая держава' };
+const TYPE = { remove: 'не произошло', patch: 'изменилось', event: 'новое событие', polity: 'новая держава', place: 'новый город' };
 // Ключи хранятся отдельно для каждого поставщика, чтобы ключ одного сервиса не ушёл другому.
 let sessionKeys = {}; // ключи, которые пользователь не просил запоминать, живут только до закрытия вкладки
 
@@ -174,7 +174,8 @@ export class AiAssistant {
       <span class="prop-body"><span class="prop-head"><b>${esc(fmtYear(it.year))}</b> · <em>${TYPE[it.type]}</em> · ${esc(it.label)}</span>
       ${it.event ? `<span class="prop-text">${esc(it.event.text)}</span>` : ''}
       ${it.polity ? `<span class="prop-text">${esc(it.polity.text)}</span>` : ''}
-      ${it.changes ? `<span class="prop-text">${esc(Object.entries(it.changes).map(([k, v]) => `${k}: ${v}`).join('; '))}</span>` : ''}
+      ${it.place ? `<span class="prop-text">${esc(it.place.text)}</span>` : ''}
+      ${it.changes ? `<span class="prop-text">${esc(Object.entries(it.changes).filter(([k]) => k !== 'names').map(([k, v]) => `${k}: ${v}`).join('; '))}</span>` : ''}
       ${it.why ? `<span class="prop-why">Почему: ${esc(it.why)}</span>` : ''}</span></label>`).join('');
     return `<div class="proposal">
       <h4>Предложение модели</h4>
@@ -191,6 +192,7 @@ export class AiAssistant {
       else if (it.type === 'patch') b.patchItem(br, it.orig._orig || it.orig, it.changes);
       else if (it.type === 'event') b.addItem(br, 'event', it.event);
       else if (it.type === 'polity') b.addItem(br, 'polity', it.polity);
+      else if (it.type === 'place') b.addItem(br, 'place', it.place);
     }
     if (items.length) this.ctx.store.set({ viewMode: 'diff', tab: 'changes', selected: null });
   }

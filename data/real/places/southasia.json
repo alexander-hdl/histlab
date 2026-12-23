@@ -5,11 +5,14 @@
     "lon": 72.87,
     "lat": 30.63,
     "region": "southasia",
-    "start": -3100,
+    "start": -3300,
     "end": -1300,
     "rank": 2,
     "text": "Один из главных городов Индской цивилизации.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Harappa"
+    ]
   },
   {
     "id": "pl-mohenjodaro",
@@ -18,10 +21,14 @@
     "lat": 27.33,
     "region": "southasia",
     "start": -2500,
-    "end": -1900,
+    "end": -1700,
     "rank": 1,
     "text": "Крупнейший город Индской цивилизации с регулярной планировкой и водостоками.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mohenjo-daro",
+      "https://ru.wikipedia.org/wiki/Мохенджо-Даро"
+    ]
   },
   {
     "id": "pl-lothal",
@@ -33,7 +40,10 @@
     "end": -1900,
     "rank": 3,
     "text": "Индский город в Гуджарате с бассейном, который считают доком.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lothal"
+    ]
   },
   {
     "id": "pl-dholavira",
@@ -45,7 +55,10 @@
     "end": -1500,
     "rank": 3,
     "text": "Индский город с системой водохранилищ.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dholavira"
+    ]
   },
   {
     "id": "pl-varanasi",
@@ -56,7 +69,10 @@
     "start": -800,
     "rank": 3,
     "text": "Священный город индуизма на Ганге.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Varanasi"
+    ]
   },
   {
     "id": "pl-taxila",
@@ -64,11 +80,14 @@
     "lon": 72.79,
     "lat": 33.75,
     "region": "southasia",
-    "start": -600,
+    "start": -1000,
     "end": 500,
     "rank": 2,
     "text": "Центр учёности Гандхары на путях из Индии в Среднюю Азию.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Taxila"
+    ]
   },
   {
     "id": "pl-pataliputra",
@@ -89,7 +108,11 @@
     "start": -490,
     "rank": 1,
     "text": "Столица Маурьев и Гуптов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pataliputra",
+      "https://ru.wikipedia.org/wiki/Патна"
+    ]
   },
   {
     "id": "pl-peshawar",
@@ -110,7 +133,10 @@
     "start": 100,
     "rank": 3,
     "text": "Столица кушан и ворота Хайберского прохода.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Peshawar"
+    ]
   },
   {
     "id": "pl-delhi",
@@ -121,7 +147,11 @@
     "start": 736,
     "rank": 1,
     "text": "Столица Делийского султаната, Моголов и независимой Индии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Дели",
+      "https://en.wikipedia.org/wiki/Delhi"
+    ]
   },
   {
     "id": "pl-agra",
@@ -132,7 +162,10 @@
     "start": 1504,
     "rank": 2,
     "text": "Столица Великих Моголов, город Тадж-Махала.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Agra"
+    ]
   },
   {
     "id": "pl-vijayanagara",
@@ -143,7 +176,11 @@
     "start": 1336,
     "end": 1565,
     "rank": 2,
-    "text": "Столица южноиндийской империи, разорённая после битвы при Таликоте."
+    "text": "Столица южноиндийской империи, разорённая после битвы при Таликоте.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Хампи",
+      "https://en.wikipedia.org/wiki/Vijayanagara"
+    ]
   },
   {
     "id": "pl-muziris",
@@ -155,7 +192,10 @@
     "end": 1341,
     "rank": 3,
     "text": "Порт перца, торговавший с Римом.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Muziris"
+    ]
   },
   {
     "id": "pl-calicut",
@@ -166,7 +206,10 @@
     "start": 1300,
     "rank": 3,
     "text": "Порт Малабара, куда в 1498 году прибыл Васко да Гама.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kozhikode"
+    ]
   },
   {
     "id": "pl-bombay",
@@ -187,7 +230,11 @@
     "start": 1668,
     "rank": 2,
     "text": "Островное владение, переданное Ост-Индской компании и ставшее главным портом Индии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Мумбаи",
+      "https://en.wikipedia.org/wiki/Mumbai"
+    ]
   },
   {
     "id": "pl-calcutta",
@@ -197,7 +244,11 @@
     "region": "southasia",
     "start": 1690,
     "rank": 2,
-    "text": "Столица Британской Индии до 1911 года."
+    "text": "Столица Британской Индии до 1911 года.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Калькутта",
+      "https://en.wikipedia.org/wiki/Kolkata"
+    ]
   },
   {
     "id": "pl-anuradhapura",
@@ -208,13 +259,16 @@
     "start": -380,
     "gaps": [
       [
-        1100,
-        1870
+        994,
+        1869
       ]
     ],
     "rank": 3,
     "text": "Древняя столица Ланки и буддийский центр.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Anuradhapura"
+    ]
   },
   {
     "id": "pl-pagan",
@@ -225,7 +279,11 @@
     "start": 850,
     "rank": 2,
     "text": "Столица первого бирманского царства с тысячами храмов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bagan",
+      "https://ru.wikipedia.org/wiki/Паган_(город)"
+    ]
   },
   {
     "id": "pl-ayutthaya",
@@ -233,9 +291,12 @@
     "lon": 100.57,
     "lat": 14.35,
     "region": "southasia",
-    "start": 1350,
+    "start": 1351,
     "rank": 2,
-    "text": "Столица Сиама, разрушенная бирманцами в 1767 году."
+    "text": "Столица Сиама, разрушенная бирманцами в 1767 году.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Phra_Nakhon_Si_Ayutthaya_(city)"
+    ]
   },
   {
     "id": "pl-bangkok",
@@ -245,7 +306,10 @@
     "region": "southasia",
     "start": 1782,
     "rank": 2,
-    "text": "Столица Сиама и Таиланда с основания династии Чакри."
+    "text": "Столица Сиама и Таиланда с основания династии Чакри.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bangkok"
+    ]
   },
   {
     "id": "pl-angkor",
@@ -257,14 +321,18 @@
     "end": 1431,
     "rank": 1,
     "text": "Столица Кхмерской империи, огромный город водохранилищ и храмов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Angkor",
+      "https://ru.wikipedia.org/wiki/Ангкор"
+    ]
   },
   {
     "id": "pl-hanoi",
     "name": "Ханой",
     "names": [
       {
-        "from": 600,
+        "from": 454,
         "name": "Тонгбинь"
       },
       {
@@ -279,10 +347,14 @@
     "lon": 105.85,
     "lat": 21.03,
     "region": "southasia",
-    "start": 600,
+    "start": 454,
     "rank": 2,
     "text": "Главный город северного Вьетнама.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hanoi",
+      "https://ru.wikipedia.org/wiki/Ханой"
+    ]
   },
   {
     "id": "pl-saigon",
@@ -293,7 +365,7 @@
         "name": "Зядинь"
       },
       {
-        "from": 1790,
+        "from": 1859,
         "name": "Сайгон"
       },
       {
@@ -307,7 +379,10 @@
     "start": 1698,
     "rank": 3,
     "text": "Главный город южного Вьетнама.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City"
+    ]
   },
   {
     "id": "pl-palembang",
@@ -317,7 +392,10 @@
     "region": "southasia",
     "start": 682,
     "rank": 3,
-    "text": "Центр морской державы Шривиджая."
+    "text": "Центр морской державы Шривиджая.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Palembang"
+    ]
   },
   {
     "id": "pl-trowulan",
@@ -326,10 +404,14 @@
     "lat": -7.56,
     "region": "southasia",
     "start": 1293,
-    "end": 1520,
+    "end": 1478,
     "rank": 2,
     "text": "Столица империи Маджапахит.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Trowulan",
+      "https://ru.wikipedia.org/wiki/Маджапахит"
+    ]
   },
   {
     "id": "pl-malacca",
@@ -340,7 +422,11 @@
     "start": 1400,
     "rank": 2,
     "text": "Ключевой порт пролива, захваченный португальцами в 1511 году.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Malacca_Sultanate",
+      "https://en.wikipedia.org/wiki/Malacca_City"
+    ]
   },
   {
     "id": "pl-singapore",
@@ -367,7 +453,11 @@
     ],
     "rank": 3,
     "text": "Средневековый порт, пришедший в упадок и заново основанный Раффлзом в 1819 году.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/History_of_Singapore",
+      "https://en.wikipedia.org/wiki/Kingdom_of_Singapura"
+    ]
   },
   {
     "id": "pl-jakarta",
@@ -396,7 +486,11 @@
     "start": 1200,
     "rank": 3,
     "text": "Яванский порт, столица Голландской Ост-Индии и Индонезии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sunda_Kelapa",
+      "https://en.wikipedia.org/wiki/Jakarta"
+    ]
   },
   {
     "id": "pl-manila",
@@ -407,6 +501,9 @@
     "start": 1500,
     "rank": 3,
     "text": "Порт на Лусоне, с 1571 года центр испанских Филиппин и манильских галеонов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Manila"
+    ]
   }
 ]

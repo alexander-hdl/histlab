@@ -16,7 +16,10 @@
         45
       ]
     ],
-    "text": "Ядро державы, долго не имевшее статуса провинции."
+    "text": "Ядро державы, долго не имевшее статуса провинции.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Roman_Italy"
+    ]
   },
   {
     "id": "rg-rome-gaul",
@@ -36,7 +39,11 @@
       ]
     ],
     "text": "Галльские провинции от Пиренеев до Рейна.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Roman_Gaul",
+      "https://en.wikipedia.org/wiki/Visigothic_Kingdom"
+    ]
   },
   {
     "id": "rg-rome-hispania",
@@ -44,7 +51,7 @@
     "name": "Испания",
     "kind": "провинция",
     "start": -27,
-    "end": 475,
+    "end": 472,
     "seeds": [
       [
         -4,
@@ -52,7 +59,10 @@
       ]
     ],
     "text": "Провинции Пиренейского полуострова, поставщики металлов и масла.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hispania"
+    ]
   },
   {
     "id": "rg-rome-africa",
@@ -71,7 +81,11 @@
         34
       ]
     ],
-    "text": "Североафриканские земли вокруг Карфагена; в 439 его взяли вандалы."
+    "text": "Североафриканские земли вокруг Карфагена; в 439 его взяли вандалы.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Africa_(Roman_province)",
+      "https://en.wikipedia.org/wiki/Vandal_Kingdom"
+    ]
   },
   {
     "id": "rg-rome-britannia",
@@ -87,7 +101,10 @@
       ]
     ],
     "text": "Завоёвана при Клавдии; около 410 года римская власть её покинула.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Roman_Britain"
+    ]
   },
   {
     "id": "rg-rome-illyricum",
@@ -107,7 +124,10 @@
       ]
     ],
     "text": "Придунайские и адриатические провинции.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Illyricum_(Roman_province)"
+    ]
   },
   {
     "id": "rg-rome-dacia",
@@ -123,7 +143,10 @@
       ]
     ],
     "text": "Завоёвана Траяном в 106 году и оставлена при Аврелиане.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Roman_Dacia"
+    ]
   },
   {
     "id": "rg-rome-egypt",
@@ -138,7 +161,11 @@
         28
       ]
     ],
-    "text": "Житница Рима, провинция с 30 до н.э.; после раздела 395 года осталась за Востоком."
+    "text": "Житница Рима, провинция с 30 до н.э.; после раздела 395 года осталась за Востоком.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Roman_Egypt",
+      "https://en.wikipedia.org/wiki/Roman_Italy"
+    ]
   },
   {
     "id": "rg-rome-east",
@@ -162,7 +189,11 @@
       ]
     ],
     "text": "Восточные провинции Малой Азии и Сирии; после 395 года — часть Восточной империи.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Roman_Syria",
+      "https://en.wikipedia.org/wiki/Asia_(Roman_province)"
+    ]
   },
   {
     "id": "rg-byzantium-thrace",
@@ -178,7 +209,11 @@
       ]
     ],
     "text": "Ближний тыл Константинополя.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Thrace_(theme)",
+      "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+    ]
   },
   {
     "id": "rg-byzantium-hellas",
@@ -208,7 +243,10 @@
       ]
     ],
     "text": "Балканские провинции с Фессалоникой и Грецией.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Theme_of_Hellas"
+    ]
   },
   {
     "id": "rg-byzantium-asia",
@@ -234,7 +272,10 @@
       ]
     ],
     "text": "Западное побережье Малой Азии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Thracesian_Theme"
+    ]
   },
   {
     "id": "rg-byzantium-armeniac",
@@ -260,7 +301,10 @@
       ]
     ],
     "text": "Северо-восток Малой Азии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Armeniac_Theme"
+    ]
   },
   {
     "id": "rg-byzantium-anatolic",
@@ -286,7 +330,10 @@
       ]
     ],
     "text": "Центральное плато Малой Азии, заслон против арабов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Anatolic_Theme"
+    ]
   },
   {
     "id": "rg-byzantium-syria",
@@ -301,7 +348,11 @@
         34.5
       ]
     ],
-    "text": "Сирия и Палестина, потерянные после битвы на Ярмуке."
+    "text": "Сирия и Палестина, потерянные после битвы на Ярмуке.",
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Muslim_conquest_of_the_Levant"
+    ]
   },
   {
     "id": "rg-byzantium-egypt",
@@ -313,7 +364,7 @@
     "gaps": [
       [
         619,
-        628
+        629
       ]
     ],
     "seeds": [
@@ -322,7 +373,12 @@
         28
       ]
     ],
-    "text": "Главный поставщик хлеба для Константинополя; потерян в 641 году."
+    "text": "Главный поставщик хлеба для Константинополя; потерян в 641 году.",
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sasanian_conquest_of_Egypt",
+      "https://en.wikipedia.org/wiki/Muslim_conquest_of_Egypt"
+    ]
   },
   {
     "id": "rg-byzantium-italy",
@@ -338,7 +394,11 @@
       ]
     ],
     "text": "Итальянские владения; последний город, Бари, пал в 1071 году.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gothic_War_(535%E2%80%93554)",
+      "https://en.wikipedia.org/wiki/Catepanate_of_Italy"
+    ]
   },
   {
     "id": "rg-byzantium-morea",
@@ -353,8 +413,12 @@
         37.4
       ]
     ],
-    "text": "Владения на Пелопоннесе с центром в Мистре.",
-    "approx": true
+    "text": "Владения на Пелопоннесе с центром в Мистре; с 1349 года — деспотат.",
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/William_II_of_Villehardouin",
+      "https://ru.wikipedia.org/wiki/Морейский_деспотат"
+    ]
   },
   {
     "id": "rg-franks-austrasia",
@@ -374,7 +438,10 @@
       ]
     ],
     "text": "Восточные земли франков между Маасом и Рейном.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Austrasia"
+    ]
   },
   {
     "id": "rg-franks-neustria",
@@ -390,7 +457,10 @@
       ]
     ],
     "text": "Западные земли франков с Парижем.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Neustria"
+    ]
   },
   {
     "id": "rg-franks-alemannia",
@@ -406,7 +476,10 @@
       ]
     ],
     "text": "Земли алеманнов на верхнем Рейне и Дунае.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Alemannia"
+    ]
   },
   {
     "id": "rg-franks-aquitaine",
@@ -422,7 +495,10 @@
       ]
     ],
     "text": "Юго-запад Галлии, отнятый у вестготов после битвы при Вуйе.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Battle_of_Vouill%C3%A9"
+    ]
   },
   {
     "id": "rg-franks-burgundy",
@@ -437,7 +513,10 @@
         46.7
       ]
     ],
-    "text": "Королевство бургундов, завоёванное франками в 534 году."
+    "text": "Королевство бургундов, завоёванное франками в 534 году.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kingdom_of_Burgundy"
+    ]
   },
   {
     "id": "rg-franks-provence",
@@ -453,7 +532,10 @@
       ]
     ],
     "text": "Средиземноморское побережье, уступленное остготами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Theudebert_I"
+    ]
   },
   {
     "id": "rg-franks-italy",
@@ -472,7 +554,10 @@
         43.2
       ]
     ],
-    "text": "Северная и средняя Италия, присоединённая Карлом Великим."
+    "text": "Северная и средняя Италия, присоединённая Карлом Великим.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kingdom_of_the_Lombards"
+    ]
   },
   {
     "id": "rg-franks-bavaria",
@@ -491,7 +576,10 @@
         46.8
       ]
     ],
-    "text": "Присоединена после смещения герцога Тассилона III."
+    "text": "Присоединена после смещения герцога Тассилона III.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Duchy_of_Bavaria"
+    ]
   },
   {
     "id": "rg-franks-saxony",
@@ -507,7 +595,11 @@
       ]
     ],
     "text": "Покорена Карлом Великим после трёх десятилетий войн.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Saxon_Wars",
+      "https://en.wikipedia.org/wiki/Duchy_of_Saxony"
+    ]
   },
   {
     "id": "rg-hre-saxony",
@@ -523,7 +615,10 @@
       ]
     ],
     "text": "Север Германии; границы и владельцы саксонских земель много раз менялись.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Duchy_of_Saxony"
+    ]
   },
   {
     "id": "rg-hre-franconia",
@@ -539,7 +634,10 @@
       ]
     ],
     "text": "Земли по Майну.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Duchy_of_Franconia"
+    ]
   },
   {
     "id": "rg-hre-swabia",
@@ -555,7 +653,10 @@
       ]
     ],
     "text": "Юго-запад Германии; после 1268 года распалась на множество владений.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Duchy_of_Swabia"
+    ]
   },
   {
     "id": "rg-hre-bavaria",
@@ -571,7 +672,10 @@
       ]
     ],
     "text": "Одно из древнейших герцогств империи.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Duchy_of_Bavaria"
+    ]
   },
   {
     "id": "rg-hre-lorraine",
@@ -591,7 +695,10 @@
       ]
     ],
     "text": "Западные земли империи между Маасом и Рейном.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Duchy_of_Lorraine"
+    ]
   },
   {
     "id": "rg-hre-bohemia",
@@ -606,8 +713,12 @@
         49.8
       ]
     ],
-    "text": "Чешские земли, правитель которых был курфюрстом.",
-    "approx": true
+    "text": "Чешские земли: герцогство, с 1198 года королевство, правитель которого стал курфюрстом.",
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Duchy_of_Bohemia",
+      "https://en.wikipedia.org/wiki/Kingdom_of_Bohemia"
+    ]
   },
   {
     "id": "rg-hre-italy",
@@ -623,7 +734,10 @@
       ]
     ],
     "text": "Северная и средняя Италия под властью императора, со временем всё более номинальной.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kingdom_of_Italy_(Holy_Roman_Empire)"
+    ]
   },
   {
     "id": "rg-hre-austria",
@@ -638,7 +752,10 @@
         47.8
       ]
     ],
-    "text": "Герцогство с 1156 года, основа могущества Габсбургов."
+    "text": "Герцогство с 1156 года, основа могущества Габсбургов.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Duchy_of_Austria"
+    ]
   },
   {
     "id": "rg-hre-brandenburg",
@@ -658,7 +775,10 @@
       ]
     ],
     "text": "Восточная марка, позднее ядро Пруссии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Margraviate_of_Brandenburg"
+    ]
   },
   {
     "id": "rg-kievan-rus-kiev",
@@ -673,7 +793,11 @@
         50.2
       ]
     ],
-    "text": "Великокняжеский стол Руси."
+    "text": "Великокняжеский стол Руси.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Новгородская_земля",
+      "https://ru.wikipedia.org/wiki/Киевское_княжество"
+    ]
   },
   {
     "id": "rg-kievan-rus-novgorod",
@@ -693,7 +817,10 @@
       ]
     ],
     "text": "Торговый север; с 1136 года — республика с приглашаемыми князьями.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Новгородская_земля"
+    ]
   },
   {
     "id": "rg-kievan-rus-polotsk",
@@ -709,7 +836,10 @@
       ]
     ],
     "text": "Рано обособившееся княжество по Западной Двине.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Полоцкое_княжество"
+    ]
   },
   {
     "id": "rg-kievan-rus-rostov",
@@ -739,7 +869,10 @@
       ]
     ],
     "text": "Северо-восток, выросший в самое сильное княжество.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Великое_княжество_Владимирское"
+    ]
   },
   {
     "id": "rg-kievan-rus-volhynia",
@@ -755,7 +888,10 @@
       ]
     ],
     "text": "Западное княжество, в 1199 году объединённое с Галичем.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Волынское_княжество"
+    ]
   },
   {
     "id": "rg-kievan-rus-chernigov",
@@ -775,7 +911,10 @@
       ]
     ],
     "text": "Обширные земли к востоку от Днепра.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Черниговское_княжество"
+    ]
   },
   {
     "id": "rg-kievan-rus-smolensk",
@@ -791,7 +930,10 @@
       ]
     ],
     "text": "Узел путей в верховьях Днепра.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Смоленское_княжество"
+    ]
   },
   {
     "id": "rg-kievan-rus-pereyaslavl",
@@ -807,7 +949,10 @@
       ]
     ],
     "text": "Южный заслон против степи.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Переяславское_княжество"
+    ]
   },
   {
     "id": "rg-kievan-rus-galicia",
@@ -823,7 +968,11 @@
       ]
     ],
     "text": "Юго-западное княжество, богатое солью.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Галицко-Волынское_княжество",
+      "https://ru.wikipedia.org/wiki/Галицкое_княжество"
+    ]
   },
   {
     "id": "rg-russia-center",
@@ -846,7 +995,10 @@
         63
       ]
     ],
-    "text": "Великорусские губернии — ядро империи."
+    "text": "Великорусские губернии — ядро империи.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Российская_империя"
+    ]
   },
   {
     "id": "rg-russia-baltic",
@@ -854,15 +1006,19 @@
     "name": "Прибалтика",
     "kind": "губернии",
     "start": 1721,
-    "end": 1915,
+    "end": 1917,
     "seeds": [
       [
         25,
         58
       ]
     ],
-    "text": "Остзейские губернии, отвоёванные у Швеции.",
-    "approx": true
+    "text": "Остзейские губернии: Эстляндия и Лифляндия, отвоёванные у Швеции, с 1795 года — и Курляндия.",
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Остзейские_губернии",
+      "https://ru.wikipedia.org/wiki/Курляндская_губерния"
+    ]
   },
   {
     "id": "rg-russia-littlerussia",
@@ -878,7 +1034,11 @@
       ]
     ],
     "text": "Южные губернии, расширявшиеся к Чёрному морю.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Новороссия",
+      "https://ru.wikipedia.org/wiki/Малая_Русь"
+    ]
   },
   {
     "id": "rg-russia-siberia",
@@ -902,7 +1062,11 @@
       ]
     ],
     "text": "Земли за Уралом вместе со степной окраиной.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Сибирская_губерния",
+      "https://ru.wikipedia.org/wiki/Степное_генерал-губернаторство"
+    ]
   },
   {
     "id": "rg-russia-caucasus",
@@ -918,7 +1082,11 @@
       ]
     ],
     "text": "Присоединялся с 1801 года в ходе долгих войн.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Грузинская_губерния",
+      "https://ru.wikipedia.org/wiki/Кавказское_наместничество"
+    ]
   },
   {
     "id": "rg-russia-finland",
@@ -933,7 +1101,10 @@
         62.5
       ]
     ],
-    "text": "Автономное великое княжество, отнятое у Швеции."
+    "text": "Автономное великое княжество, отнятое у Швеции.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Великое_княжество_Финляндское"
+    ]
   },
   {
     "id": "rg-russia-poland",
@@ -948,7 +1119,10 @@
         52
       ]
     ],
-    "text": "Польские земли по решению Венского конгресса."
+    "text": "Польские земли по решению Венского конгресса.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Царство_Польское"
+    ]
   },
   {
     "id": "rg-russia-fareast",
@@ -968,7 +1142,11 @@
       ]
     ],
     "text": "Приобретены по Айгунскому и Пекинскому договорам.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Айгунский_договор",
+      "https://ru.wikipedia.org/wiki/Пекинский_трактат_(1860)"
+    ]
   },
   {
     "id": "rg-russia-turkestan",
@@ -987,7 +1165,10 @@
         40.5
       ]
     ],
-    "text": "Среднеазиатские владения с центром в Ташкенте."
+    "text": "Среднеазиатские владения с центром в Ташкенте.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Туркестанское_генерал-губернаторство"
+    ]
   },
   {
     "id": "rg-ussr-rsfsr",
@@ -1014,7 +1195,11 @@
         64
       ]
     ],
-    "text": "Крупнейшая союзная республика."
+    "text": "Крупнейшая союзная республика.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/История_СССР",
+      "https://ru.wikipedia.org/wiki/Российская_Советская_Федеративная_Социалистическая_Республика"
+    ]
   },
   {
     "id": "rg-ussr-ukraine",
@@ -1029,7 +1214,10 @@
         49
       ]
     ],
-    "text": "Вторая по населению республика."
+    "text": "Вторая по населению республика.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Украинская_Советская_Социалистическая_Республика"
+    ]
   },
   {
     "id": "rg-ussr-belarus",
@@ -1045,7 +1233,11 @@
       ]
     ],
     "text": "Западная республика, расширенная в 1939 году.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Белорусская_Советская_Социалистическая_Республика",
+      "https://ru.wikipedia.org/wiki/Западная_Белоруссия"
+    ]
   },
   {
     "id": "rg-ussr-transcaucasia",
@@ -1070,7 +1262,11 @@
         41.3
       ]
     ],
-    "text": "До 1936 года — единая ЗСФСР, затем Грузия, Армения и Азербайджан."
+    "text": "До 1936 года — единая ЗСФСР, затем Грузия, Армения и Азербайджан.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Закавказская_Социалистическая_Федеративная_Советская_Республика",
+      "https://ru.wikipedia.org/wiki/Грузинская_Советская_Социалистическая_Республика"
+    ]
   },
   {
     "id": "rg-ussr-centralasia",
@@ -1094,7 +1290,10 @@
       ]
     ],
     "text": "Узбекистан, Туркмения, Таджикистан и Киргизия после национального размежевания.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Национально-территориальное_размежевание_в_СССР"
+    ]
   },
   {
     "id": "rg-ussr-kazakh",
@@ -1123,7 +1322,11 @@
         48
       ]
     ],
-    "text": "Автономия в составе РСФСР, с 1936 года союзная республика."
+    "text": "Автономия в составе РСФСР, с 1936 года союзная республика.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Казахская_Автономная_Социалистическая_Советская_Республика",
+      "https://ru.wikipedia.org/wiki/Казахская_Советская_Социалистическая_Республика"
+    ]
   },
   {
     "id": "rg-ussr-baltic",
@@ -1138,7 +1341,10 @@
         56.8
       ]
     ],
-    "text": "Эстония, Латвия и Литва, присоединённые в 1940 году."
+    "text": "Эстония, Латвия и Литва, присоединённые в 1940 году.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Присоединение_Прибалтики_к_СССР"
+    ]
   },
   {
     "id": "rg-ussr-moldavia",
@@ -1153,6 +1359,1276 @@
         47.2
       ]
     ],
-    "text": "Образована после присоединения Бессарабии."
+    "text": "Образована после присоединения Бессарабии.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Молдавская_Советская_Социалистическая_Республика"
+    ]
+  },
+  {
+    "id": "rg-roman-republic-italy",
+    "parent": "roman-republic",
+    "name": "Италия",
+    "kind": "область",
+    "start": -509,
+    "end": -27,
+    "seeds": [
+      [
+        12.6,
+        41.9
+      ]
+    ],
+    "text": "Рим и союзная ему Италия — не провинция, а основа государства; граница по годам условна.",
+    "approx": true,
+    "stages": [
+      {
+        "from": -270,
+        "seeds": [
+          [
+            12.6,
+            41.9
+          ],
+          [
+            16.0,
+            40.3
+          ]
+        ]
+      },
+      {
+        "from": -42,
+        "seeds": [
+          [
+            12.6,
+            41.9
+          ],
+          [
+            16.0,
+            40.3
+          ],
+          [
+            10.5,
+            45.2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rg-roman-republic-sicily",
+    "parent": "roman-republic",
+    "name": "Сицилия",
+    "kind": "провинция",
+    "start": -241,
+    "end": -27,
+    "seeds": [
+      [
+        14.2,
+        37.5
+      ]
+    ],
+    "text": "Первая римская провинция, главная житница после Первой Пунической войны."
+  },
+  {
+    "id": "rg-roman-republic-sardinia",
+    "parent": "roman-republic",
+    "name": "Сардиния и Корсика",
+    "kind": "провинция",
+    "start": -237,
+    "end": -27,
+    "seeds": [
+      [
+        9.0,
+        40.2
+      ]
+    ],
+    "text": "Острова, отнятые у Карфагена вскоре после Первой Пунической войны."
+  },
+  {
+    "id": "rg-roman-republic-spain",
+    "parent": "roman-republic",
+    "name": "Испания (Ближняя и Дальняя)",
+    "kind": "провинция",
+    "start": -197,
+    "end": -27,
+    "seeds": [
+      [
+        -0.8,
+        41.0
+      ],
+      [
+        -5.5,
+        37.8
+      ]
+    ],
+    "text": "Две провинции на полуострове, богатые серебром и долго не покорявшиеся."
+  },
+  {
+    "id": "rg-roman-republic-cisalpine",
+    "parent": "roman-republic",
+    "name": "Цизальпинская Галлия",
+    "kind": "провинция",
+    "start": -191,
+    "end": -42,
+    "seeds": [
+      [
+        10.2,
+        45.2
+      ]
+    ],
+    "text": "Долина По, колонизованная римлянами и в 42 г. до н.э. включённая в Италию. Начало срока условно.",
+    "approx": true
+  },
+  {
+    "id": "rg-roman-republic-macedonia",
+    "parent": "roman-republic",
+    "name": "Македония",
+    "kind": "провинция",
+    "start": -146,
+    "end": -27,
+    "seeds": [
+      [
+        22.0,
+        40.7
+      ],
+      [
+        22.3,
+        38.3
+      ]
+    ],
+    "text": "Провинция на Балканах, присматривавшая и за Грецией."
+  },
+  {
+    "id": "rg-roman-republic-africa",
+    "parent": "roman-republic",
+    "name": "Африка",
+    "kind": "провинция",
+    "start": -146,
+    "end": -27,
+    "seeds": [
+      [
+        9.8,
+        36.4
+      ]
+    ],
+    "text": "Бывшие земли Карфагена, важный поставщик хлеба."
+  },
+  {
+    "id": "rg-roman-republic-asia",
+    "parent": "roman-republic",
+    "name": "Азия",
+    "kind": "провинция",
+    "start": -129,
+    "end": -27,
+    "seeds": [
+      [
+        27.8,
+        38.4
+      ]
+    ],
+    "text": "Бывшее Пергамское царство, самая доходная провинция для откупщиков."
+  },
+  {
+    "id": "rg-france-ile-de-france",
+    "parent": "france",
+    "name": "Иль-де-Франс",
+    "kind": "провинция",
+    "start": 987,
+    "end": 1792,
+    "seeds": [
+      [
+        2.4,
+        48.8
+      ]
+    ],
+    "text": "Королевский домен Капетингов вокруг Парижа."
+  },
+  {
+    "id": "rg-france-normandy",
+    "parent": "france",
+    "name": "Нормандия",
+    "kind": "провинция",
+    "start": 1204,
+    "end": 1792,
+    "seeds": [
+      [
+        0.0,
+        49.1
+      ]
+    ],
+    "text": "Герцогство, отнятое Филиппом II у английского короля; в Столетнюю войну вновь занято англичанами.",
+    "gaps": [
+      [
+        1420,
+        1449
+      ]
+    ]
+  },
+  {
+    "id": "rg-france-languedoc",
+    "parent": "france",
+    "name": "Лангедок",
+    "kind": "провинция",
+    "start": 1271,
+    "end": 1792,
+    "seeds": [
+      [
+        2.8,
+        43.7
+      ],
+      [
+        1.6,
+        43.5
+      ]
+    ],
+    "text": "Юг бывших тулузских графов, перешедший к короне."
+  },
+  {
+    "id": "rg-france-champagne",
+    "parent": "france",
+    "name": "Шампань",
+    "kind": "провинция",
+    "start": 1285,
+    "end": 1792,
+    "seeds": [
+      [
+        4.4,
+        48.7
+      ]
+    ],
+    "text": "Край знаменитых ярмарок, соединённый с короной браком Филиппа IV."
+  },
+  {
+    "id": "rg-france-guyenne",
+    "parent": "france",
+    "name": "Гиень и Гасконь",
+    "kind": "провинция",
+    "start": 1453,
+    "end": 1792,
+    "seeds": [
+      [
+        -0.3,
+        44.6
+      ],
+      [
+        1.3,
+        45.0
+      ]
+    ],
+    "text": "Долго принадлежала английским королям и отвоёвана в конце Столетней войны."
+  },
+  {
+    "id": "rg-france-burgundy",
+    "parent": "france",
+    "name": "Бургундия",
+    "kind": "провинция",
+    "start": 1477,
+    "end": 1792,
+    "seeds": [
+      [
+        4.6,
+        47.1
+      ]
+    ],
+    "text": "Герцогство, возвращённое короне после гибели Карла Смелого."
+  },
+  {
+    "id": "rg-france-provence",
+    "parent": "france",
+    "name": "Прованс",
+    "kind": "провинция",
+    "start": 1481,
+    "end": 1792,
+    "seeds": [
+      [
+        6.0,
+        43.7
+      ]
+    ],
+    "text": "Средиземноморское графство с Марселем, доставшееся короне по наследству."
+  },
+  {
+    "id": "rg-france-brittany",
+    "parent": "france",
+    "name": "Бретань",
+    "kind": "провинция",
+    "start": 1532,
+    "end": 1792,
+    "seeds": [
+      [
+        -2.8,
+        48.1
+      ]
+    ],
+    "text": "Кельтское герцогство, окончательно соединённое с Францией в 1532 г."
+  },
+  {
+    "id": "rg-spain-castile",
+    "parent": "spain",
+    "name": "Кастилия",
+    "kind": "королевство",
+    "start": 1479,
+    "end": 2000,
+    "seeds": [
+      [
+        -4.0,
+        40.6
+      ],
+      [
+        -4.5,
+        42.3
+      ]
+    ],
+    "text": "Крупнейшая корона, давшая стране язык и власть над Америкой."
+  },
+  {
+    "id": "rg-spain-aragon",
+    "parent": "spain",
+    "name": "Арагон",
+    "kind": "королевство",
+    "start": 1479,
+    "end": 2000,
+    "seeds": [
+      [
+        -0.8,
+        41.4
+      ]
+    ],
+    "text": "Ядро Арагонской короны с собственными кортесами и фуэрос."
+  },
+  {
+    "id": "rg-spain-catalonia",
+    "parent": "spain",
+    "name": "Каталония",
+    "kind": "княжество",
+    "start": 1479,
+    "end": 2000,
+    "seeds": [
+      [
+        1.6,
+        41.7
+      ]
+    ],
+    "text": "Торговая средиземноморская земля с Барселоной и сильными вольностями."
+  },
+  {
+    "id": "rg-spain-valencia",
+    "parent": "spain",
+    "name": "Валенсия",
+    "kind": "королевство",
+    "start": 1479,
+    "end": 2000,
+    "seeds": [
+      [
+        -0.5,
+        39.4
+      ]
+    ],
+    "text": "Орошаемое приморское королевство Арагонской короны."
+  },
+  {
+    "id": "rg-spain-galicia",
+    "parent": "spain",
+    "name": "Галисия",
+    "kind": "королевство",
+    "start": 1479,
+    "end": 2000,
+    "seeds": [
+      [
+        -7.9,
+        42.8
+      ]
+    ],
+    "text": "Северо-западное королевство Кастильской короны с Сантьяго-де-Компостела."
+  },
+  {
+    "id": "rg-spain-andalusia",
+    "parent": "spain",
+    "name": "Андалусия",
+    "kind": "область",
+    "start": 1479,
+    "end": 2000,
+    "seeds": [
+      [
+        -5.6,
+        37.6
+      ]
+    ],
+    "text": "Долина Гвадалквивира с Севильей — ворота в Новый Свет."
+  },
+  {
+    "id": "rg-spain-granada",
+    "parent": "spain",
+    "name": "Гранада",
+    "kind": "королевство",
+    "start": 1492,
+    "end": 2000,
+    "seeds": [
+      [
+        -3.3,
+        37.2
+      ]
+    ],
+    "text": "Последнее мусульманское государство полуострова, взятое в 1492 г."
+  },
+  {
+    "id": "rg-spain-navarre",
+    "parent": "spain",
+    "name": "Наварра",
+    "kind": "королевство",
+    "start": 1515,
+    "end": 2000,
+    "seeds": [
+      [
+        -1.65,
+        42.7
+      ]
+    ],
+    "text": "Присоединена Фердинандом в 1512–1515 гг. и долго сохраняла свои законы."
+  },
+  {
+    "id": "rg-england-britain-england",
+    "parent": "england-britain",
+    "name": "Англия",
+    "kind": "королевство",
+    "start": 927,
+    "end": 2000,
+    "seeds": [
+      [
+        -1.3,
+        52.4
+      ],
+      [
+        -1.6,
+        54.3
+      ]
+    ],
+    "text": "Ядро государства с Лондоном."
+  },
+  {
+    "id": "rg-england-britain-wales",
+    "parent": "england-britain",
+    "name": "Уэльс",
+    "kind": "страна",
+    "start": 1284,
+    "end": 2000,
+    "seeds": [
+      [
+        -3.8,
+        52.3
+      ]
+    ],
+    "text": "Покорён Эдуардом I; по Рудланскому статуту 1284 г. подчинён английской короне."
+  },
+  {
+    "id": "rg-england-britain-scotland",
+    "parent": "england-britain",
+    "name": "Шотландия",
+    "kind": "страна",
+    "start": 1707,
+    "end": 2000,
+    "seeds": [
+      [
+        -4.0,
+        56.8
+      ],
+      [
+        -3.3,
+        55.8
+      ]
+    ],
+    "text": "Соединена с Англией Актом об унии 1707 г. (общий монарх — с 1603 г.)."
+  },
+  {
+    "id": "rg-england-britain-ireland",
+    "parent": "england-britain",
+    "name": "Ирландия",
+    "kind": "королевство",
+    "start": 1801,
+    "end": 1921,
+    "seeds": [
+      [
+        -8.0,
+        53.0
+      ]
+    ],
+    "text": "Вошла в Соединённое Королевство по унии 1801 г. (английская власть — с XII века)."
+  },
+  {
+    "id": "rg-england-britain-northern-ireland",
+    "parent": "england-britain",
+    "name": "Северная Ирландия",
+    "kind": "страна",
+    "start": 1922,
+    "end": 2000,
+    "seeds": [
+      [
+        -6.7,
+        54.6
+      ]
+    ],
+    "text": "Часть Ольстера, оставшаяся в составе королевства после раздела Ирландии."
+  },
+  {
+    "id": "rg-polish-lithuanian-greater-poland",
+    "parent": "polish-lithuanian",
+    "name": "Великая Польша",
+    "kind": "провинция",
+    "start": 1569,
+    "end": 1793,
+    "seeds": [
+      [
+        17.3,
+        52.3
+      ]
+    ],
+    "text": "Колыбель польского государства с Познанью и Гнезно."
+  },
+  {
+    "id": "rg-polish-lithuanian-lesser-poland",
+    "parent": "polish-lithuanian",
+    "name": "Малая Польша",
+    "kind": "провинция",
+    "start": 1569,
+    "end": 1795,
+    "seeds": [
+      [
+        20.4,
+        50.3
+      ]
+    ],
+    "text": "Южная провинция с Краковом."
+  },
+  {
+    "id": "rg-polish-lithuanian-mazovia",
+    "parent": "polish-lithuanian",
+    "name": "Мазовия",
+    "kind": "провинция",
+    "start": 1569,
+    "end": 1795,
+    "seeds": [
+      [
+        21.2,
+        52.5
+      ]
+    ],
+    "text": "Край многочисленной шляхты с Варшавой, ставшей местом сеймов и резиденцией королей."
+  },
+  {
+    "id": "rg-polish-lithuanian-royal-prussia",
+    "parent": "polish-lithuanian",
+    "name": "Королевская Пруссия",
+    "kind": "провинция",
+    "start": 1569,
+    "end": 1793,
+    "seeds": [
+      [
+        18.6,
+        53.7
+      ]
+    ],
+    "text": "Выход к Балтике с Гданьском; большая часть потеряна при первом разделе."
+  },
+  {
+    "id": "rg-polish-lithuanian-ruthenia",
+    "parent": "polish-lithuanian",
+    "name": "Червонная Русь",
+    "kind": "провинция",
+    "start": 1569,
+    "end": 1772,
+    "seeds": [
+      [
+        23.8,
+        49.6
+      ]
+    ],
+    "text": "Земли вокруг Львова, отошедшие Австрии в 1772 г."
+  },
+  {
+    "id": "rg-polish-lithuanian-ukraine",
+    "parent": "polish-lithuanian",
+    "name": "Украинные воеводства",
+    "kind": "провинция",
+    "start": 1569,
+    "end": 1793,
+    "seeds": [
+      [
+        27.5,
+        49.8
+      ],
+      [
+        31.5,
+        50.0
+      ]
+    ],
+    "text": "Волынь, Подолье и Киевщина, переданные Короне в 1569 г.; левый берег Днепра потерян в 1667 г.",
+    "approx": true,
+    "stages": [
+      {
+        "from": 1667,
+        "seeds": [
+          [
+            27.5,
+            49.8
+          ],
+          [
+            29.8,
+            49.6
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rg-polish-lithuanian-lithuania",
+    "parent": "polish-lithuanian",
+    "name": "Великое княжество Литовское",
+    "kind": "княжество",
+    "start": 1569,
+    "end": 1795,
+    "seeds": [
+      [
+        25.0,
+        54.7
+      ],
+      [
+        28.0,
+        53.5
+      ],
+      [
+        31.0,
+        54.5
+      ]
+    ],
+    "text": "Равноправная с Короной часть государства со своими войском и казной.",
+    "stages": [
+      {
+        "from": 1667,
+        "seeds": [
+          [
+            25.0,
+            54.7
+          ],
+          [
+            28.0,
+            53.5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rg-polish-lithuanian-livonia",
+    "parent": "polish-lithuanian",
+    "name": "Инфлянты",
+    "kind": "провинция",
+    "start": 1569,
+    "end": 1772,
+    "seeds": [
+      [
+        25.3,
+        57.3
+      ]
+    ],
+    "text": "Ливония: бо́льшую часть отвоевала Швеция, за Речью Посполитой осталась Латгалия.",
+    "stages": [
+      {
+        "from": 1629,
+        "seeds": [
+          [
+            27.0,
+            56.4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rg-habsburg-austria",
+    "parent": "habsburg",
+    "name": "Австрийские наследственные земли",
+    "kind": "земли",
+    "start": 1526,
+    "end": 1918,
+    "seeds": [
+      [
+        14.5,
+        47.8
+      ],
+      [
+        11.3,
+        47.2
+      ]
+    ],
+    "text": "Коренные владения дома с Веной."
+  },
+  {
+    "id": "rg-habsburg-bohemia",
+    "parent": "habsburg",
+    "name": "Богемия и Моравия",
+    "kind": "королевство",
+    "start": 1526,
+    "end": 1918,
+    "seeds": [
+      [
+        14.5,
+        49.9
+      ],
+      [
+        17.0,
+        49.4
+      ]
+    ],
+    "text": "Земли чешской короны — богатейшая и промышленно развитая часть монархии."
+  },
+  {
+    "id": "rg-habsburg-hungary",
+    "parent": "habsburg",
+    "name": "Венгрия",
+    "kind": "королевство",
+    "start": 1526,
+    "end": 1918,
+    "seeds": [
+      [
+        17.6,
+        48.0
+      ]
+    ],
+    "text": "До конца XVII века Габсбурги держали лишь запад и север королевства, остальное занимали османы.",
+    "stages": [
+      {
+        "from": 1699,
+        "seeds": [
+          [
+            18.5,
+            47.3
+          ],
+          [
+            20.8,
+            47.7
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rg-habsburg-croatia",
+    "parent": "habsburg",
+    "name": "Хорватия",
+    "kind": "королевство",
+    "start": 1527,
+    "end": 1918,
+    "seeds": [
+      [
+        16.0,
+        45.6
+      ]
+    ],
+    "text": "Пограничное королевство у османских рубежей."
+  },
+  {
+    "id": "rg-habsburg-transylvania",
+    "parent": "habsburg",
+    "name": "Трансильвания",
+    "kind": "княжество",
+    "start": 1691,
+    "end": 1918,
+    "seeds": [
+      [
+        24.3,
+        46.3
+      ]
+    ],
+    "text": "Перешла под власть Габсбургов после изгнания османов."
+  },
+  {
+    "id": "rg-habsburg-galicia",
+    "parent": "habsburg",
+    "name": "Галиция",
+    "kind": "королевство",
+    "start": 1772,
+    "end": 1918,
+    "seeds": [
+      [
+        21.8,
+        49.9
+      ],
+      [
+        25.0,
+        49.3
+      ]
+    ],
+    "text": "Доля Австрии в разделах Речи Посполитой."
+  },
+  {
+    "id": "rg-habsburg-lombardy-venetia",
+    "parent": "habsburg",
+    "name": "Ломбардо-Венеция",
+    "kind": "королевство",
+    "start": 1815,
+    "end": 1866,
+    "seeds": [
+      [
+        10.3,
+        45.4
+      ]
+    ],
+    "text": "Североитальянские владения; Ломбардия потеряна в 1859, Венеция — в 1866 г.",
+    "stages": [
+      {
+        "from": 1859,
+        "seeds": [
+          [
+            11.8,
+            45.5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rg-habsburg-bosnia",
+    "parent": "habsburg",
+    "name": "Босния и Герцеговина",
+    "kind": "область",
+    "start": 1878,
+    "end": 1918,
+    "seeds": [
+      [
+        17.8,
+        44.1
+      ]
+    ],
+    "text": "Занята в 1878 г., аннексирована в 1908 г."
+  },
+  {
+    "id": "rg-muscovy-moscow",
+    "parent": "muscovy",
+    "name": "Московская земля",
+    "kind": "княжество",
+    "start": 1283,
+    "end": 1721,
+    "seeds": [
+      [
+        37.6,
+        55.6
+      ]
+    ],
+    "text": "Исходный удел московских князей."
+  },
+  {
+    "id": "rg-muscovy-novgorod",
+    "parent": "muscovy",
+    "name": "Новгородская земля",
+    "kind": "земля",
+    "start": 1478,
+    "end": 1721,
+    "seeds": [
+      [
+        32.0,
+        58.6
+      ],
+      [
+        37.0,
+        63.0
+      ]
+    ],
+    "text": "Огромные северные владения, присоединённые Иваном III."
+  },
+  {
+    "id": "rg-muscovy-tver",
+    "parent": "muscovy",
+    "name": "Тверская земля",
+    "kind": "княжество",
+    "start": 1485,
+    "end": 1721,
+    "seeds": [
+      [
+        35.4,
+        56.9
+      ]
+    ],
+    "text": "Давний соперник Москвы, присоединённый в 1485 г."
+  },
+  {
+    "id": "rg-muscovy-smolensk",
+    "parent": "muscovy",
+    "name": "Смоленская земля",
+    "kind": "земля",
+    "start": 1514,
+    "end": 1721,
+    "seeds": [
+      [
+        32.4,
+        54.8
+      ]
+    ],
+    "text": "Западный щит государства; в Смуту отошёл Речи Посполитой и возвращён в 1654 г.",
+    "gaps": [
+      [
+        1611,
+        1653
+      ]
+    ]
+  },
+  {
+    "id": "rg-muscovy-ryazan",
+    "parent": "muscovy",
+    "name": "Рязанская земля",
+    "kind": "княжество",
+    "start": 1521,
+    "end": 1721,
+    "seeds": [
+      [
+        40.3,
+        54.2
+      ]
+    ],
+    "text": "Последнее крупное русское княжество, вошедшее в государство."
+  },
+  {
+    "id": "rg-muscovy-kazan",
+    "parent": "muscovy",
+    "name": "Казанский край",
+    "kind": "царство",
+    "start": 1552,
+    "end": 1721,
+    "seeds": [
+      [
+        49.3,
+        55.7
+      ],
+      [
+        55.0,
+        55.5
+      ]
+    ],
+    "text": "Бывшее Казанское ханство, взятое Иваном IV."
+  },
+  {
+    "id": "rg-muscovy-astrakhan",
+    "parent": "muscovy",
+    "name": "Астраханский край",
+    "kind": "царство",
+    "start": 1556,
+    "end": 1721,
+    "seeds": [
+      [
+        47.5,
+        47.0
+      ]
+    ],
+    "text": "Нижняя Волга и выход к Каспию."
+  },
+  {
+    "id": "rg-muscovy-siberia",
+    "parent": "muscovy",
+    "name": "Сибирь",
+    "kind": "царство",
+    "start": 1598,
+    "end": 1721,
+    "seeds": [
+      [
+        68.0,
+        59.0
+      ]
+    ],
+    "text": "Земли за Уралом, за столетие освоенные до Тихого океана; начало — после разгрома Кучума.",
+    "stages": [
+      {
+        "from": 1640,
+        "seeds": [
+          [
+            68.0,
+            59.0
+          ],
+          [
+            95.0,
+            62.0
+          ],
+          [
+            130.0,
+            62.0
+          ]
+        ]
+      },
+      {
+        "from": 1700,
+        "seeds": [
+          [
+            68.0,
+            59.0
+          ],
+          [
+            95.0,
+            62.0
+          ],
+          [
+            130.0,
+            62.0
+          ],
+          [
+            159.0,
+            58.0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rg-prussia-east",
+    "parent": "prussia",
+    "name": "Восточная Пруссия",
+    "kind": "провинция",
+    "start": 1701,
+    "end": 1871,
+    "seeds": [
+      [
+        21.3,
+        54.5
+      ]
+    ],
+    "text": "Бывшее герцогство, давшее название королевству."
+  },
+  {
+    "id": "rg-prussia-brandenburg",
+    "parent": "prussia",
+    "name": "Бранденбург",
+    "kind": "провинция",
+    "start": 1701,
+    "end": 1871,
+    "seeds": [
+      [
+        13.3,
+        52.5
+      ]
+    ],
+    "text": "Коренная земля Гогенцоллернов с Берлином."
+  },
+  {
+    "id": "rg-prussia-pomerania",
+    "parent": "prussia",
+    "name": "Померания",
+    "kind": "провинция",
+    "start": 1701,
+    "end": 1871,
+    "seeds": [
+      [
+        15.7,
+        53.9
+      ]
+    ],
+    "text": "Балтийское побережье; Штеттин получен в 1720 г."
+  },
+  {
+    "id": "rg-prussia-silesia",
+    "parent": "prussia",
+    "name": "Силезия",
+    "kind": "провинция",
+    "start": 1742,
+    "end": 1871,
+    "seeds": [
+      [
+        17.0,
+        51.0
+      ]
+    ],
+    "text": "Отнята у Австрии Фридрихом II — промышленная жемчужина королевства."
+  },
+  {
+    "id": "rg-prussia-west",
+    "parent": "prussia",
+    "name": "Западная Пруссия",
+    "kind": "провинция",
+    "start": 1772,
+    "end": 1871,
+    "seeds": [
+      [
+        18.6,
+        53.7
+      ]
+    ],
+    "text": "Получена по первому разделу Речи Посполитой и связала Бранденбург с Восточной Пруссией."
+  },
+  {
+    "id": "rg-prussia-posen",
+    "parent": "prussia",
+    "name": "Познань",
+    "kind": "провинция",
+    "start": 1793,
+    "end": 1871,
+    "seeds": [
+      [
+        17.2,
+        52.3
+      ]
+    ],
+    "text": "Великопольские земли; в наполеоновские годы входили в Варшавское герцогство.",
+    "gaps": [
+      [
+        1807,
+        1814
+      ]
+    ]
+  },
+  {
+    "id": "rg-prussia-westphalia",
+    "parent": "prussia",
+    "name": "Вестфалия",
+    "kind": "провинция",
+    "start": 1815,
+    "end": 1871,
+    "seeds": [
+      [
+        8.0,
+        51.7
+      ]
+    ],
+    "text": "Западное приобретение Венского конгресса."
+  },
+  {
+    "id": "rg-prussia-rhine",
+    "parent": "prussia",
+    "name": "Рейнская провинция",
+    "kind": "провинция",
+    "start": 1815,
+    "end": 1871,
+    "seeds": [
+      [
+        6.9,
+        50.5
+      ]
+    ],
+    "text": "Рейнланд с Кёльном — будущий центр тяжёлой промышленности."
+  },
+  {
+    "id": "rg-sweden-svealand",
+    "parent": "sweden",
+    "name": "Свеаланд",
+    "kind": "земля",
+    "start": 1523,
+    "end": 2000,
+    "seeds": [
+      [
+        16.5,
+        59.6
+      ],
+      [
+        14.0,
+        60.8
+      ]
+    ],
+    "text": "Историческое ядро с Стокгольмом и Уппсалой."
+  },
+  {
+    "id": "rg-sweden-gotaland",
+    "parent": "sweden",
+    "name": "Гёталанд",
+    "kind": "земля",
+    "start": 1523,
+    "end": 2000,
+    "seeds": [
+      [
+        14.3,
+        57.8
+      ]
+    ],
+    "text": "Юг страны с плодородными равнинами."
+  },
+  {
+    "id": "rg-sweden-norrland",
+    "parent": "sweden",
+    "name": "Норрланд",
+    "kind": "земля",
+    "start": 1523,
+    "end": 2000,
+    "seeds": [
+      [
+        17.0,
+        63.0
+      ],
+      [
+        19.5,
+        66.5
+      ]
+    ],
+    "text": "Обширный лесной и горнорудный север."
+  },
+  {
+    "id": "rg-sweden-finland",
+    "parent": "sweden",
+    "name": "Финляндия",
+    "kind": "владение",
+    "start": 1523,
+    "end": 1808,
+    "seeds": [
+      [
+        24.0,
+        61.5
+      ],
+      [
+        27.0,
+        64.5
+      ]
+    ],
+    "text": "Восточная половина королевства, уступленная России в 1809 г."
+  },
+  {
+    "id": "rg-sweden-estonia",
+    "parent": "sweden",
+    "name": "Эстляндия",
+    "kind": "владение",
+    "start": 1561,
+    "end": 1710,
+    "seeds": [
+      [
+        25.3,
+        59.0
+      ]
+    ],
+    "text": "Первое балтийское приобретение, потерянное в Северную войну."
+  },
+  {
+    "id": "rg-sweden-ingria",
+    "parent": "sweden",
+    "name": "Ингерманландия",
+    "kind": "владение",
+    "start": 1617,
+    "end": 1703,
+    "seeds": [
+      [
+        29.3,
+        59.6
+      ]
+    ],
+    "text": "Отнята у России по Столбовскому миру, отвоёвана Петром I."
+  },
+  {
+    "id": "rg-sweden-livonia",
+    "parent": "sweden",
+    "name": "Лифляндия",
+    "kind": "владение",
+    "start": 1629,
+    "end": 1710,
+    "seeds": [
+      [
+        25.3,
+        57.5
+      ]
+    ],
+    "text": "С Ригой — крупнейшим городом шведской державы."
+  },
+  {
+    "id": "rg-sweden-scania",
+    "parent": "sweden",
+    "name": "Сконе и южные провинции",
+    "kind": "провинция",
+    "start": 1658,
+    "end": 2000,
+    "seeds": [
+      [
+        13.6,
+        55.8
+      ]
+    ],
+    "text": "Отняты у Дании по Роскилльскому миру."
   }
 ]

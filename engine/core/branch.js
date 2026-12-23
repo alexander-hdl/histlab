@@ -1,7 +1,7 @@
 // Ветки альтернативной истории. Ветка — набор отличий от базового пакета:
 //   remove — чего нет, patch — что изменилось, add — что появилось.
 // Движок накладывает ветку на базу и помечает каждую запись статусом.
-import { loadJSON } from './data.js';
+import { loadJSON, routeLines } from './data.js';
 import { cleanBranch } from './clean.js';
 
 const LS_KEY = 'histlab.branches';
@@ -15,10 +15,14 @@ export function emptyBranch(meta = {}) {
     divergence: { year: 1, title: '', text: '' },
     remove: [],
     patch: {},
-    add: { events: [], polities: [] },
+    add: { events: [], polities: [], places: [], regions: [], routes: [] },
     ...meta,
   };
 }
+
+// вид записи → список в add
+const LISTS = { event: 'events', polity: 'polities', place: 'places', region: 'regions', route: 'routes' };
+const addLists = (b) => Object.values(LISTS).map((k) => b.add[k] || (b.add[k] = []));
 
 function mergeList(items, branch, kind) {
   const rm = new Set(branch ? branch.remove : []);
@@ -33,16 +37,72 @@ function mergeList(items, branch, kind) {
     }
     return { ...it, _kind: kind, _status: 'same' };
   });
-  const added = branch ? (kind === 'event' ? branch.add.events : branch.add.polities) : [];
+  const added = (branch && branch.add[LISTS[kind]]) || [];
   for (const a of added) out.push({ ...a, _kind: kind, _status: 'added' });
   return out;
 }
 
+// Город без года гибели живёт до конца шкалы; open — чтобы не выдавать это за год гибели (как в loadPack).
+function openPlaces(list, max) {
+  for (const p of list) {
+    if (p._status !== 'changed' && p._status !== 'added') continue;
+    if (p.end == null || p.end >= max) { p.end = max; p.open = true; } else delete p.open;
+    if (p.end < p.start) p.end = p.start;
+  }
+  return list;
+}
+
+// Что ветка делает с областями сама: отменяет их вместе с державой и двигает крайние годы вслед за ней.
+function followParents(regions, polities) {
+  const byId = new Map(polities.map((p) => [p.id, p]));
+  const out = [];
+  for (const r of regions) {
+    const p = byId.get(r.parent);
+    const gone = !p || p._status === 'removed';
+    if (gone) {
+      // область, добавленная веткой в отменённую державу, не показывается совсем: в реальности её не было
+      if (r._status !== 'added' && p) out.push({ ...(r._orig || r), _kind: 'region', _status: 'removed', _inherited: true });
+      continue;
+    }
+    // отменённая веткой область тоже следует за державой — иначе в «Различиях» её не увидеть в новые годы
+    if ((r._status !== 'same' && r._status !== 'removed') || p._status !== 'changed') { out.push(r); continue; }
+    const m = { ...r };
+    if (r.start === p._orig.start) m.start = p.start;
+    if (r.end === p._orig.end) m.end = p.end;
+    if (m.start === r.start && m.end === r.end) out.push(r);
+    else if (m.end < m.start) out.push({ ...r, _status: 'removed', _inherited: true });
+    else if (r._status === 'removed') out.push({ ...m, _orig: r });
+    else out.push({ ...m, _status: 'changed', _orig: r, _auto: true });
+  }
+  return out;
+}
+
+// Схемы сражений не правятся: сражение отменено, если отменено оно само или его событие.
+function battleList(battles, events, branch) {
+  const rm = new Set(branch ? branch.remove : []);
+  const byId = new Map(events.map((e) => [e.id, e]));
+  return (battles || []).map((b) => {
+    const ev = byId.get(b.event);
+    const inherited = !!b.event && (rm.has(b.event) || (!!ev && ev._status === 'removed'));
+    return {
+      ...b, _kind: 'battle', _status: inherited || rm.has(b.id) ? 'removed' : 'same',
+      _inherited: inherited, _eventChanged: !!ev && ev._status === 'changed',
+    };
+  });
+}
+
 // База + ветка → мир, где у каждой записи есть _status: same | changed | removed | added.
 export function buildWorld(base, branch) {
+  const events = mergeList(base.events, branch, 'event');
+  const polities = mergeList(base.polities, branch, 'polity');
   return {
-    events: mergeList(base.events, branch, 'event'),
-    polities: mergeList(base.polities, branch, 'polity'),
+    events,
+    polities,
+    places: openPlaces(mergeList(base.places || [], branch, 'place'), base.pack.timeline.max),
+    regions: followParents(mergeList(base.regions || [], branch, 'region'), polities),
+    // у изменённых и добавленных путей точки пересчитываются
+    routes: mergeList(base.routes || [], branch, 'route').map((r) => (r._status === 'changed' || r._status === 'added' ? { ...r, lines: routeLines(r) } : r)),
+    battles: battleList(base.battles, events, branch),
   };
 }
 
@@ -53,11 +113,13 @@ export function viewOf(world, mode) {
     if (mode === 'alt') return it._status === 'removed' ? null : it;
     if (it._status === 'added') return null;
     if (it._status === 'changed') return { ...it._orig, _kind: it._kind, _status: 'same' };
-    if (it._status === 'removed') return { ...it, _status: 'same' };
+    if (it._status === 'removed') return { ...(it._orig || it), _kind: it._kind, _status: 'same' };
     return it;
   };
   const run = (list) => list.map(pick).filter(Boolean);
-  return { events: run(world.events), polities: run(world.polities) };
+  // в реальной истории не бывает «изменённого» события у сражения
+  const battles = run(world.battles).map((b) => (mode === 'real' && b._eventChanged ? { ...b, _eventChanged: false } : b));
+  return { events: run(world.events), polities: run(world.polities), places: run(world.places), regions: run(world.regions), routes: run(world.routes), battles };
 }
 
 // Хранилище веток: поставляемые с сайтом (только чтение) и свои (в браузере).
@@ -172,14 +234,15 @@ export class BranchStore {
   // ——— правки ветки ———
 
   isAdded(b, id) {
-    return b.add.events.some((e) => e.id === id) || b.add.polities.some((p) => p.id === id);
+    return addLists(b).some((l) => l.some((x) => x.id === id));
   }
 
   // Убрать запись из мира ветки: добавленную — удалить совсем, реальную — пометить отменённой.
   removeItem(b, id) {
     if (this.isAdded(b, id)) {
-      b.add.events = b.add.events.filter((e) => e.id !== id);
-      b.add.polities = b.add.polities.filter((p) => p.id !== id);
+      for (const k of Object.values(LISTS)) b.add[k] = (b.add[k] || []).filter((x) => x.id !== id);
+      // вместе с добавленной державой уходят и области, добавленные в неё
+      b.add.regions = b.add.regions.filter((r) => r.parent !== id);
     } else {
       if (!b.remove.includes(id)) b.remove.push(id);
       delete b.patch[id];
@@ -197,8 +260,7 @@ export class BranchStore {
   // Изменить запись. Для реальной сохраняются только поля, отличающиеся от оригинала.
   patchItem(b, original, fields) {
     const id = original.id;
-    const list = b.add.events.some((e) => e.id === id) ? b.add.events
-      : b.add.polities.some((p) => p.id === id) ? b.add.polities : null;
+    const list = addLists(b).find((l) => l.some((x) => x.id === id));
     if (list) {
       Object.assign(list.find((x) => x.id === id), fields);
     } else {
@@ -218,12 +280,13 @@ export class BranchStore {
   addItem(b, kind, item) {
     const it = { ...item };
     if (!it.id) it.id = 'alt-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    (kind === 'event' ? b.add.events : b.add.polities).push(it);
+    addLists(b); // у старых веток списков городов, областей и путей может не быть
+    b.add[LISTS[kind]].push(it);
     this.save(b);
     return it;
   }
 
   changeCount(b) {
-    return b.remove.length + Object.keys(b.patch).length + b.add.events.length + b.add.polities.length;
+    return b.remove.length + Object.keys(b.patch).length + addLists(b).reduce((n, l) => n + l.length, 0);
   }
 }

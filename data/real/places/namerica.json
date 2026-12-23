@@ -9,7 +9,10 @@
     "end": -1100,
     "rank": 3,
     "text": "Комплекс огромных земляных валов и курганов охотников-собирателей.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Poverty_Point"
+    ]
   },
   {
     "id": "pl-sanlorenzo",
@@ -21,7 +24,10 @@
     "end": -900,
     "rank": 3,
     "text": "Ранний центр ольмеков с колоссальными каменными головами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/San_Lorenzo_Tenochtitlán"
+    ]
   },
   {
     "id": "pl-laventa",
@@ -33,7 +39,11 @@
     "end": -400,
     "rank": 2,
     "text": "Ольмекский церемониальный центр с большой земляной пирамидой.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/La_Venta",
+      "https://ru.wikipedia.org/wiki/Ла-Вента_(ольмеки)"
+    ]
   },
   {
     "id": "pl-cuicuilco",
@@ -45,7 +55,10 @@
     "end": 300,
     "rank": 3,
     "text": "Ранний город долины Мехико, залитый лавой вулкана Шитле.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cuicuilco"
+    ]
   },
   {
     "id": "pl-montealban",
@@ -57,7 +70,11 @@
     "end": 850,
     "rank": 2,
     "text": "Столица сапотеков на срезанной вершине горы в Оахаке.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Монте-Альбан",
+      "https://en.wikipedia.org/wiki/Monte_Albán"
+    ]
   },
   {
     "id": "pl-elmirador",
@@ -66,10 +83,19 @@
     "lat": 17.75,
     "region": "namerica",
     "start": -600,
-    "end": 150,
+    "end": 900,
     "rank": 2,
     "text": "Огромный город майя доклассического периода с гигантскими пирамидами.",
-    "approx": true
+    "approx": true,
+    "gaps": [
+      [
+        151,
+        699
+      ]
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/El_Mirador"
+    ]
   },
   {
     "id": "pl-teotihuacan",
@@ -81,7 +107,11 @@
     "end": 750,
     "rank": 1,
     "text": "Крупнейший город доколумбовой Америки своего времени с пирамидами Солнца и Луны.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Теотиуакан",
+      "https://en.wikipedia.org/wiki/Teotihuacan"
+    ]
   },
   {
     "id": "pl-tikal",
@@ -93,7 +123,11 @@
     "end": 900,
     "rank": 1,
     "text": "Одна из главных держав майя классического периода.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Тикаль",
+      "https://en.wikipedia.org/wiki/Tikal"
+    ]
   },
   {
     "id": "pl-calakmul",
@@ -105,7 +139,10 @@
     "end": 900,
     "rank": 2,
     "text": "Столица Канульского царства, главный соперник Тикаля.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Calakmul"
+    ]
   },
   {
     "id": "pl-palenque",
@@ -113,11 +150,15 @@
     "lon": -92.05,
     "lat": 17.48,
     "region": "namerica",
-    "start": 100,
+    "start": -226,
     "end": 800,
     "rank": 3,
     "text": "Город майя, известный гробницей царя Пакаля и рельефами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Паленке",
+      "https://en.wikipedia.org/wiki/Palenque"
+    ]
   },
   {
     "id": "pl-copan",
@@ -129,7 +170,10 @@
     "end": 900,
     "rank": 3,
     "text": "Город майя с иероглифической лестницей и резными стелами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Copán"
+    ]
   },
   {
     "id": "pl-eltajin",
@@ -141,7 +185,10 @@
     "end": 1200,
     "rank": 3,
     "text": "Город у побережья Мексиканского залива с пирамидой ниш.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/El_Tajín"
+    ]
   },
   {
     "id": "pl-xochicalco",
@@ -149,11 +196,14 @@
     "lon": -99.29,
     "lat": 18.8,
     "region": "namerica",
-    "start": 700,
+    "start": 650,
     "end": 900,
     "rank": 3,
     "text": "Укреплённый город на холмах, поднявшийся после упадка Теотиуакана.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Xochicalco"
+    ]
   },
   {
     "id": "pl-chichenitza",
@@ -165,7 +215,11 @@
     "end": 1250,
     "rank": 2,
     "text": "Главный город северного Юкатана с пирамидой Кукулькана.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Чичен-Ица",
+      "https://en.wikipedia.org/wiki/Chichen_Itza"
+    ]
   },
   {
     "id": "pl-mayapan",
@@ -177,7 +231,10 @@
     "end": 1450,
     "rank": 3,
     "text": "Последняя большая столица майя на Юкатане.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mayapan"
+    ]
   },
   {
     "id": "pl-tula",
@@ -185,11 +242,14 @@
     "lon": -99.34,
     "lat": 20.06,
     "region": "namerica",
-    "start": 900,
+    "start": 700,
     "end": 1150,
     "rank": 2,
     "text": "Столица тольтеков.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tula_(Mesoamerican_site)"
+    ]
   },
   {
     "id": "pl-tzintzuntzan",
@@ -200,7 +260,11 @@
     "start": 1350,
     "rank": 3,
     "text": "Столица государства тарасков, не покорившегося ацтекам.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Цинцунцан",
+      "https://en.wikipedia.org/wiki/Tzintzuntzan_(Mesoamerican_site)"
+    ]
   },
   {
     "id": "pl-tenochtitlan",
@@ -220,7 +284,10 @@
     "region": "namerica",
     "start": 1325,
     "rank": 1,
-    "text": "Столица ацтеков на озере; на её развалинах испанцы построили Мехико."
+    "text": "Столица ацтеков на озере; на её развалинах испанцы построили Мехико.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Мехико"
+    ]
   },
   {
     "id": "pl-cahokia",
@@ -232,7 +299,10 @@
     "end": 1350,
     "rank": 1,
     "text": "Крупнейший город миссисипской культуры с огромным курганом Монкс.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cahokia"
+    ]
   },
   {
     "id": "pl-chaco",
@@ -244,7 +314,10 @@
     "end": 1150,
     "rank": 2,
     "text": "Центр предков пуэбло с многоэтажными «большими домами» и дорогами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chaco_Culture_National_Historical_Park"
+    ]
   },
   {
     "id": "pl-mesaverde",
@@ -256,7 +329,10 @@
     "end": 1285,
     "rank": 3,
     "text": "Поселения предков пуэбло, позже переселившихся в жилища под скальными навесами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mesa_Verde_National_Park"
+    ]
   },
   {
     "id": "pl-paquime",
@@ -268,7 +344,10 @@
     "end": 1450,
     "rank": 3,
     "text": "Торговый центр культуры Касас-Грандес с глинобитными домами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Paquime"
+    ]
   },
   {
     "id": "pl-santodomingo",
@@ -279,7 +358,10 @@
     "start": 1496,
     "rank": 3,
     "text": "Первый долговременный испанский город в Америке.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Santo_Domingo"
+    ]
   },
   {
     "id": "pl-havana",
@@ -289,7 +371,10 @@
     "region": "namerica",
     "start": 1519,
     "rank": 2,
-    "text": "Главный порт сбора испанских серебряных флотов."
+    "text": "Главный порт сбора испанских серебряных флотов.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Havana"
+    ]
   },
   {
     "id": "pl-zacatecas",
@@ -299,7 +384,10 @@
     "region": "namerica",
     "start": 1546,
     "rank": 3,
-    "text": "Серебряные рудники Новой Испании."
+    "text": "Серебряные рудники Новой Испании.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Zacatecas_City"
+    ]
   },
   {
     "id": "pl-santafe",
@@ -310,7 +398,10 @@
     "start": 1610,
     "rank": 3,
     "text": "Столица испанского Нью-Мексико.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Santa_Fe,_New_Mexico"
+    ]
   },
   {
     "id": "pl-jamestown",
@@ -322,7 +413,10 @@
     "end": 1750,
     "rank": 3,
     "text": "Первое постоянное английское поселение в Северной Америке.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jamestown,_Virginia"
+    ]
   },
   {
     "id": "pl-quebec",
@@ -332,7 +426,10 @@
     "region": "namerica",
     "start": 1608,
     "rank": 2,
-    "text": "Основан Шампленом; столица Новой Франции."
+    "text": "Основан Шампленом; столица Новой Франции.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Quebec_City"
+    ]
   },
   {
     "id": "pl-newyork",
@@ -353,7 +450,11 @@
     "start": 1625,
     "rank": 1,
     "text": "Голландское поселение на Манхэттене, ставшее крупнейшим городом США.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/New_York_City",
+      "https://en.wikipedia.org/wiki/New_Amsterdam"
+    ]
   },
   {
     "id": "pl-philadelphia",
@@ -363,7 +464,10 @@
     "region": "namerica",
     "start": 1682,
     "rank": 2,
-    "text": "Здесь приняты Декларация независимости и Конституция США."
+    "text": "Здесь приняты Декларация независимости и Конституция США.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Philadelphia"
+    ]
   },
   {
     "id": "pl-neworleans",
@@ -373,7 +477,10 @@
     "region": "namerica",
     "start": 1718,
     "rank": 3,
-    "text": "Французский порт в устье Миссисипи."
+    "text": "Французский порт в устье Миссисипи.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/New_Orleans"
+    ]
   },
   {
     "id": "pl-pittsburgh",
@@ -393,7 +500,10 @@
     "region": "namerica",
     "start": 1754,
     "rank": 3,
-    "text": "Крепость у слияния рек, позже сталелитейная столица."
+    "text": "Крепость у слияния рек, позже сталелитейная столица.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fort_Duquesne"
+    ]
   },
   {
     "id": "pl-washington",
@@ -401,9 +511,12 @@
     "lon": -77.04,
     "lat": 38.91,
     "region": "namerica",
-    "start": 1791,
+    "start": 1790,
     "rank": 3,
-    "text": "Специально построенная столица США."
+    "text": "Специально построенная столица США.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Washington,_D.C."
+    ]
   },
   {
     "id": "pl-losangeles",
@@ -413,7 +526,10 @@
     "region": "namerica",
     "start": 1781,
     "rank": 3,
-    "text": "Испанское поселение, в XX веке центр киноиндустрии."
+    "text": "Испанское поселение, в XX веке центр киноиндустрии.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Los_Angeles"
+    ]
   },
   {
     "id": "pl-chicago",
@@ -423,7 +539,10 @@
     "region": "namerica",
     "start": 1833,
     "rank": 3,
-    "text": "Железнодорожный и промышленный узел Среднего Запада."
+    "text": "Железнодорожный и промышленный узел Среднего Запада.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chicago"
+    ]
   },
   {
     "id": "pl-dawson",
@@ -433,7 +552,10 @@
     "region": "namerica",
     "start": 1896,
     "rank": 3,
-    "text": "Город золотой лихорадки на Клондайке."
+    "text": "Город золотой лихорадки на Клондайке.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dawson_City"
+    ]
   },
   {
     "id": "pl-iqaluit",
@@ -453,6 +575,9 @@
     "region": "namerica",
     "start": 1942,
     "rank": 3,
-    "text": "Выросший у авиабазы город, с 1999 года столица Нунавута."
+    "text": "Выросший у авиабазы город, с 1999 года столица Нунавута.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Iqaluit"
+    ]
   }
 ]

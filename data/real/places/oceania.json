@@ -9,7 +9,10 @@
     "end": 1628,
     "rank": 1,
     "text": "Столица династии Сауделер на искусственных островках у Понпеи, сложенная из базальтовых брусьев.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nan_Madol"
+    ]
   },
   {
     "id": "pl-lelu",
@@ -21,7 +24,11 @@
     "end": 1850,
     "rank": 3,
     "text": "Обнесённый каменными стенами город правителей острова Косрае.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Leluh_archaeological_site",
+      "https://australian.museum/learn/news/blog/corals-of-kosrae-the-lelu-ruins/"
+    ]
   },
   {
     "id": "pl-heketa",
@@ -33,7 +40,11 @@
     "end": 1300,
     "rank": 3,
     "text": "Ранний центр Туи-Тонга с каменным трилитом Хаамонга-а-Мауи.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Monuments_of_Tonga",
+      "https://en.wikipedia.org/wiki/Haʻamonga_ʻa_Maui"
+    ]
   },
   {
     "id": "pl-mua",
@@ -44,7 +55,10 @@
     "start": 1200,
     "rank": 3,
     "text": "Столица Тонганской державы с каменными гробницами правителей.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Muʻa"
+    ]
   },
   {
     "id": "pl-taputapuatea",
@@ -56,7 +70,10 @@
     "end": 1830,
     "rank": 3,
     "text": "Главное святилище Восточной Полинезии на острове Раиатеа.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Taputapuatea_marae"
+    ]
   },
   {
     "id": "pl-orongo",
@@ -64,11 +81,15 @@
     "lon": -109.44,
     "lat": -27.19,
     "region": "oceania",
-    "start": 1400,
+    "start": 1600,
     "end": 1866,
     "rank": 3,
     "text": "Церемониальное селение культа птицечеловека на Рапа-Нуи.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://pacificarchaeology.org/index.php/journal/article/view/198",
+      "https://en.wikipedia.org/wiki/Orongo"
+    ]
   },
   {
     "id": "pl-honolulu",
@@ -79,7 +100,10 @@
     "start": 1800,
     "rank": 2,
     "text": "Гавань, ставшая столицей Гавайев.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Honolulu"
+    ]
   },
   {
     "id": "pl-papeete",
@@ -90,7 +114,10 @@
     "start": 1818,
     "rank": 3,
     "text": "Миссионерское поселение, ставшее главным городом Таити.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Папеэте"
+    ]
   },
   {
     "id": "pl-portmoresby",
@@ -100,7 +127,10 @@
     "region": "oceania",
     "start": 1873,
     "rank": 3,
-    "text": "Гавань у деревень народа моту, столица Папуа — Новой Гвинеи."
+    "text": "Гавань у деревень народа моту, столица Папуа — Новой Гвинеи.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Port_Moresby"
+    ]
   },
   {
     "id": "pl-sydney",
@@ -110,7 +140,10 @@
     "region": "oceania",
     "start": 1788,
     "rank": 1,
-    "text": "Первая британская колония в Австралии и крупнейший её город."
+    "text": "Первая британская колония в Австралии и крупнейший её город.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sydney"
+    ]
   },
   {
     "id": "pl-parramatta",
@@ -120,7 +153,10 @@
     "region": "oceania",
     "start": 1788,
     "rank": 3,
-    "text": "Раннее сельскохозяйственное поселение колонии Новый Южный Уэльс."
+    "text": "Раннее сельскохозяйственное поселение колонии Новый Южный Уэльс.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Parramatta"
+    ]
   },
   {
     "id": "pl-hobart",
@@ -140,7 +176,10 @@
     "region": "oceania",
     "start": 1804,
     "rank": 3,
-    "text": "Главный город Тасмании."
+    "text": "Главный город Тасмании.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hobart"
+    ]
   },
   {
     "id": "pl-melbourne",
@@ -150,7 +189,10 @@
     "region": "oceania",
     "start": 1835,
     "rank": 2,
-    "text": "Город золотого бума, временная столица Австралии в 1901–1927 годах."
+    "text": "Город золотого бума, временная столица Австралии в 1901–1927 годах.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Melbourne"
+    ]
   },
   {
     "id": "pl-auckland",
@@ -160,7 +202,10 @@
     "region": "oceania",
     "start": 1840,
     "rank": 3,
-    "text": "Первая колониальная столица и крупнейший город Новой Зеландии."
+    "text": "Первая колониальная столица и крупнейший город Новой Зеландии.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Auckland"
+    ]
   },
   {
     "id": "pl-wellington",
@@ -170,7 +215,10 @@
     "region": "oceania",
     "start": 1840,
     "rank": 3,
-    "text": "С 1865 года столица Новой Зеландии."
+    "text": "С 1865 года столица Новой Зеландии.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wellington"
+    ]
   },
   {
     "id": "pl-ballarat",
@@ -180,7 +228,10 @@
     "region": "oceania",
     "start": 1838,
     "rank": 3,
-    "text": "Центр золотой лихорадки и восстания на Эврикской баррикаде."
+    "text": "Центр золотой лихорадки и восстания на Эврикской баррикаде.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ballarat"
+    ]
   },
   {
     "id": "pl-darwin",
@@ -200,7 +251,10 @@
     "region": "oceania",
     "start": 1869,
     "rank": 3,
-    "text": "Северные ворота Австралии, подвергшиеся бомбардировке в 1942 году."
+    "text": "Северные ворота Австралии, подвергшиеся бомбардировке в 1942 году.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Darwin,_Northern_Territory"
+    ]
   },
   {
     "id": "pl-canberra",
@@ -210,6 +264,9 @@
     "region": "oceania",
     "start": 1913,
     "rank": 3,
-    "text": "Специально построенная столица Австралии."
+    "text": "Специально построенная столица Австралии.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Canberra"
+    ]
   }
 ]

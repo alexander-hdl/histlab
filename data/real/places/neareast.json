@@ -9,7 +9,11 @@
     "end": 700,
     "rank": 1,
     "text": "Один из первых больших городов мира, где сложилась ранняя письменность.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Uruk",
+      "https://ru.wikipedia.org/wiki/Урук"
+    ]
   },
   {
     "id": "pl-ur",
@@ -21,7 +25,10 @@
     "end": -400,
     "rank": 2,
     "text": "Шумерский город-порт, столица III династии Ура.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Ур"
+    ]
   },
   {
     "id": "pl-babylon",
@@ -33,7 +40,10 @@
     "end": 200,
     "rank": 1,
     "text": "Столица Хаммурапи и Навуходоносора II, крупнейший город Двуречья.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Babylon"
+    ]
   },
   {
     "id": "pl-ashur",
@@ -45,7 +55,10 @@
     "end": 240,
     "rank": 2,
     "text": "Древняя столица и религиозный центр Ассирии.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Assur"
+    ]
   },
   {
     "id": "pl-nineveh",
@@ -57,7 +70,10 @@
     "end": -612,
     "rank": 1,
     "text": "Последняя великая столица Ассирии, разрушенная мидянами и вавилонянами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Ниневия"
+    ]
   },
   {
     "id": "pl-ebla",
@@ -65,11 +81,15 @@
     "lon": 36.8,
     "lat": 35.8,
     "region": "neareast",
-    "start": -3000,
+    "start": -3500,
     "end": -1600,
     "rank": 2,
     "text": "Сильное царство северной Сирии, известное по архиву клинописных табличек.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ebla",
+      "https://ru.wikipedia.org/wiki/Эбла"
+    ]
   },
   {
     "id": "pl-ugarit",
@@ -81,7 +101,11 @@
     "end": -1180,
     "rank": 2,
     "text": "Торговый порт Сирии, где пользовались клинописным алфавитом.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Угарит",
+      "https://en.wikipedia.org/wiki/Ugarit"
+    ]
   },
   {
     "id": "pl-kadesh",
@@ -93,7 +117,10 @@
     "end": -1180,
     "rank": 3,
     "text": "Крепость на Оронте, у которой Рамсес II сражался с хеттами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kadesh_(Syria)"
+    ]
   },
   {
     "id": "pl-hattusa",
@@ -105,7 +132,10 @@
     "end": -1180,
     "rank": 2,
     "text": "Столица Хеттского царства.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Хаттуса"
+    ]
   },
   {
     "id": "pl-troy",
@@ -117,7 +147,10 @@
     "end": 500,
     "rank": 2,
     "text": "Многослойный город у Дарданелл, связанный с преданием о Троянской войне.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Troy"
+    ]
   },
   {
     "id": "pl-byblos",
@@ -128,7 +161,10 @@
     "start": -3100,
     "rank": 3,
     "text": "Финикийский порт, через который в Египет шёл кедр.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Библ"
+    ]
   },
   {
     "id": "pl-tyre",
@@ -139,7 +175,10 @@
     "start": -2750,
     "rank": 2,
     "text": "Главный город финикийской морской торговли, метрополия Карфагена.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tyre,_Lebanon"
+    ]
   },
   {
     "id": "pl-jerusalem",
@@ -174,7 +213,11 @@
     ],
     "rank": 1,
     "text": "Священный город иудеев, христиан и мусульман.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Иерусалим",
+      "https://en.wikipedia.org/wiki/Yehud_(Persian_province)"
+    ]
   },
   {
     "id": "pl-damascus",
@@ -185,7 +228,11 @@
     "start": -1500,
     "rank": 2,
     "text": "Древний город-оазис, столица Омейядского халифата.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Дамаск",
+      "https://en.wikipedia.org/wiki/Damascus"
+    ]
   },
   {
     "id": "pl-susa",
@@ -193,11 +240,14 @@
     "lon": 48.25,
     "lat": 32.19,
     "region": "neareast",
-    "start": -3100,
+    "start": -4200,
     "end": 1250,
     "rank": 3,
     "text": "Столица Элама и одна из столиц Ахеменидов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Susa"
+    ]
   },
   {
     "id": "pl-persepolis",
@@ -209,7 +259,10 @@
     "end": -330,
     "rank": 2,
     "text": "Парадная столица Ахеменидов, сожжённая войском Александра.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Персеполь"
+    ]
   },
   {
     "id": "pl-hamadan",
@@ -230,7 +283,11 @@
     "start": -700,
     "rank": 2,
     "text": "Столица Мидии, позже город на главной дороге через Иран; здесь умер Ибн Сина.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ecbatana",
+      "https://ru.wikipedia.org/wiki/Хамадан"
+    ]
   },
   {
     "id": "pl-antioch",
@@ -250,7 +307,10 @@
     "region": "neareast",
     "start": -300,
     "rank": 2,
-    "text": "Столица Селевкидов и один из крупнейших городов Римской империи."
+    "text": "Столица Селевкидов и один из крупнейших городов Римской империи.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Антиохия"
+    ]
   },
   {
     "id": "pl-petra",
@@ -262,7 +322,10 @@
     "end": 700,
     "rank": 2,
     "text": "Высеченная в скалах столица набатеев на караванных путях.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Petra"
+    ]
   },
   {
     "id": "pl-palmyra",
@@ -274,7 +337,10 @@
     "end": 1400,
     "rank": 2,
     "text": "Караванный город в Сирийской пустыне, при Зенобии центр отдельной державы.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Palmyra"
+    ]
   },
   {
     "id": "pl-ctesiphon",
@@ -286,7 +352,10 @@
     "end": 800,
     "rank": 2,
     "text": "Столица Парфии и Сасанидов на Тигре.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ctesiphon"
+    ]
   },
   {
     "id": "pl-nicaea",
@@ -310,7 +379,10 @@
     "region": "neareast",
     "start": -316,
     "rank": 3,
-    "text": "Место двух Вселенских соборов и столица Никейской империи."
+    "text": "Место двух Вселенских соборов и столица Никейской империи.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Никея"
+    ]
   },
   {
     "id": "pl-ankara",
@@ -331,7 +403,10 @@
     "start": -700,
     "rank": 2,
     "text": "Старый город Анатолии, с 1923 года столица Турции.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Анкара"
+    ]
   },
   {
     "id": "pl-konya",
@@ -351,7 +426,10 @@
     "region": "neareast",
     "start": -400,
     "rank": 3,
-    "text": "Столица Конийского султаната сельджуков, город Руми."
+    "text": "Столица Конийского султаната сельджуков, город Руми.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Konya"
+    ]
   },
   {
     "id": "pl-merv",
@@ -369,7 +447,11 @@
     ],
     "rank": 2,
     "text": "Оазисная столица Хорасана на Шёлковом пути, разгромленная монголами.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Merv",
+      "https://ru.wikipedia.org/wiki/Мерв"
+    ]
   },
   {
     "id": "pl-samarkand",
@@ -390,7 +472,10 @@
     "start": -700,
     "rank": 2,
     "text": "Главный город Согда и столица Тимура.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Самарканд"
+    ]
   },
   {
     "id": "pl-bukhara",
@@ -401,7 +486,10 @@
     "start": -500,
     "rank": 2,
     "text": "Столица Саманидов и Бухарского ханства, центр исламской учёности.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Бухара"
+    ]
   },
   {
     "id": "pl-mecca",
@@ -412,7 +500,10 @@
     "start": 400,
     "rank": 1,
     "text": "Родина пророка Мухаммеда и цель хаджа.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mecca"
+    ]
   },
   {
     "id": "pl-medina",
@@ -433,7 +524,11 @@
     "start": -500,
     "rank": 2,
     "text": "Оазис, куда переселился Мухаммед; первая столица халифата.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Medina",
+      "https://ru.wikipedia.org/wiki/Медина"
+    ]
   },
   {
     "id": "pl-baghdad",
@@ -443,7 +538,10 @@
     "region": "neareast",
     "start": 762,
     "rank": 1,
-    "text": "Столица Аббасидов, крупнейший центр науки и торговли своего времени."
+    "text": "Столица Аббасидов, крупнейший центр науки и торговли своего времени.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Багдад"
+    ]
   },
   {
     "id": "pl-tabriz",
@@ -454,7 +552,11 @@
     "start": 700,
     "rank": 2,
     "text": "Торговый центр и столица Ильханов и ранних Сефевидов.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tabriz",
+      "https://ru.wikipedia.org/wiki/Тебриз"
+    ]
   },
   {
     "id": "pl-isfahan",
@@ -475,7 +577,10 @@
     "start": -500,
     "rank": 2,
     "text": "Столица Сефевидов при шахе Аббасе I.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Исфахан"
+    ]
   },
   {
     "id": "pl-tehran",
@@ -486,7 +591,10 @@
     "start": 1220,
     "rank": 3,
     "text": "Селение, ставшее при Каджарах столицей Ирана.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tehran"
+    ]
   },
   {
     "id": "pl-diriyah",
@@ -497,7 +605,10 @@
     "start": 1446,
     "rank": 3,
     "text": "Первая столица государства Саудидов, разрушенная в 1818 году.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Эд-Диръия"
+    ]
   },
   {
     "id": "pl-kuwait",
@@ -508,7 +619,10 @@
     "start": 1716,
     "rank": 3,
     "text": "Гавань в Персидском заливе, столица Кувейта.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Эль-Кувейт"
+    ]
   },
   {
     "id": "pl-telaviv",
@@ -518,7 +632,10 @@
     "region": "neareast",
     "start": 1909,
     "rank": 3,
-    "text": "Основан как пригород Яффы; здесь в 1948 году провозгласили государство Израиль."
+    "text": "Основан как пригород Яффы; здесь в 1948 году провозгласили государство Израиль.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Тель-Авив"
+    ]
   },
   {
     "id": "pl-astana",
@@ -547,7 +664,11 @@
     "start": 1830,
     "rank": 3,
     "text": "Крепость в степи, с 1997 года столица Казахстана.",
-    "approx": true
+    "approx": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Astana",
+      "https://ru.wikipedia.org/wiki/Астана"
+    ]
   },
   {
     "id": "pl-baikonur",
@@ -571,6 +692,9 @@
     "region": "neareast",
     "start": 1955,
     "rank": 3,
-    "text": "Город при космодроме, откуда стартовал Гагарин."
+    "text": "Город при космодроме, откуда стартовал Гагарин.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Байконур_(город)"
+    ]
   }
 ]
