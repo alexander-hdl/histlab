@@ -44,6 +44,10 @@ export class WorldMap {
     this.geoCache = new WeakMap();
     this.areaCache = new WeakMap();
     this.mode = null; // null | {type:'point'|'poly', ...}
+    // задаются снаружи (уроки): сколько карты закрыто плашкой, сдвиг карты пользователем, смена размера
+    this.pad = null;
+    this.onUserMove = null;
+    this.onResize = null;
     // без анимаций: по системной настройке «уменьшить движение» или с параметром still=1 в ссылке
     this.still = matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.includes('still=1');
 
@@ -89,6 +93,7 @@ export class WorldMap {
       this.k = ev.transform.k;
       this.root.attr('transform', ev.transform);
       this.renderOverlay();
+      if (ev.sourceEvent) this.onUserMove?.();
     });
     this.svg.call(this.zoom).on('dblclick.zoom', null);
     this.svg.on('click', (ev) => this.onClick(ev));
@@ -162,6 +167,7 @@ export class WorldMap {
     this.routes.invalidate();
     this.zoom.extent([[0, 0], [w, h]]).translateExtent([[0, 0], [w, h]]);
     this.render();
+    this.onResize?.();
   }
 
   geom(shape) {
@@ -736,9 +742,9 @@ export class WorldMap {
       x0 = Math.max(x0, cell[0][0]); y0 = Math.max(y0, cell[0][1]);
       x1 = Math.min(x1, cell[1][0]); y1 = Math.min(y1, cell[1][1]);
     }
-    const top = this.toolsHeight(); // сверху лежат фильтры
-    const k = Math.max(1, Math.min(60, 0.8 / Math.max((x1 - x0) / this.w, (y1 - y0) / (this.h - top))));
-    const t = d3.zoomIdentity.translate(this.w / 2, (this.h + top) / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+    const a = this.freeRect(); // сверху лежат фильтры, во время урока ещё и плашка
+    const k = Math.max(1, Math.min(60, 0.8 / Math.max((x1 - x0) / a.w, (y1 - y0) / a.h)));
+    const t = d3.zoomIdentity.translate(a.cx, a.cy).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
     this.go(t, 650);
   }
 
@@ -775,11 +781,90 @@ export class WorldMap {
   }
 
   reset() {
+    this.onUserMove?.();
     this.go(d3.zoomIdentity, 500);
+  }
+
+  // Часть карты, не закрытая фильтрами и плашкой урока, в пикселях.
+  freeRect() {
+    const { left = 0, bottom = 0 } = this.pad?.() || {};
+    const top = this.toolsHeight();
+    const w = Math.max(80, this.w - left);
+    const h = Math.max(80, this.h - top - bottom);
+    return { x: left, y: top, w, h, cx: left + w / 2, cy: top + h / 2 };
+  }
+
+  // Natural Earth: широта зависит только от высоты, а долгота вдоль параллели растёт равномерно.
+  // Отсюда точная пара showBox / viewBox: прямоугольник меряется по средним линиям.
+  boxX(lon, lat) {
+    const cx = this.projection([11, 0])[0];
+    return cx + ((this.projection([190.999, lat])[0] - cx) * (lon - 11)) / 180;
+  }
+
+  // Показать прямоугольник [запад, юг, восток, север] или 'world' в свободной части карты.
+  showBox(box, { animate = true } = {}) {
+    if (!this.w) return;
+    const a = this.freeRect();
+    let t;
+    if (box === 'world') {
+      const pad = this.pad?.() || {};
+      if (!pad.left && !pad.bottom) t = d3.zoomIdentity;
+      else {
+        const [[x0, y0], [x1, y1]] = this.path.bounds({ type: 'Sphere' });
+        const k = Math.min(1, a.w / (x1 - x0), a.h / (y1 - y0));
+        t = d3.zoomIdentity.translate(a.cx, a.cy).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+      }
+    } else {
+      let [w, s, e, n] = box;
+      // шов карты — по 169° з. д.: вид, пересекающий его, прижимаем к большей части
+      const span = e - w;
+      w = ((((w + 169) % 360) + 360) % 360) - 169;
+      e = w + span;
+      if (e > 191) {
+        // обе части малы (вид через весь Тихий океан) — честнее показать весь мир, там видны оба берега
+        if (Math.max(191 - w, e - 191) < span * 0.7) { this.showBox('world', { animate }); return; }
+        if (191 - w >= e - 191) e = 191;
+        else { e -= 360; w = -169; }
+      }
+      const mid = (s + n) / 2;
+      const x0 = this.boxX(w, mid);
+      const x1 = this.boxX(e, mid);
+      const y0 = this.projection([11, n])[1];
+      const y1 = this.projection([11, s])[1];
+      const k = Math.max(0.5, Math.min(60, Math.min(a.w / Math.max(1, x1 - x0), a.h / Math.max(1, y1 - y0))));
+      t = d3.zoomIdentity.translate(a.cx, a.cy).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+    }
+    this.svg.interrupt();
+    if (animate) this.go(t, 700);
+    else this.svg.call(this.zoom.transform, t);
+  }
+
+  // Что сейчас видно: [запад, юг, восток, север], до десятых.
+  viewBox() {
+    if (!this.w) return null;
+    const a = this.freeRect();
+    const cx = this.projection([11, 0])[0];
+    const top = this.projection([11, 90])[1];
+    const bottom = this.projection([11, -90])[1];
+    const lat = (sy) => {
+      const y = Math.max(top, Math.min(bottom, this.t.invertY(sy)));
+      return Math.max(-90, Math.min(90, this.projection.invert([cx, y])[1]));
+    };
+    const n = lat(a.y);
+    const s = lat(a.y + a.h);
+    const mid = (s + n) / 2;
+    const half = this.projection([190.999, mid])[0] - cx;
+    const lon = (sx) => Math.max(-169, Math.min(191, 11 + ((this.t.invertX(sx) - cx) / half) * 180));
+    const r = (v) => Math.round(v * 10) / 10;
+    let w = r(lon(a.x));
+    let e = r(lon(a.x + a.w));
+    if (w < -180 || e > 360) { w = -169; e = 191; }
+    return [w, r(s), e, r(n)];
   }
 
   // Показать прямоугольник [запад, юг, восток, север] в градусах.
   fitView([w, s, e, n]) {
+    this.onUserMove?.();
     const pts = [];
     for (let i = 0; i <= 8; i++) {
       const lon = w + ((e - w) * i) / 8;
@@ -801,9 +886,10 @@ export class WorldMap {
     const sx = this.t.applyX(p[0]);
     const sy = this.t.applyY(p[1]);
     const m = 60;
-    if (sx > m && sy > m && sx < this.w - m && sy < this.h - m) return;
+    const { left = 0, bottom = 0 } = this.pad?.() || {};
+    if (sx > left + m && sy > m && sx < this.w - m && sy < this.h - bottom - m) return;
     const k = Math.max(this.k, 2.2);
-    const t = d3.zoomIdentity.translate(this.w / 2, this.h / 2).scale(k).translate(-p[0], -p[1]);
+    const t = d3.zoomIdentity.translate((this.w + left) / 2, (this.h - bottom) / 2).scale(k).translate(-p[0], -p[1]);
     this.go(t, 600);
   }
 

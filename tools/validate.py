@@ -396,6 +396,161 @@ def check_file(path, ids, stats, refs):
             stats["by_region"][o.get("region")] = stats["by_region"].get(o.get("region"), 0) + 1
 
 
+# значения должны совпадать с engine/config.js; читаются из него, запасные — на случай смены записи
+def config_list(name, default):
+    text = (ROOT / "engine" / "config.js").read_text(encoding="utf-8")
+    m = re.search(name + r":\s*\[([^\]]*)\]", text)
+    return [int(x) for x in m.group(1).split(",") if x.strip()] if m else default
+
+
+WINDOWS = config_list("windows", [5, 10, 25, 50, 100])
+SPEEDS = config_list("speeds", [2, 5, 20, 50, 100])
+
+
+def check_lessons():
+    """Уроки из data/lessons/index.json: поля по data/SCHEMA.md и ссылки на записи базы. Возвращает их число."""
+    ldir = ROOT / "data" / "lessons"
+    if not (ldir / "index.json").exists():
+        return 0
+    base = {}  # id → (вид, запись)
+    for kind in ("events", "polities", "places", "regions", "routes"):
+        for i, o in records(kind).items():
+            base[i] = (kind, o)
+    battles = {b.get("id"): b for b in (load(PACK / pack["battles"]) or [])} if pack.get("battles") else {}
+    branches = {}
+    bdir = ROOT / "data" / "branches"
+    for rel in (load(bdir / "index.json") if (bdir / "index.json").exists() else []) or []:
+        b = load(bdir / rel)
+        if b:
+            branches[b.get("id")] = b
+    seen = set()
+    files = load(ldir / "index.json")
+    if not isinstance(files, list):
+        err("data/lessons/index.json", "ожидается массив имён файлов")
+        return 0
+    for rel in files:
+        lesson = load(ldir / rel)
+        if lesson is None:
+            continue
+        where = f"урок {rel}"
+        if not isinstance(lesson, dict):
+            err(where, "ожидается объект")
+            continue
+        lid = lesson.get("id")
+        if not isinstance(lid, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*", lid):
+            err(where, "id: латиница, цифры, дефис")
+        elif lid in seen:
+            err(where, f"повтор id урока {lid}")
+        seen.add(lid)
+        if not str(lesson.get("title") or "").strip():
+            err(where, "нет поля title")
+        for k in ("title", "subtitle", "grade", "author", "intro"):
+            if k in lesson and not isinstance(lesson[k], str):
+                err(where, f"{k} должно быть строкой")
+        if "minutes" in lesson and not (isinstance(lesson["minutes"], (int, float)) and lesson["minutes"] > 0):
+            err(where, "minutes — положительное число")
+        for k in lesson:
+            if k not in ("id", "title", "subtitle", "grade", "minutes", "author", "intro", "steps"):
+                warnings.append(f"{where}: неизвестное поле {k}")
+        steps = lesson.get("steps")
+        if not isinstance(steps, list) or not steps:
+            err(where, "steps: нужен хотя бы один шаг")
+            continue
+        check_steps(where, steps, base, battles, branches)
+    return len(files)
+
+
+def check_steps(lesson_where, steps, base, battles, branches):
+    year, window, branch = None, 25, None
+    known = ("title", "text", "year", "window", "view", "focus", "select", "branch", "mode",
+             "play", "battle", "table", "cats", "question", "answer")
+    for n, s in enumerate(steps, 1):
+        where = f"{lesson_where} шаг {n}"
+        if not isinstance(s, dict):
+            err(where, "шаг должен быть объектом")
+            continue
+        for k in s:
+            if k not in known:
+                warnings.append(f"{where}: неизвестное поле {k}")
+        if not str(s.get("title") or "").strip():
+            err(where, "нет поля title")
+        for k in ("title", "text", "question", "answer"):
+            if k in s and not isinstance(s[k], str):
+                err(where, f"{k} должно быть строкой")
+        if n == 1 and ("year" not in s or ("view" not in s and not s.get("focus"))):
+            err(where, "у первого шага должны быть year и view (или focus)")
+        if "year" in s:
+            check_year(where, s["year"])
+            if is_int(s["year"]) and not YMIN <= s["year"] <= YMAX:
+                err(where, f"year={s['year']} вне шкалы {YMIN}…{YMAX}")
+            if is_int(s["year"]):
+                year = s["year"]
+        if "window" in s:
+            if s["window"] not in WINDOWS:
+                err(where, f"window: одно из {WINDOWS}")
+            else:
+                window = s["window"]
+        v = s.get("view")
+        if "view" in s and v != "world":
+            if not (isinstance(v, list) and len(v) == 4 and all(isinstance(x, (int, float)) for x in v)):
+                err(where, "view: 4 числа [запад, юг, восток, север] или \"world\"")
+            elif not (v[0] < v[2] and v[1] < v[3] and -180 <= v[0] and v[2] <= 360 and -90 <= v[1] and v[3] <= 90):
+                err(where, f"view: нужно запад < восток, юг < север в пределах карты: {v}")
+        if "branch" in s:
+            branch = s["branch"]
+            if branch is not None and branch not in branches:
+                err(where, f"нет ветки {branch}")
+                branch = None
+        if "mode" in s and s["mode"] not in ("real", "alt", "diff"):
+            err(where, "mode: real, alt или diff")
+        # записи мира этого шага: база плюс добавленное веткой
+        world = dict(base)
+        added_battles = set()
+        if branch:
+            b = branches[branch]
+            for kind, items in b.get("add", {}).items():
+                for o in items:
+                    world[o.get("id")] = (kind, o)
+            for i, p in b.get("patch", {}).items():
+                if i in world:
+                    world[i] = (world[i][0], {**world[i][1], **p})
+            added_battles = set(b.get("remove", []))
+        f = s.get("focus")
+        if f is not None:
+            kinds = {"polity": "polities", "region": "regions", "place": "places"}
+            if not isinstance(f, dict) or f.get("kind") not in kinds:
+                err(where, "focus: {kind: polity | region | place, id}")
+            elif world.get(f.get("id"), (None,))[0] != kinds[f["kind"]]:
+                err(where, f"focus: нет записи {f.get('id')} вида {f['kind']}")
+        sel = s.get("select")
+        if sel is not None:
+            kind, o = world.get(sel, (None, None))
+            if kind not in ("events", "polities", "routes"):
+                err(where, f"select: нет события, державы или пути {sel}")
+            elif is_int(year):
+                if kind == "events":
+                    if o.get("year", 0) - window > year or year > o.get("end", o.get("year", 0)) + window:
+                        warnings.append(f"{where}: событие {sel} не попадает в окно {year} ±{window}")
+                elif not (o.get("start", year) <= year <= o.get("end", year)):
+                    warnings.append(f"{where}: {sel} не существует в {year} году")
+        if "play" in s:
+            p = s["play"]
+            if not isinstance(p, dict) or not is_int(p.get("to")) or p.get("to") == 0:
+                err(where, "play: {to: год, speed}")
+            else:
+                check_year(where, p["to"], "play.to")
+                if "speed" in p and p["speed"] not in SPEEDS:
+                    err(where, f"play.speed: одно из {SPEEDS}")
+                if is_int(year) and p["to"] <= year:
+                    err(where, "play.to должен быть позже year")
+        if "battle" in s and s["battle"] not in battles:
+            err(where, f"нет схемы сражения {s['battle']}")
+        if "table" in s and s["table"] not in (500, 100, 50, 25, 10):
+            err(where, "table: 500, 100, 50, 25 или 10")
+        if "cats" in s and not (isinstance(s["cats"], list) and all(c in CATS for c in s["cats"])):
+            err(where, "cats: список id тем")
+
+
 def main():
     ids, stats = set(), {"events": 0, "polities": 0, "places": 0, "regions": 0, "routes": 0, "sourced": 0, "by_region": {}}
     refs = (records("polities"), records("places"))
@@ -448,12 +603,14 @@ def main():
                 if not b:
                     continue
                 check_branch(b, f"ветка {rel}", ids, *refs)
+    lessons = 0 if args else check_lessons()
     for w in warnings:
         print("предупреждение:", w)
     for e in errors:
         print("ОШИБКА:", e)
     print(f"событий: {stats['events']}, держав: {stats['polities']}, городов: {stats['places']}, областей: {stats['regions']}, путей: {stats['routes']}, по регионам: {stats['by_region']}")
     print(f"записей с источниками: {stats['sourced']} из {stats['events'] + stats['polities'] + stats['places'] + stats['regions'] + stats['routes']}")
+    print(f"уроков: {lessons}")
     print("ошибок:", len(errors), "предупреждений:", len(warnings))
     sys.exit(1 if errors else 0)
 

@@ -1,0 +1,112 @@
+/* Уроки: плашка проигрывателя, список уроков и конструктор. */
+
+/* ——— плашка ——— */
+.ls-plate { position: absolute; left: 10px; bottom: 34px; z-index: 6; width: min(410px, 44%); min-width: 340px; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.ls-head { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-bottom: 1px solid var(--line-soft); }
+.ls-count { font: 600 15px var(--serif); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ls-dots { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px; }
+.ls-dot { width: 15px; height: 15px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.ls-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.ls-dot.past::before { background: var(--muted); }
+.ls-dot.on::before { width: 12px; height: 12px; background: var(--accent); }
+.ls-body { overflow-y: auto; min-height: 0; padding: 10px 16px 12px; }
+.ls-plate h2 { font: 600 21px/1.2 var(--serif); margin: 0 0 6px; }
+.ls-text, .ls-question, .ls-answer { font: 16px/1.5 var(--serif); overflow-wrap: anywhere; }
+.ls-text p, .ls-question p, .ls-answer p { margin: 0 0 8px; }
+.ls-acts { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.ls-question { border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); border-radius: 0 8px 8px 0; padding: 8px 12px; margin-top: 6px; }
+.ls-question > b { display: block; font: 600 11.5px var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+.ls-question p:last-child, .ls-answer p:last-child { margin-bottom: 0; }
+.ls-question .btn { margin-top: 6px; font-family: var(--sans); }
+.ls-answer { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px; }
+.ls-note { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
+.ls-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--line-soft); }
+.ls-nav .spacer { flex: 1; }
+.ls-min .ls-body { display: none; }
+
+/* заставка и конец урока — по центру карты */
+.ls-plate.ls-cover { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(560px, calc(100% - 20px)); max-height: calc(100% - 20px); }
+.ls-cover .ls-body { padding: 22px 26px 14px; text-align: center; }
+.ls-cover h2 { font-size: 30px; }
+.ls-subtitle { font: italic 17px/1.4 var(--serif); margin: 0 0 8px; }
+.ls-meta { color: var(--muted); margin: 0 0 14px; }
+.ls-cover .ls-text { text-align: left; }
+
+/* «Крупно» — для проектора: текст читается с задней парты */
+.ls-big { width: min(600px, 56%); min-width: 420px; }
+.ls-big h2 { font-size: 31px; }
+.ls-big .ls-text, .ls-big .ls-question, .ls-big .ls-answer { font-size: 24px; line-height: 1.4; }
+.ls-big .ls-count { font-size: 20px; }
+.ls-big .ls-nav .btn, .ls-big .ls-acts .btn { font-size: 17px; }
+.ls-big.ls-cover { width: min(760px, calc(100% - 20px)); }
+.ls-big.ls-cover h2 { font-size: 40px; }
+.ls-big .ls-subtitle { font-size: 23px; }
+
+/* подпись источника границ не должна прятаться под плашкой */
+.lesson-on .map-credit { left: auto; right: 10px; }
+
+/* ——— список уроков ——— */
+.ls-list h3 { margin: 16px 0 6px; font: 600 12px var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.ls-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ls-top { margin-top: 6px; }
+.ls-card { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; background: var(--raised); display: flex; flex-direction: column; gap: 8px; }
+.ls-card-text { display: flex; flex-direction: column; gap: 1px; overflow-wrap: anywhere; }
+.ls-card-text b { font: 600 17px var(--serif); }
+.ls-card-text small { color: var(--muted); }
+.ls-card-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ——— конструктор ——— */
+main.editing { grid-template-columns: 330px minmax(0, 1fr) 390px; }
+.le-panel { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--panel); border-right: 1px solid var(--line); }
+.le-head, .le-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; }
+.le-head { border-bottom: 1px solid var(--line); }
+.le-head .spacer { flex: 1; }
+.le-foot { border-top: 1px solid var(--line); }
+.le-foot .btn-accent { flex: 1 1 100%; }
+.le-scroll { flex: 1; overflow-y: auto; min-height: 0; padding: 10px; }
+.le-panel .field { margin-bottom: 7px; }
+.le-panel .field input, .le-panel .field textarea { width: 100%; min-width: 0; }
+.le-about { margin-bottom: 10px; }
+.le-about summary { cursor: pointer; color: var(--muted); font-size: 12.5px; margin-bottom: 6px; }
+.le-inline { display: flex; gap: 8px; margin: 2px 0 7px; }
+.le-inline > * { flex: 1; min-width: 0; }
+.le-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.le-step { border: 1px solid var(--line); border-radius: 8px; }
+.le-step.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.le-row { display: flex; gap: 8px; align-items: baseline; padding: 6px 9px; cursor: pointer; }
+.le-num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.le-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.le-year { color: var(--muted); font-size: 12.5px; }
+.le-form { padding: 4px 9px 9px; border-top: 1px solid var(--line-soft); }
+.le-form .check { margin: 5px 0; }
+.le-btns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.le-btns .sure { border-color: var(--accent); color: var(--accent); }
+.le-hint { border: 1px dashed var(--line); border-radius: 8px; padding: 4px 12px; color: var(--muted); }
+
+/* в конструкторе карта уже — фильтры переносятся, а не вылезают на панель */
+main.editing .chips, main.editing .map-tools-row { flex-wrap: wrap; max-width: 100%; }
+
+/* ——— кнопка в шапке и узкие окна ——— */
+@media (max-width: 1699px) {
+  #btn-lessons { font-size: 0; }
+  #btn-lessons::before { content: "🎓"; font-size: 14px; }
+}
+@media (min-width: 1400px) and (max-width: 1699px) {
+  .branchbar:not(:has(#view-mode:not([hidden]))) #btn-lessons { font-size: inherit; }
+  .branchbar:not(:has(#view-mode:not([hidden]))) #btn-lessons::before { content: none; }
+}
+@media (max-width: 1150px) {
+  main.editing { grid-template-columns: 280px minmax(0, 1fr) 300px; }
+  .ls-head .btn-small { padding: 3px 6px; }
+  .ls-plate:not(.ls-big) h2 { font-size: 18px; }
+  .ls-plate:not(.ls-big) .ls-text, .ls-plate:not(.ls-big) .ls-question, .ls-plate:not(.ls-big) .ls-answer { font-size: 15px; line-height: 1.4; }
+}
+@media (max-width: 900px) {
+  main.editing { grid-template-columns: 260px minmax(0, 1fr); }
+  main.editing .le-panel { grid-row: 1 / 3; }
+  /* окно маленькое: на время урока карте отдаём больше высоты и убираем фильтры */
+  main:has(.lesson-on) { grid-template-rows: minmax(0, 2.6fr) minmax(0, 1fr); }
+  .lesson-on .map-tools { display: none; }
+  .ls-plate, .ls-big { left: 0; right: 0; bottom: 30px; width: auto; min-width: 0; max-height: 55%; border-radius: 12px 12px 0 0; }
+  .ls-plate.ls-cover { left: 50%; right: auto; bottom: auto; width: calc(100% - 16px); max-height: calc(100% - 16px); border-radius: 12px; }
+}

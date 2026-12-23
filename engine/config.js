@@ -2,6 +2,7 @@
 export const CONFIG = {
   pack: 'data/real/pack.json',
   branches: 'data/branches/index.json',
+  lessons: 'data/lessons/index.json', // готовые уроки (необязательно)
   // Береговая линия (Natural Earth через world-atlas), лежит в проекте
   land: 'vendor/land-50m.json',
   // ориентиры (необязательно): реки, озёра, современные города — Natural Earth, сборка tools/build_geo.py

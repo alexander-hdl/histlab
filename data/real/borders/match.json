@@ -71,6 +71,9 @@
  "Benin": [
   "benin"
  ],
+ "Blue Horde": [
+  "golden-horde"
+ ],
  "Brazil": [
   "brazil"
  ],
@@ -238,6 +241,9 @@
  "Ghana": [
   "ghana"
  ],
+ "Golden Horde": [
+  "golden-horde"
+ ],
  "Grand Duchy of Moscow": [
   "muscovy"
  ],
@@ -314,6 +320,7 @@
   "japan-postwar"
  ],
  "Khanate of the Golden Horde": [
+  "golden-horde",
   "mongol"
  ],
  "Khmer Empire": [

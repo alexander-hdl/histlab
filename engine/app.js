@@ -13,6 +13,9 @@ import { AiAssistant } from './ui/ai.js';
 import { BattleView } from './ui/battle.js';
 import { SyncTable } from './ui/table.js';
 import { Search } from './ui/search.js';
+import { LessonStore } from './core/lessons.js';
+import { LessonView } from './ui/lesson.js';
+import { LessonEditor } from './ui/lesson-editor.js';
 import { esc, htmlDialog } from './ui/dom.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -40,6 +43,8 @@ async function main() {
   const scale = makeScale(pack.timeline.stops);
   const branches = new BranchStore();
   await branches.loadBundled(CONFIG.branches);
+  const lessons = new LessonStore();
+  await lessons.loadBundled(CONFIG.lessons);
 
   const hash = new URLSearchParams(location.hash.slice(1));
   const hashYear = Number(hash.get('y'));
@@ -237,6 +242,11 @@ async function main() {
   const panel = new Panel($('#panel'), ctx);
   const editor = new Editor(ctx, map);
   const ai = new AiAssistant(ctx, editor);
+  // уроки: проигрыватель и конструктор
+  const lessonView = new LessonView(ctx, { map, table, battleView, lessons, flush: () => flush() });
+  const lessonEditor = new LessonEditor(ctx, { map, lessons, lessonView });
+  lessonView.editor = lessonEditor;
+  lessonView.onChange = () => syncControls();
 
   // ——— перерисовка: все изменения состояния сводятся в один кадр ———
   const dirty = new Set();
@@ -247,6 +257,7 @@ async function main() {
     if (!raf) raf = requestAnimationFrame(flush);
   }
   function flush() {
+    if (raf) cancelAnimationFrame(raf); // вызвали напрямую — запланированный кадр не нужен
     raf = 0;
     if (dirty.has('world')) rebuild();
     else if (dirty.has('filter')) refilter();
@@ -314,6 +325,7 @@ async function main() {
   $('#btn-battles').hidden = !base.battles.length;
   $('#btn-battles').onclick = () => battleView.list();
   $('#btn-table').onclick = () => table.open();
+  $('#btn-lessons').onclick = () => lessonView.list();
   $('#btn-ai').onclick = () => ai.open();
   $('#btn-world').onclick = () => map.reset();
   $('#btn-help').onclick = help;
@@ -403,6 +415,10 @@ async function main() {
     for (const b of chips.children) b.classList.toggle('off', !state.cats.has(b.dataset.cat));
     $('#btn-play').textContent = state.playing ? '❚❚' : '▶';
     if (document.activeElement !== inpYear) inpYear.value = Math.round(state.year);
+    // эти списки меняют не только они сами, но и шаги урока
+    $('#sel-window').value = state.window;
+    $('#sel-speed').value = state.speed;
+    $('#sel-weight').value = state.minWeight;
     document.documentElement.style.setProperty('--branch', br ? br.color : 'transparent');
     $('#status').textContent = `Событий: ${view.events.length} · держав и культур: ${view.polities.length}`
       + (base.problems.length ? ` · проблемы в данных: ${base.problems.length}` : '')
@@ -418,6 +434,7 @@ async function main() {
       const f = state.focus;
       if (f) p.set('f', f.kind === 'area' ? `a:${f.name}` : f.kind === 'spot' ? `s:${f.lon},${f.lat},${f.r}`
         : `${{ polity: 'p', place: 'c', region: 'g' }[f.kind]}:${f.id}`);
+      for (const [k, v] of Object.entries(lessonView.hashParams())) p.set(k, v);
       history.replaceState(null, '', '#' + p);
     }, 400);
   }
@@ -432,6 +449,7 @@ async function main() {
       <p><b>Сражения.</b> Кнопка «Сражения» вверху открывает список схем: ход боя по фазам, с отрядами и стрелками манёвров. Та же схема открывается кнопкой «Ход сражения» в карточке события и из раздела «Сражения здесь» в крупном плане. Стрелки ← → листают фазы, пробел запускает показ, Esc закрывает. Схемы условные.</p>
       <p><b>Панель справа</b> показывает, что происходит в каждом регионе одновременно. В карточке события есть раздел «В это же время в других регионах».</p>
       <p><b>Фильтры.</b> Щелчок по теме над картой или по названию региона на шкале оставляет только её; с Shift — добавляет или убирает.</p>
+      <p><b>Уроки.</b> Кнопка «Уроки» вверху открывает готовые и свои уроки. Урок листают кнопками на плашке, стрелками, PageUp/PageDown (пультом) или пробелом; Home и End — к первому и последнему шагу, Esc — выйти; «⛶ Крупно» — шрифт для проектора. Карту и шкалу можно двигать, «Вернуться к шагу» возвращает вид. Свой урок: «Новый урок», выставьте на экране год, место и карточку и нажмите «+ Шаг из текущего вида». Уроки хранятся в этом браузере; чтобы передать или сохранить урок, нажмите «Скачать».</p>
       <p><b>Альтернативная история.</b> Нажмите «+ Развилка», задайте год и что пошло иначе. Дальше в карточках событий появятся кнопки «Отменить в ветке» и «Изменить в ветке», а на вкладке «Изменения ветки» — добавление своих событий и держав и ИИ-помощник. Режим «Различия» показывает ветку поверх реальности: отменённое — пунктиром, новое — ромбами.</p>
       <div class="actions"><span class="spacer"></span><button class="btn btn-accent" data-a="ok">Понятно</button></div></div>`,
     (d, close) => { d.onclick = (e) => { if (e.target.dataset.a) close(null); }; }, 'wide');
@@ -444,7 +462,8 @@ async function main() {
   if (hash.get('t')) table.open({ step: Number(hash.get('t')) }); // ссылка может сразу открыть таблицу
   if (hash.get('bt')) battleView.open(hash.get('bt')); // ссылка может сразу открыть схему сражения
   if (hash.get('r')) ctx.fitRegion(hash.get('r')); // ссылка может сразу открыть регион
-  window.histlab = { ctx, map, timeline, store, editor, ai, battleView, table, search, flush }; // для отладки из консоли
+  if (hash.get('l')) lessonView.start(hash.get('l'), { step: Number(hash.get('ls')) }); // ссылка на урок
+  window.histlab = { ctx, map, timeline, store, editor, ai, battleView, table, search, lessons, lessonView, lessonEditor, flush }; // для отладки из консоли
 }
 
 main().catch((e) => {
