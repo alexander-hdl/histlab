@@ -12,4 +12,6 @@ export const CONFIG = {
   speeds: [2, 5, 20, 50, 100],
   defaultSpeed: 20,
   storageKey: 'histlab',
+  // ИИ-помощник виден только при запуске со своего компьютера; на опубликованном сайте он скрыт
+  ai: ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname),
 };

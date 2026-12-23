@@ -1,5 +1,6 @@
 // Боковая панель: «мир в выбранном году» по регионам, карточка события или державы, изменения ветки.
 import { dist, activeAt, nameAt, ROUTE_KINDS } from '../core/data.js';
+import { CONFIG } from '../config.js';
 import { fmtYear, fmtSpan, fmtCentury, addYears } from '../core/time.js';
 import { isUrl } from '../core/clean.js';
 import { esc } from './dom.js';
@@ -455,11 +456,11 @@ export class Panel {
         <button class="btn btn-small" data-act="add-event">+ Событие</button>
         <button class="btn btn-small" data-act="add-polity">+ Держава</button>
         <button class="btn btn-small" data-act="add-place">+ Город</button>
-        <button class="btn btn-small btn-accent" data-act="ai">ИИ-помощник</button>`
+        ${CONFIG.ai ? '<button class="btn btn-small btn-accent" data-act="ai">ИИ-помощник</button>' : ''}`
     : '<button class="btn btn-small btn-accent" data-act="copy-branch">Сделать копию для правки</button>'}
         <button class="btn btn-small" data-act="export">Экспорт</button>
       </div>
-      ${lists || '<p class="empty">В ветке пока нет изменений. Выберите событие на карте и нажмите «Отменить в ветке» или «Изменить в ветке», добавьте своё событие или позовите ИИ-помощника.</p>'}
+      ${lists || '<p class="empty">В ветке пока нет изменений. Выберите событие на карте и нажмите «Отменить в ветке» или «Изменить в ветке», добавьте своё событие' + (CONFIG.ai ? ' или позовите ИИ-помощника' : '') + '.</p>'}
       ${effects}
     </div>`;
   }
